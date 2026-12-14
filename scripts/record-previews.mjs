@@ -32,10 +32,6 @@ const CURSOR = () => {
     c.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
     Object.assign(c.style, { position: 'fixed', left: '0', top: '0', zIndex: 2147483647, pointerEvents: 'none', transform: 'translate(-100px,-100px)', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.45))' });
     document.documentElement.appendChild(c);
-    // Dev servers draw their own badges over the page (Next.js, Astro); keep them out of the clip.
-    const hide = document.createElement('style');
-    hide.textContent = 'nextjs-portal, astro-dev-toolbar { display: none !important; }';
-    document.documentElement.appendChild(hide);
     addEventListener('mousemove', (e) => { c.style.transform = `translate(${e.clientX - 3}px,${e.clientY - 2}px)`; }, true);
     addEventListener('mousedown', (e) => {
       const r = document.createElement('div');
@@ -44,6 +40,16 @@ const CURSOR = () => {
       requestAnimationFrame(() => { r.style.transform = 'scale(1.8)'; r.style.opacity = '0'; });
       setTimeout(() => r.remove(), 500);
     }, true);
+  };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', add) : add();
+};
+
+// Dev servers draw their own badges over the page (Next.js, Astro); keep them out of every clip.
+const HIDE_BADGES = () => {
+  const add = () => {
+    const hide = document.createElement('style');
+    hide.textContent = 'nextjs-portal, astro-dev-toolbar { display: none !important; }';
+    document.documentElement.appendChild(hide);
   };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', add) : add();
 };
@@ -121,8 +127,8 @@ async function pageTour(page, item) {
   const end = Math.min(room, item.stopAt ?? Infinity);
   const maxSteps = item.steps ?? 22;
   let steps = Math.max(3, Math.ceil(end / vh));
-  const step = steps > maxSteps ? end / maxSteps : vh;
-  steps = Math.min(steps, maxSteps);
+  const step = item.step ?? (steps > maxSteps ? end / maxSteps : vh); // smaller steps make short pages last longer
+  steps = item.step ? Math.ceil(end / item.step) : Math.min(steps, maxSteps);
   let done = 0;
   for (let i = 0; i < steps && done < end; i++) {
     const d = Math.min(step, end - done);
@@ -169,6 +175,7 @@ for (const item of items) {
   process.stdout.write(`• ${item.id} … `);
   mouse = { x: viewport.width * 0.82, y: viewport.height * 0.9 };
   const context = await browser.newContext({ viewport, recordVideo: { dir: rawDir, size: viewport }, reducedMotion: 'no-preference' });
+  await context.addInitScript(HIDE_BADGES);
   if (item.mode !== 'tour') await context.addInitScript(CURSOR);
   const page = await context.newPage();
   const t0 = Date.now();
