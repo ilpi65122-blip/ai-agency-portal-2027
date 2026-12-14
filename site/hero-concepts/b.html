@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero concept B · Prism slash</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600&family=Space+Grotesk:wght@500;700&display=block">
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:radial-gradient(900px 600px at 72% 50%,rgba(255,46,147,.25),transparent 70%),radial-gradient(900px 700px at 100% 0%,rgba(124,92,255,.35),transparent 70%),linear-gradient(160deg,#150a24,#0a0f24)}
+.beam{position:absolute;top:-20%;height:140%;transform:skewX(-18deg);filter:blur(60px);opacity:.55;z-index:0;animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:skewX(-18deg) translateX(-60px)}}
+.stage{position:absolute;right:4%;top:50%;width:52%;height:62%;transform:translateY(-52%);z-index:2}
+.slab{position:absolute;top:0;bottom:0;transform:skewX(-16deg);border-radius:26px;overflow:hidden}
+.s-back{left:62%;width:30%;background:linear-gradient(180deg,#9a7dff,#5b3fd6);box-shadow:0 40px 90px -30px #7C5CFF;top:8%;bottom:-6%}
+.s-main{left:6%;width:66%;background:#120a22;box-shadow:0 50px 120px -30px rgba(255,46,147,.6),0 0 0 1px rgba(255,255,255,.14)}
+.s-main .in{position:absolute;inset:0 -30%;transform:skewX(16deg)}
+.s-main video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
+.s-main video.on{opacity:1}
+.wipe{position:absolute;top:-10%;bottom:-10%;width:60%;left:-70%;background:var(--g);z-index:3}
+.base{position:absolute;left:0;right:6%;bottom:-11%;height:16px;border-radius:6px;background:#fff;box-shadow:0 0 40px rgba(255,255,255,.5)}
+.tag{position:absolute;left:4%;bottom:-24%;display:flex;gap:18px;align-items:baseline;white-space:nowrap}
+.tag b{font:700 30px var(--fh);letter-spacing:-.02em}.tag span{color:var(--dim)}
+.idx{position:absolute;right:8%;bottom:-23%;color:#d9d2f2}
+.copy{position:absolute;left:56px;top:0;bottom:0;z-index:3;display:flex;flex-direction:column;justify-content:center;max-width:620px}
+h1{font:700 clamp(54px,7vw,112px)/.93 var(--fh);letter-spacing:-.055em;margin:20px 0 26px}
+.lead{color:var(--mut);max-width:44ch;margin:0 0 36px}
+.cta{display:flex;gap:14px}
+.bar{display:flex;gap:8px;margin-top:48px}.bar i{width:46px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+.bar i::after{content:"";position:absolute;inset:0;background:var(--g);transform:scaleX(var(--p,0));transform-origin:left}
+</style></head><body>
+<div class="grain"></div>
+<div class="beam" style="left:46%;width:220px;background:#FF5A1F"></div><div class="beam" style="left:64%;width:180px;background:#7C5CFF;animation-delay:-3s"></div>
+<header class="top"><img src="../brand/ilpi-labs-logo-dark-bg.svg" alt="iLPi Labs"><nav><a>Library</a><a>Services</a><a>About</a><a>Contact</a></nav><a class="btn">Start a project<i>→</i></a></header>
+<div class="copy">
+  <span class="mono up" style="color:#d9d2f2">iLPi Labs · AI product studio</span>
+  <h1 class="up" style="--d:.1s">From idea<br>to <span class="it">working</span><br>AI product.</h1>
+  <p class="lead up" style="--d:.25s">We design, build and host the software: portals, CRMs, trading desks and AI agents that run real businesses.</p>
+  <div class="cta up" style="--d:.4s"><a class="btn">See the work<i>→</i></a><a class="btn sec">Start a project<i>→</i></a></div>
+  <div class="bar up" id="bar" style="--d:.55s"></div>
+</div>
+<div class="stage">
+  <div class="slab s-back"></div>
+  <div class="slab s-main"><div class="in" id="vids"></div><div class="wipe" id="wipe"></div></div>
+  <div class="base"></div>
+  <div class="mono idx" id="idx">01 / 06</div>
+  <div class="tag"><b id="nm"></b><span class="mono" id="sc"></span></div>
+</div>
+<script>
+const P=[['realestate','BELLANGIO','Real estate portal'],['crm','Bellangio CRM','Agency CRM'],['metals','PMGT 2027','Bullion desk'],['construction','Excalibur BCR','Construction suite'],['events','Bellangio Live','Concert portal'],['invoice','Beent Smart Invoice','Chat to invoice']];
+const box=document.getElementById('vids'),bar=document.getElementById('bar');
+const vs=P.map(p=>{const v=document.createElement('video');v.src=`../previews/${p[0]}.mp4`;v.muted=v.loop=v.autoplay=v.playsInline=true;box.appendChild(v);return v});
+bar.innerHTML=P.map(()=>'<i></i>').join('');const bs=[...bar.children];
+let k=0,T=2600,last=performance.now();
+function show(i){vs.forEach((v,j)=>v.classList.toggle('on',j===i));document.getElementById('nm').textContent=P[i][1];document.getElementById('sc').textContent=P[i][2];document.getElementById('idx').textContent=String(i+1).padStart(2,'0')+' / 06'}
+show(0);
+const w=document.getElementById('wipe');
+function go(){const a=w.animate([{left:'-70%'},{left:'110%'}],{duration:700,easing:'cubic-bezier(.7,0,.3,1)'});setTimeout(()=>{k=(k+1)%P.length;show(k);last=performance.now()},350)}
+setInterval(go,T);
+(function f(now){bs.forEach((b,i)=>b.style.setProperty('--p',i<k?1:i===k?Math.min(1,(now-last)/T):0));requestAnimationFrame(f)})(performance.now());
+</script></body></html>

@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero concept A · Live work wall</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600&family=Space+Grotesk:wght@500;700&display=block">
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:radial-gradient(1100px 700px at 80% 40%,#2a1250,transparent 70%),linear-gradient(160deg,#120A1F,#0A1024)}
+.wall{position:absolute;right:-12%;top:-30%;width:78%;height:160%;perspective:1600px;z-index:1}
+.tilt{position:absolute;inset:0;display:flex;gap:22px;transform:rotateX(14deg) rotateY(-22deg) rotateZ(-8deg);transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.col{flex:1;display:flex;flex-direction:column;gap:22px;will-change:transform}
+.card{border-radius:18px;overflow:hidden;background:#140c26;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);flex:none}
+.card .ch{display:flex;align-items:center;gap:6px;padding:9px 12px;background:rgba(255,255,255,.05);font:500 10px var(--fm);letter-spacing:.12em;color:#bdb6d6;text-transform:uppercase}
+.card .ch i{width:7px;height:7px;border-radius:50%;background:#ffffff30}.card .ch b{margin-left:8px;font-weight:500}
+.card video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.fade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#0f0920 0%,#0f0920 34%,rgba(15,9,32,.75) 48%,transparent 70%),linear-gradient(0deg,#0b0d22 0%,transparent 22%),linear-gradient(180deg,#110a20 0%,transparent 18%)}
+.copy{position:absolute;left:56px;top:0;bottom:0;z-index:3;display:flex;flex-direction:column;justify-content:center;max-width:700px}
+h1{font:700 clamp(54px,7.2vw,118px)/.95 var(--fh);letter-spacing:-.05em;margin:22px 0 26px}
+.lead{color:var(--mut);max-width:48ch;margin:0 0 36px}
+.cta{display:flex;gap:14px}
+.live{display:inline-flex;align-items:center;gap:10px;color:#e7e2f6}
+.live i{width:8px;height:8px;border-radius:50%;background:#2ee59d;box-shadow:0 0 0 0 #2ee59d99;animation:p 1.6s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px #2ee59d00}}
+.count{margin-top:46px;display:flex;gap:40px}.count b{font:700 40px var(--fh);display:block}.count span{color:var(--dim)}
+</style></head><body>
+<div class="grain"></div>
+<header class="top"><img src="../brand/ilpi-labs-logo-dark-bg.svg" alt="iLPi Labs"><nav><a>Library</a><a>Services</a><a>About</a><a>Contact</a></nav><a class="btn">Start a project<i>→</i></a></header>
+<div class="wall"><div class="tilt" id="tilt"></div></div>
+<div class="fade"></div>
+<div class="copy">
+  <span class="live mono up"><i></i>9 products running right now</span>
+  <h1 class="up" style="--d:.1s">From idea to <span class="it">working</span> AI product.</h1>
+  <p class="lead up" style="--d:.25s">iLPi Labs designs, builds and hosts AI agents, CRMs, trading platforms and web portals. Everything on this wall is live work.</p>
+  <div class="cta up" style="--d:.4s"><a class="btn">See the work<i>→</i></a><a class="btn sec">Start a project<i>→</i></a></div>
+  <div class="count up mono" style="--d:.55s"><div><b>9</b><span>platforms</span></div><div><b>8</b><span>industries</span></div><div><b>3</b><span>languages</span></div></div>
+</div>
+<script>
+const V=[['realestate','bellangio · real estate'],['crm','crm.bellangio.com'],['yacht','bellangio yachts'],['metals','pmgt 2027'],['fuel','diesel global trading'],['events','bellangio live'],['construction','excalibur bcr'],['invoice','beent smart invoice']];
+const cols=[[0,3,6,1],[2,5,7,4],[6,1,0,3]],speeds=[-38,30,-26];
+const tilt=document.getElementById('tilt');
+const C=cols.map((ids,ci)=>{const c=document.createElement('div');c.className='col';
+ const html=[...ids,...ids].map(i=>`<div class="card"><div class="ch"><i></i><i></i><i></i><b>${V[i][1]}</b></div><video src="../previews/${V[i][0]}.mp4" muted autoplay loop playsinline></video></div>`).join('');c.innerHTML=html;tilt.appendChild(c);return c});
+let t0=performance.now();
+function f(now){const t=(now-t0)/1000;C.forEach((c,i)=>{const h=c.scrollHeight/2;let y=(t*speeds[i])%h;if(speeds[i]<0)y=y;else y=y-h;c.style.transform=`translateY(${y}px)`});requestAnimationFrame(f)}
+requestAnimationFrame(f);
+addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;tilt.style.transform=`rotateX(${14-y*8}deg) rotateY(${-22+x*10}deg) rotateZ(-8deg)`});
+</script></body></html>

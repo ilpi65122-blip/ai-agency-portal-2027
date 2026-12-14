@@ -1,0 +1,19 @@
+:root{--o:#FF5A1F;--m:#FF2E93;--v:#7C5CFF;--g:linear-gradient(100deg,#FF5A1F 0%,#FF2E93 52%,#7C5CFF 100%);--mut:#C3BFD6;--dim:#8D88A6;--line:rgba(255,255,255,.12);
+--fh:'Space Grotesk',system-ui,sans-serif;--fs:'Instrument Serif',Georgia,serif;--fm:'JetBrains Mono',ui-monospace,monospace;--fb:'Manrope',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{color:#fff;font:400 17px/1.6 var(--fb);background:#0c0818;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:26px 56px}
+.top img{height:34px}
+.top nav{display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.05);backdrop-filter:blur(14px)}
+.top nav a{padding:9px 18px;border-radius:99px;font:600 14px var(--fh);color:#dcd8ec}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:16px 16px 16px 26px;border-radius:99px;font:500 13px var(--fm);letter-spacing:.14em;text-transform:uppercase;background:var(--g);box-shadow:0 14px 40px -12px rgba(255,46,147,.7);position:relative;overflow:hidden}
+.btn i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-120%);animation:sw 3s infinite}
+@keyframes sw{55%,100%{transform:translateX(120%)}}
+.btn.sec{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}.btn.sec::after{display:none}
+.it{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.01em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.mono{font:500 12px var(--fm);letter-spacing:.16em;text-transform:uppercase}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.up{opacity:0;transform:translateY(40px);animation:up 1s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes up{to{opacity:1;transform:none}}
