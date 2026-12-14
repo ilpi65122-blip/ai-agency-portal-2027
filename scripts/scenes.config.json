@@ -1,0 +1,67 @@
+{
+  "projects": [
+    {"id":"realestate","url":"https://srv2185258.hstgr.cloud/en","wipe":{"kind":"doors","colors":["#15130f","#3a2f20","#c9a25f"],"ink":"#f3e3c3","font":"Georgia, serif","weight":400},"scenes":[
+      {"word":"BELLANGIO","y":0,"d":1.7,"acts":[[0.2,"move",[0.45,0.7],0.8],[1.0,"scroll",900,0.7]]},
+      {"word":"Step inside","y":1500,"d":1.5,"acts":[[0.1,"scroll",1100,1.3]]},
+      {"word":"The collection","y":6760,"enter":"deal","d":2.3,"acts":[[0.9,"move",[0.31,0.62],0.5],[1.4,"lift",[0.31,0.62]],[2.0,"drop"]]},
+      {"word":"Worldwide","y":8130,"enter":"flip","d":1.8,"acts":[[0.6,"move",[0.8,0.62],0.6],[1.2,"move",[0.15,0.6],0.5]]},
+      {"word":"Featured","y":9330,"enter":"rise","d":2.1,"acts":[[0.7,"move",[0.78,0.35],0.5],[1.2,"lift",[0.78,0.35]],[1.9,"drop"]]}
+    ]},
+    {"id":"yacht","url":"http://localhost:3000/en","wipe":{"kind":"wave","colors":["#0c6fa8","#0f3f73","#0a1c3d"],"ink":"#f4e7d2","font":"Georgia, serif","weight":400},"scenes":[
+      {"word":"BELLANGIO","y":0,"d":1.6,"acts":[[0.1,"move",[0.6,0.5],0.8],[0.9,"scroll",700,0.7]]},
+      {"word":"Come aboard","y":3300,"d":1.7,"acts":[[0.1,"scroll",1100,1.5]]},
+      {"word":"The evening","y":5400,"d":1.5,"acts":[[0.1,"scroll",700,1.3]]},
+      {"word":"For sale","y":10180,"enter":"deal","d":2.6,"acts":[[0.9,"move",[0.5,0.35],0.5],[1.4,"lift",[0.5,0.35]],[2.2,"drop"]]},
+      {"word":"Find yours","y":9560,"enter":"rise","d":1.8,"acts":[[0.6,"move",[0.16,0.44],0.6]]}
+    ]},
+    {"id":"metals","url":"http://localhost:3027/","wipe":{"kind":"bars","colors":["#8a6420","#d9a441","#fbe7ab"],"ink":"#1a1307","font":"Bahnschrift, 'DIN Alternate', sans-serif","weight":700},"scenes":[
+      {"word":"PRIVATE QUOTES","y":0,"d":1.6,"acts":[[0.2,"move",[0.7,0.4],0.8],[1.0,"lift",[0.7,0.4]]]},
+      {"word":"FIVE STEPS","y":640,"enter":"flip","d":2.5,"acts":[[0.9,"move",[0.49,0.62],0.5],[1.4,"lift",[0.49,0.62]],[2.1,"drop"]]},
+      {"word":"THE VAULT","y":1240,"enter":"rise","d":2.6,"acts":[[0.5,"move",[0.25,0.6],0.6],[1.4,"move",[0.72,0.6],0.7]]},
+      {"word":"THE POUR","y":1760,"d":2.0,"acts":[[0.2,"move",[0.72,0.45],1.2]]},
+      {"word":"ONE PLACE","y":2980,"enter":"deal","d":2.0,"acts":[[0.8,"move",[0.4,0.36],0.5],[1.3,"lift",[0.4,0.36]]]}
+    ]},
+    {"id":"fuel","url":"http://localhost:4270/","wipe":{"kind":"pour","colors":["#f0c070","#c98a2b","#0c3a38"],"ink":"#fff4dc","font":"'Segoe UI', sans-serif","weight":800},"scenes":[
+      {"word":"DIESEL","y":0,"d":2.2,"acts":[[0.3,"move",[0.62,0.38],0.8],[1.2,"move",[0.88,0.5],0.6]]},
+      {"word":"ONE CARGO","y":860,"d":3.0,"acts":[[0.2,"scroll",180,2.4],[0.2,"move",[0.72,0.45],1.6]]},
+      {"word":"ONE VERSION","y":1400,"enter":"rise","d":2.6,"acts":[[0.5,"move",[0.3,0.5],0.7],[1.5,"move",[0.7,0.5],0.7]]},
+      {"word":"WHO GETS IN","y":1790,"enter":"rows","enterSel":"ol > li, .steps > *","d":2.2,"acts":[[0.8,"move",[0.25,0.61],0.5],[1.3,"lift",[0.25,0.61]]]}
+    ]},
+    {"id":"events","url":"http://localhost:5180/","wipe":{"kind":"curtain","colors":["#1b0736","#4a1a94","#7a3ff0","#ffb547"],"ink":"#ffb547","font":"Impact, 'Arial Narrow', sans-serif","weight":400},"scenes":[
+      {"word":"LIVE","y":0,"d":1.7,"acts":[[0.2,"move",[0.35,0.64],0.7],[1.0,"scroll",450,0.7]]},
+      {"word":"LIGHTS DOWN","y":560,"d":1.6,"acts":[[0.2,"scroll",420,1.3]]},
+      {"word":"BACKSTAGE","y":1330,"d":1.9,"acts":[[0.1,"scroll",560,1.6]]},
+      {"word":"DOORS OPEN","y":2250,"d":2.1,"acts":[[0.1,"scroll",600,1.8]]},
+      {"word":"YOUR SEAT","y":3250,"d":1.8,"acts":[[0.1,"scroll",330,1.2],[0.3,"move",[0.5,0.78],0.9]]}
+    ]},
+    {"id":"construction","url":"http://localhost:4329/en/","wipe":{"kind":"tiles","colors":["#14171c","#c99a3b","#e9ebee","#8f6a1c","#d9ad50"],"ink":"#ffffff","font":"'Archivo Black', 'Arial Black', sans-serif","weight":900},"scenes":[
+      {"word":"EXCALIBUR","y":0,"d":2.4,"acts":[[0.1,"scroll",1300,2.1]]},
+      {"word":"ON SITE","y":3050,"d":1.8,"acts":[[0.1,"scroll",950,1.5]]},
+      {"word":"FINISHED","y":6900,"d":2.4,"acts":[[0.1,"scroll",1650,2.1]]},
+      {"word":"EVERY FLOOR","y":9915,"d":2.1,"acts":[[0.1,"move",[0.73,0.8],0.5],[0.7,"move",[0.73,0.3],1.2]]},
+      {"word":"BEFORE / AFTER","y":10800,"d":2.0,"acts":[[0.2,"move",[0.5,0.5],0.4]]},
+      {"word":"","y":12500,"d":1.7,"acts":[[0.1,"scroll",2000,1.5]]}
+    ]},
+    {"id":"crm","vp":{"width":1200,"height":750},"url":"http://localhost:5273/dashboard","signIn":"Bellangio","wipe":{"kind":"tiles","colors":["#f9e29c","#c9e2fa","#dfd3f7","#fbd0bd","#cfe9dc"],"ink":"#14161a","font":"'Segoe UI', sans-serif","weight":800},"scenes":[
+      {"word":"DASHBOARD","open":"http://localhost:5273/dashboard","wait":1500,"d":1.9,"acts":[[0.2,"move",[0.45,0.36],0.5],[0.8,"lift",[0.45,0.36]],[1.5,"drop"]]},
+      {"word":"","cut":false,"enter":"rise","d":1.6,"acts":[[0.6,"scroll",420,0.8]]},
+      {"word":"FOR SALE","open":"http://localhost:5273/properties/sale","wait":1500,"enter":"deal","d":2.4,"acts":[[0.9,"move",[0.45,0.72],0.5],[1.5,"move",[0.93,0.28],0.6]]},
+      {"word":"SOLD","cut":false,"d":1.8,"acts":[[0.1,"click","Sold"],[1.0,"move",[0.6,0.5],0.5]]},
+      {"word":"CONNECTED","open":"http://localhost:5273/settings/integrations","wait":1500,"enter":"flip","d":2.5,"acts":[[0.9,"move",[0.5,0.5],0.5],[1.4,"lift",[0.5,0.5]],[2.0,"drop"]]}
+    ]},
+    {"id":"jarvis","vp":{"width":1200,"height":750},"url":"http://127.0.0.1:4910/","hide":["#hud-otd",".hr-line:first-child",".side-foot"],"wipe":{"kind":"iris","colors":["#04101f","#0b3358","#04101f"],"ink":"#f2c24b","font":"'Segoe UI', sans-serif","weight":700},"scenes":[
+      {"word":"MAPEXX","go":".side-item[data-page=\"home\"], .side-item","d":0.6,"acts":[[0.0,"move",[0.58,0.5],0.6]]},
+      {"cut":false,"d":3.0,"acts":[[0.0,"move",[0.6,0.95],0.3],[0.2,"type","#cmd-input","Find sea view villas in Spain under 6 million"],[1.5,"move",[0.88,0.82],0.5],[2.1,"lift",[0.82,0.8]]]},
+      {"word":"WORKFLOWS","go":".side-item[data-page=\"workspace\"]","enter":"rise","d":2.0,"acts":[[0.8,"move",[0.7,0.44],0.5],[1.3,"lift",[0.7,0.44]]]},
+      {"word":"PROPERTIES","go":".side-item[data-page=\"properties\"]","enter":"deal","d":2.4,"acts":[[0.9,"move",[0.55,0.45],0.5],[1.4,"lift",[0.55,0.45]],[2.1,"drop"]]},
+      {"word":"MISSION CONTROL","go":".side-item[data-page=\"tasks\"]","enter":"deal","d":2.2,"acts":[[0.9,"move",[0.55,0.4],0.5],[1.4,"lift",[0.55,0.4]]]}
+    ]},
+    {"id":"invoice","vp":{"width":1200,"height":750},"url":"http://localhost:8199/showcase/beent/","login":"http://localhost:3998/api/login","wipe":{"kind":"paper","colors":["#ffffff","#e9e4ff","#c9cbe0"],"ink":"#5b3df5","font":"'Segoe UI', sans-serif","weight":800},"scenes":[
+      {"word":"BEENT","open":"http://localhost:8199/showcase/beent/","wait":0,"d":3.0,"acts":[[0.4,"move",[0.72,0.5],0.8]]},
+      {"word":"DASHBOARD","open":"http://localhost:3998/#/","wait":1200,"enter":"rise","d":2.1,"acts":[[0.9,"move",[0.5,0.22],0.5],[1.3,"lift",[0.5,0.22]],[1.9,"drop"]]},
+      {"word":"INVOICES","open":"http://localhost:3998/#/invoices","wait":1200,"enter":"rows","d":2.3,"acts":[[0.9,"move",[0.8,0.36],0.5],[1.4,"lift",[0.6,0.36]],[2.0,"drop"]]},
+      {"word":"PRODUCTIEBON","open":"http://localhost:3998/#/productiebon","wait":1200,"enter":"rows","d":1.7,"acts":[[0.7,"move",[0.95,0.3],0.6]]},
+      {"word":"REPORT","open":"http://localhost:3998/#/projects","wait":1200,"enter":"rows","d":2.8,"acts":[[0.6,"move",[0.95,0.2],0.5],[1.15,"click","📊 Report"],[1.7,"move",[0.6,0.5],0.5]]}
+    ]}
+  ]
+}
