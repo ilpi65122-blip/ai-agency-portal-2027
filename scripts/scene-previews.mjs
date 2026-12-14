@@ -12,7 +12,7 @@
 // Usage: npm run scenes [-- id1 id2 ...]     Scenes live in scripts/scenes.config.json.
 //   Project: url, vp, wipe {kind, colors, ink}, hide [selectors], signIn | login (demo copies only), scenes
 //   Scene:   word  text on the transition into this scene; `cut: false` continues without a transition
-//            open | go | y   address, selector to click, or scroll position, changed behind the transition
+//            open | go | press | y   address, selector or text to click, or scroll position, changed behind the transition
 //            enter  how visible elements arrive: rise, deal, flip, rows
 //            acts   [[second, name, ...]]: move [x,y] s · tap [x,y] s · click text · scroll dy s
 //                   type selector text · lift [x,y] · drop   (x and y are 0..1 of the frame)
@@ -312,6 +312,7 @@ async function perform(page, item, vp, dir) {
     await page.evaluate(() => window.__clock.thaw());
     if (s.open) { await page.goto(s.open, { waitUntil: 'load' }); if (covered !== undefined) await page.evaluate((w) => window.__stage.cover(w), covered); await page.waitForTimeout(s.wait === 0 ? 0 : 600); }
     if (s.go) { await page.evaluate((q) => document.querySelector(q)?.click(), s.go); await page.waitForTimeout(500); }
+    if (s.press) { await page.getByText(s.press, { exact: true }).first().evaluate((e) => (e.closest('button, a') ?? e).click()); await page.waitForTimeout(500); }
     if (s.y !== undefined) await scrollTo(s.y);
     await page.waitForTimeout(s.wait ?? 500);
     await page.evaluate(() => window.__clock.freeze());
