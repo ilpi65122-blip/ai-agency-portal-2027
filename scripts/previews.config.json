@@ -7,33 +7,56 @@
     {
       "id": "realestate",
       "url": "https://srv2185258.hstgr.cloud/en",
-      "mode": "tour"
+      "mode": "tour",
+      "stopAt": 12650
     },
     {
       "id": "crm",
-      "url": "https://crm.bellangio.com/login",
-      "mode": "login"
+      "url": "http://localhost:5273/dashboard",
+      "mode": "crm",
+      "signIn": "Bellangio",
+      "viewport": {
+        "width": 1360,
+        "height": 850
+      },
+      "seconds": 34,
+      "speed": 1.3
     },
     {
       "id": "yacht",
       "url": "http://localhost:3000/en",
-      "mode": "tour"
+      "mode": "tour",
+      "stopAt": 10900
     },
     {
       "id": "metals",
       "url": "http://localhost:3027/",
-      "mode": "tour"
+      "mode": "tour",
+      "stopAt": 3700,
+      "step": 530,
+      "glide": 700,
+      "hold": 450,
+      "speed": 1
     },
     {
       "id": "fuel",
       "url": "http://localhost:4270/",
       "mode": "tour",
-      "stopAt": 2400
+      "stopAt": 1840,
+      "step": 370,
+      "glide": 800,
+      "hold": 700,
+      "speed": 1
     },
     {
       "id": "events",
       "url": "http://localhost:5180/",
-      "mode": "tour"
+      "mode": "tour",
+      "stopAt": 3750,
+      "step": 420,
+      "glide": 650,
+      "hold": 300,
+      "speed": 1
     },
     {
       "id": "construction",
