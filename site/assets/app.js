@@ -340,7 +340,7 @@ if(smooth.on){
 /* ---------- cursor + magnetic buttons ---------- */
 const cur=$('#cursor'),cdot=cur.querySelector('.dot'),cring=cur.querySelector('.ring');let mx=-100,my=-100,rx=-100,ry=-100;
 if(fine&&!reduce){document.documentElement.classList.add('cur');
- addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target.closest?.('a,button,summary,[data-view],input,select,textarea');cur.classList.toggle('view',!!e.target.closest?.('[data-view]'));cur.classList.toggle('link',!!t&&!e.target.closest('[data-view]'))},{passive:true});
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target.closest?.('a,button,summary,[role=button],input,select,textarea');cur.classList.toggle('link',!!t)},{passive:true});
 }else cur.style.display='none';
 function magnets(root=document){if(!fine||reduce)return;root.querySelectorAll('.mag').forEach(b=>{if(b._m)return;b._m=1;b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--bx',(e.clientX-r.left-r.width/2)*.28+'px');b.style.setProperty('--by',(e.clientY-r.top-r.height/2)*.38+'px')});b.addEventListener('pointerleave',()=>{b.style.setProperty('--bx','0px');b.style.setProperty('--by','0px')})})}
 
