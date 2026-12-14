@@ -1,8 +1,11 @@
-// Records a short looping motion preview of each project for the portfolio cards.
-// Usage: npm run previews [-- id1 id2 ...]
+// Records a short, natural-looking "in action" clip of each project for the portfolio cards:
+// a visible cursor drifts, hovers, types into a login field (never submits), and the page is
+// scrolled with real wheel bursts so scroll-driven animations play. Ends back at the top so it loops.
+// Usage: npm run previews [-- id1 id2 ...]      (HEADLESS=1 to hide the browser window)
 import { chromium } from 'playwright';
-import { readFile, mkdir, rename, rm, readdir } from 'node:fs/promises';
+import { readFile, mkdir, rm, readdir } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,47 +16,161 @@ const config = JSON.parse(await readFile(path.join(root, 'scripts', 'previews.co
 const only = process.argv.slice(2);
 const items = config.previews.filter((p) => only.length === 0 || only.includes(p.id));
 const viewport = config.viewport ?? { width: 1440, height: 900 };
-const hasFfmpeg = spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0;
+
+let ffmpeg = 'ffmpeg';
+if (spawnSync(ffmpeg, ['-version'], { stdio: 'ignore' }).status !== 0) {
+  try { ffmpeg = createRequire(import.meta.url)('ffmpeg-static'); } catch { ffmpeg = null; }
+}
+if (!ffmpeg) { console.error('ffmpeg not found. Run: npm i -D ffmpeg-static'); process.exit(1); }
+
+// Visible cursor + click ripple (Playwright videos do not show the real pointer).
+const CURSOR = () => {
+  const add = () => {
+    if (document.getElementById('__cur')) return;
+    const c = document.createElement('div');
+    c.id = '__cur';
+    c.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    Object.assign(c.style, { position: 'fixed', left: '0', top: '0', zIndex: 2147483647, pointerEvents: 'none', transform: 'translate(-100px,-100px)', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.45))' });
+    document.documentElement.appendChild(c);
+    addEventListener('mousemove', (e) => { c.style.transform = `translate(${e.clientX - 3}px,${e.clientY - 2}px)`; }, true);
+    addEventListener('mousedown', (e) => {
+      const r = document.createElement('div');
+      Object.assign(r.style, { position: 'fixed', left: e.clientX - 16 + 'px', top: e.clientY - 16 + 'px', width: '32px', height: '32px', borderRadius: '50%', border: '2px solid rgba(255,255,255,.9)', zIndex: 2147483646, pointerEvents: 'none', transition: 'transform .45s ease-out, opacity .45s ease-out' });
+      document.documentElement.appendChild(r);
+      requestAnimationFrame(() => { r.style.transform = 'scale(1.8)'; r.style.opacity = '0'; });
+      setTimeout(() => r.remove(), 500);
+    }, true);
+  };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', add) : add();
+};
+
+let mouse = { x: viewport.width * 0.82, y: viewport.height * 0.9 };
+const sleep = (page, ms) => page.waitForTimeout(ms);
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+async function glide(page, x, y, ms = 700) {
+  const from = { ...mouse };
+  const steps = Math.max(8, Math.round(ms / 16));
+  const bend = (Math.random() - 0.5) * 120; // slight curve, like a hand
+  for (let i = 1; i <= steps; i++) {
+    const t = ease(i / steps);
+    const nx = from.x + (x - from.x) * t + Math.sin(Math.PI * t) * bend;
+    const ny = from.y + (y - from.y) * t + Math.sin(Math.PI * t) * bend * 0.4;
+    await page.mouse.move(nx, ny);
+    await sleep(page, 16);
+  }
+  mouse = { x, y };
+}
+
+async function wheel(page, total, ms = 900) {
+  const steps = Math.max(10, Math.round(ms / 16));
+  let done = 0;
+  for (let i = 1; i <= steps; i++) {
+    const target = Math.round(total * ease(i / steps));
+    await page.mouse.wheel(0, target - done);
+    done = target;
+    await sleep(page, 16);
+  }
+}
+
+// A visible element near the middle of the screen worth hovering.
+async function pickTarget(page, selector = 'a, button, [role="button"], img, video, canvas, input') {
+  return page.evaluate(({ selector, w, h }) => {
+    const els = [...document.querySelectorAll(selector)].filter((el) => {
+      const r = el.getBoundingClientRect();
+      const s = getComputedStyle(el);
+      return r.width > 40 && r.height > 18 && r.top > 80 && r.bottom < h - 40 && r.left > 20 && r.right < w - 20 && s.visibility !== 'hidden' && s.opacity !== '0';
+    });
+    if (!els.length) return null;
+    els.sort((a, b) => {
+      const d = (el) => { const r = el.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - w / 2, r.top + r.height / 2 - h * 0.55); };
+      return d(a) - d(b);
+    });
+    const el = els[Math.floor(Math.random() * Math.min(4, els.length))];
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width * (0.35 + Math.random() * 0.3), y: r.top + r.height * (0.4 + Math.random() * 0.2) };
+  }, { selector, w: viewport.width, h: viewport.height });
+}
+
+async function hoverSomething(page, selector) {
+  const t = await pickTarget(page, selector);
+  if (t) { await glide(page, t.x, t.y, 600 + Math.random() * 300); await sleep(page, 500 + Math.random() * 400); }
+}
+
+async function scrollTour(page, bursts) {
+  let scrolled = 0;
+  for (const b of bursts) {
+    await wheel(page, b, 800 + Math.random() * 300);
+    scrolled += b;
+    await sleep(page, 350);
+    await hoverSomething(page);
+    await sleep(page, 300 + Math.random() * 300);
+  }
+  return scrolled;
+}
+
+async function loginTour(page) {
+  const email = page.locator('input[type="email"], input[name*="mail" i], input[autocomplete="username"], input[type="text"]').first();
+  const pass = page.locator('input[type="password"]').first();
+  const btn = page.locator('button[type="submit"], button:has-text("Sign in"), button:has-text("Log in"), button:has-text("Login")').first();
+  await sleep(page, 700);
+  if (await email.isVisible().catch(() => false)) {
+    const b = await email.boundingBox();
+    await glide(page, b.x + 40, b.y + b.height / 2, 900);
+    await page.mouse.down(); await page.mouse.up();
+    await email.pressSequentially('demo@ilpilabs.example', { delay: 70 }); // demo text only, never submitted
+    await sleep(page, 400);
+  }
+  if (await pass.isVisible().catch(() => false)) {
+    const b = await pass.boundingBox();
+    await glide(page, b.x + 60, b.y + b.height / 2, 600);
+    await sleep(page, 500);
+  }
+  if (await btn.isVisible().catch(() => false)) {
+    const b = await btn.boundingBox();
+    await glide(page, b.x + b.width / 2, b.y + b.height / 2, 600);
+    await sleep(page, 1200); // hover only, no click
+  }
+  await hoverSomething(page);
+  await sleep(page, 800);
+  const room = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  if (room > 200) { await wheel(page, Math.min(room, 700), 1000); await sleep(page, 900); await wheel(page, -Math.min(room, 700), 900); }
+}
 
 await mkdir(rawDir, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ headless: process.env.HEADLESS === '1', args: ['--hide-scrollbars'] });
 const failed = [];
 
 for (const item of items) {
-  const seconds = item.seconds ?? 8;
   process.stdout.write(`• ${item.id} … `);
-  const context = await browser.newContext({ viewport, recordVideo: { dir: rawDir, size: viewport } });
+  mouse = { x: viewport.width * 0.82, y: viewport.height * 0.9 };
+  const context = await browser.newContext({ viewport, recordVideo: { dir: rawDir, size: viewport }, reducedMotion: 'no-preference' });
+  await context.addInitScript(CURSOR);
   const page = await context.newPage();
+  const t0 = Date.now();
   try {
-    await page.goto(item.url, { waitUntil: 'networkidle', timeout: 30000 });
-    await page.waitForTimeout(1500); // let intro animations start
-    const half = (seconds * 1000) / 2;
-    await page.evaluate(async (half) => {
-      const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-      const target = Math.min(max, innerHeight * 3);
-      const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-      const run = (from, to) => new Promise((done) => {
-        const start = performance.now();
-        const step = (now) => {
-          const t = Math.min(1, (now - start) / half);
-          scrollTo(0, from + (to - from) * ease(t));
-          t < 1 ? requestAnimationFrame(step) : done();
-        };
-        requestAnimationFrame(step);
-      });
-      await run(0, target);
-      await run(target, 0);
-    }, half);
+    await page.goto(item.url, { waitUntil: 'load', timeout: 45000 });
+    await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+    await page.mouse.move(mouse.x, mouse.y);
+    const start = (Date.now() - t0) / 1000 + 0.4;
+    await sleep(page, 1200); // let the intro play
+    if (item.mode === 'login') {
+      await loginTour(page);
+    } else {
+      await hoverSomething(page); // a button in the hero
+      const bursts = item.bursts ?? [620, 780, 700, 860];
+      const total = await scrollTour(page, bursts);
+      await wheel(page, -total - 400, 1300); // glide back to the top so the clip loops
+      await sleep(page, 900);
+    }
+    const length = Math.min(item.seconds ?? 16, (Date.now() - t0) / 1000 - start);
     const video = page.video();
     await context.close();
-    const webm = path.join(outDir, `${item.id}.webm`);
-    await rename(await video.path(), webm);
-    if (hasFfmpeg) {
-      // trim the blank load-in, write mp4 + poster
-      spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1.5', '-i', webm, '-an', '-vf', 'scale=960:-2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '28', '-movflags', '+faststart', path.join(outDir, `${item.id}.mp4`)]);
-      spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '2', '-i', webm, '-frames:v', '1', '-vf', 'scale=960:-2', path.join(outDir, `${item.id}.jpg`)]);
-    }
-    console.log('saved');
+    const webm = await video.path();
+    const vf = 'scale=960:600:force_original_aspect_ratio=increase,crop=960:600,fps=30';
+    spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-ss', String(start), '-t', String(length), '-i', webm, '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(outDir, `${item.id}.mp4`)]);
+    spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-ss', String(start + 0.6), '-i', webm, '-frames:v', '1', '-vf', vf, '-q:v', '4', path.join(outDir, `${item.id}.jpg`)]);
+    console.log(`saved (${length.toFixed(1)} s)`);
   } catch (err) {
     await context.close().catch(() => {});
     failed.push(item.id);
@@ -63,5 +180,5 @@ for (const item of items) {
 
 await browser.close();
 for (const f of await readdir(rawDir)) await rm(path.join(rawDir, f), { force: true });
-if (!hasFfmpeg) console.log('\nffmpeg not found: only .webm files were written.');
+await rm(rawDir, { recursive: true, force: true });
 if (failed.length) console.log(`\nNot recorded (is the project running?): ${failed.join(', ')}`);

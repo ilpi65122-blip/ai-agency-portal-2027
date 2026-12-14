@@ -1,14 +1,47 @@
 {
-  "viewport": { "width": 1440, "height": 900 },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
   "previews": [
-    { "id": "realestate",   "url": "https://srv2185258.hstgr.cloud/en" },
-    { "id": "crm",          "url": "https://crm.bellangio.com/login" },
-    { "id": "yacht",        "url": "http://localhost:3000/en" },
-    { "id": "metals",       "url": "http://localhost:3027/" },
-    { "id": "fuel",         "url": "http://localhost:4270/" },
-    { "id": "events",       "url": "http://localhost:5180/" },
-    { "id": "construction", "url": "file:///C:/Users/Mire%20Link/construction-Excalibur-BCR-2027/.local/start.html" },
-    { "id": "jarvis",       "url": "https://srv2233848.hstgr.cloud/" },
-    { "id": "invoice",      "url": "https://beent.cloud/" }
+    {
+      "id": "realestate",
+      "url": "https://srv2185258.hstgr.cloud/en"
+    },
+    {
+      "id": "crm",
+      "url": "https://crm.bellangio.com/login",
+      "mode": "login"
+    },
+    {
+      "id": "yacht",
+      "url": "http://localhost:3000/en"
+    },
+    {
+      "id": "metals",
+      "url": "http://localhost:3027/"
+    },
+    {
+      "id": "fuel",
+      "url": "http://localhost:4270/"
+    },
+    {
+      "id": "events",
+      "url": "http://localhost:5180/"
+    },
+    {
+      "id": "construction",
+      "url": "file:///C:/Users/Mire%20Link/construction-Excalibur-BCR-2027/.local/start.html"
+    },
+    {
+      "id": "jarvis",
+      "url": "https://srv2233848.hstgr.cloud/",
+      "mode": "login"
+    },
+    {
+      "id": "invoice",
+      "url": "https://beent.cloud/",
+      "mode": "login"
+    }
   ]
 }
