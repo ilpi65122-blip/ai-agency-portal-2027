@@ -107,7 +107,7 @@ section{padding:120px 0;position:relative}
 .tr{display:grid;grid-template-columns:110px 1.3fr 1.2fr .8fr .8fr 90px;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid #172042;font-size:13.5px}
 .tr.th{font:600 10px "JetBrains Mono";letter-spacing:.12em;color:#6c759c}
 .st{font:700 10px "JetBrains Mono";padding:4px 9px;border-radius:7px;text-transform:uppercase;letter-spacing:.06em;transition:.3s;display:inline-block}
-.st.draft{background:#2a2f4a;color:#b7bedb}.st.approved{background:rgba(79,124,255,.18);color:#8fb0ff}.st.sent{background:rgba(34,197,94,.16);color:#4ade80}.st.paid{background:rgba(245,165,36,.16);color:#fbbf24}
+.st.parsed{background:#2a2f4a;color:#b7bedb}.st.generating{background:rgba(79,124,255,.18);color:#8fb0ff}.st.sent{background:rgba(34,197,94,.16);color:#4ade80}.st.archived{background:rgba(245,165,36,.16);color:#fbbf24}
 .pdf{font:700 11px "JetBrains Mono";padding:6px 10px;border-radius:8px;background:var(--blue);text-align:center}
 .amt{color:#4ade80;font-weight:700}
 /* agents */
@@ -153,48 +153,58 @@ footer .wrap{display:flex;justify-content:space-between}
 .demo{font:600 11px "JetBrains Mono";letter-spacing:.1em;color:#5d668c}
 @media (max-width:900px){.hero .wrap,.split{grid-template-columns:1fr}.stage{height:560px;transform:scale(.86);transform-origin:top left}.steps,.agents,.channels,.nums{grid-template-columns:1fr 1fr}.dash{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.tr{grid-template-columns:90px 1fr 80px}.tr>*:nth-child(3),.tr>*:nth-child(4),.tr>*:nth-child(5){display:none}.links{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.m,.doc{opacity:1!important;transform:none!important}}
+.rep{background:linear-gradient(180deg,#121a38,#0d1329);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 50px 100px -40px #000}
+.rep .rh{display:flex;justify-content:space-between;align-items:center}.rep .rh b{font:700 22px "Space Grotesk"}.rep .rh span{font-size:10px;color:var(--mu)}
+.rep p{color:var(--mu);font-size:13.5px;margin:6px 0 20px}.rep .pr{display:flex;justify-content:space-between;font-size:14px}
+.pbar{height:8px;border-radius:8px;background:#1b2547;margin:10px 0 16px;overflow:hidden}.pbar i{display:block;height:100%;width:62%;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--vio));transform-origin:left;transform:scaleX(0);transition:transform 1.2s .3s cubic-bezier(.2,.8,.2,1)}.rep.in .pbar i{transform:none}
+.rep .rr{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#c3c9e6}.rep .rr b{color:var(--tx)}
+.rep .mg{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font:700 20px "Space Grotesk"}.rep .mg b{color:#4ade80;font-size:30px}
+.doc{width:296px;right:-26px;top:120px;padding:22px}.doc .stamp{right:auto;left:22px;top:auto;bottom:-16px;background:#f8f9fc}
+.num b{padding-bottom:.12em}
+@media (max-width:1280px){.doc{right:0}}
+@media (max-width:900px){.doc{right:auto;left:64px;top:356px;width:270px;padding:18px}.badge-f,.flow{display:none}.stage{height:600px}}
 </style>
 </head>
 <body>
 <div class="grid-bg"></div>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#"><i>✦</i><span>Beent Smart Invoice<small>Admin portal</small></span></a>
-  <div class="links"><a href="#how">How it works</a><a href="#pipeline">Pipeline</a><a href="#agents">Agents</a><a href="#bon">Productiebon</a></div>
+  <div class="links"><a href="#how">How it works</a><a href="#pipeline">Pipeline</a><a href="#agents">Agents</a><a href="#bon">Productiebon</a><a href="#managers">Managers</a></div>
   <a class="btn" href="https://beent.cloud/">Open the portal →</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
-    <span class="pill mono"><i class="dot"></i>8 agents online</span>
+    <span class="pill mono"><i class="dot"></i>8 agents, one chat</span>
     <h1>Send a message.<br><span class="grad">Get a sent invoice.</span></h1>
-    <p class="lead">Beent turns a Telegram message from the site into a checked timesheet, productiebon or invoice. It builds the PDF, sends it to the contractor and files a copy, while you stay on the job.</p>
-    <div class="cta"><a class="btn" href="https://beent.cloud/">See it in action →</a><a class="btn ghost" href="#how">How it works</a></div>
-    <div class="chips"><span>Telegram bot</span><span>WhatsApp next</span><span>Per hour or per m²</span><span>PDF in seconds</span><span>Notion archive</span></div>
+    <p class="lead">Beent turns a chat message from the site into a checked invoice or productiebon. You reply yes, it builds the PDF, emails it and files a copy, while you stay on the job.</p>
+    <div class="cta"><a class="btn" href="#pipeline">See it in action →</a><a class="btn ghost" href="#how">How it works</a></div>
+    <div class="chips"><span>Telegram</span><span>WhatsApp</span><span>Per hour, per m² or fixed</span><span>BTW verlegd</span><span>English and Romanian</span></div>
   </div>
   <div class="stage">
     <div class="phone">
       <div class="bar"><div class="av">✦</div><div><b>Beent Bot</b><small>online</small></div></div>
       <div class="msgs" id="msgs">
-        <div class="m me">Week 50, site B: 38 hrs, 4 crew. Plaster 112 m² on floor 3.</div>
-        <div class="m bot"><span class="k">PARSED</span><br>Timesheet · 38 h × 4<br>Productiebon · 112 m²<br>Contractor · Demo Bouw B.V.</div>
-        <div class="m bot">Draft invoice INV-2026-0148 ready. Send it?<br><span class="ok">✓ Confirm &amp; send</span></div>
-        <div class="m me">Confirm</div>
-        <div class="m bot"><span class="k">SENT</span> PDF delivered to the contractor, copy archived in Notion.</div>
+        <div class="m me">Client: Demo Bouw B.V.<br>Work: Plasterboard<br>Hours: 78 at €42/hour<br>Week: 50</div>
+        <div class="m bot"><span class="k">BILLING DATA PARSED</span><br>Contractor · Demo Bouw B.V.<br>78 h × €42.00<br>Total incl. VAT · €3,963.96<br><span class="ok">✓ Yes, generate invoice</span></div>
+        <div class="m me">Yes</div>
+        <div class="m bot">Also send it to the contractor?</div>
+        <div class="m me">Yes, send</div>
+        <div class="m bot"><span class="k">SENT</span> Invoice emailed, copy archived.</div>
       </div>
     </div>
     <div class="flow"></div>
     <div class="doc" id="doc">
-      <h4>Invoice INV-2026-0148</h4>
+      <h4>Invoice DEMO-0148</h4>
       <div class="meta"><span>Demo Bouw B.V.</span><span>Week 50</span></div>
       <table>
-        <tr><td>Labour · 152 h × €42.00</td><td>€6,384.00</td></tr>
-        <tr><td>Plaster · 112 m² × €18.50</td><td>€2,072.00</td></tr>
-        <tr><td>VAT 21%</td><td>€1,775.76</td></tr>
+        <tr><td>Plasterboard · 78 h × €42.00</td><td>€3,276.00</td></tr>
+        <tr><td>VAT 21%</td><td>€687.96</td></tr>
       </table>
-      <div class="tot"><span>Total</span><span>€10,231.76</span></div>
+      <div class="tot"><span>Total</span><span>€3,963.96</span></div>
       <div class="stamp">SENT</div>
     </div>
-    <div class="badge-f" style="right:20px;top:20px"><i class="dot"></i><span><b>Data Parser</b> read 3 lines</span></div>
+    <div class="badge-f" style="right:20px;top:20px"><i class="dot"></i><span><b>Data Parser</b> read 4 lines</span></div>
     <div class="badge-f" style="right:60px;bottom:40px;animation-delay:-2s">📄 <span><b>PDF Distributor</b> sent 1 file</span></div>
   </div>
 </div></header>
@@ -202,12 +212,12 @@ footer .wrap{display:flex;justify-content:space-between}
 <div class="ticker"><div class="row" id="tick"></div></div>
 
 <section id="how"><div class="wrap">
-  <div class="head rv"><span class="mono eyebrow">How it works</span><h2>Four steps, no paperwork.</h2><p>Every message passes the same chain of agents. Code does the maths and you confirm before anything leaves.</p></div>
+  <div class="head rv"><span class="mono eyebrow">How it works</span><h2>Four steps, no paperwork.</h2><p>Every message passes the same chain of agents. Code checks the maths and you confirm before anything leaves.</p></div>
   <div class="steps" id="steps">
-    <div class="step rv"><div class="n">01</div><h3>Message the bot</h3><p>Hours, crew and m² in plain words from the site, in Telegram.</p><div class="ag mono">Telegram Bot</div></div>
-    <div class="step rv" style="transition-delay:.1s"><div class="n">02</div><h3>It reads the details</h3><p>Week, project, contractor, rate type and quantities are picked out and checked.</p><div class="ag mono">Data Parser</div></div>
-    <div class="step rv" style="transition-delay:.2s"><div class="n">03</div><h3>You confirm the draft</h3><p>The timesheet, productiebon or invoice comes back for one tap of approval.</p><div class="ag mono">Invoice Generator</div></div>
-    <div class="step rv" style="transition-delay:.3s"><div class="n">04</div><h3>Sent and archived</h3><p>The PDF goes to the contractor and a copy is filed with the project.</p><div class="ag mono">PDF Distributor · Notion</div></div>
+    <div class="step rv"><div class="n">01</div><h3>Message the bot</h3><p>Client, work, hours or m² in plain words, in Dutch or English, for one person or a whole team.</p><div class="ag mono">Telegram · WhatsApp</div></div>
+    <div class="step rv" style="transition-delay:.1s"><div class="n">02</div><h3>It reads the details</h3><p>Contractor, week, quantities, rates, payment term and VAT are picked out, and every total is recalculated.</p><div class="ag mono">Data Parser</div></div>
+    <div class="step rv" style="transition-delay:.2s"><div class="n">03</div><h3>You reply yes</h3><p>You see the summary first. Say yes, correct it or cancel. You can attach a signed timesheet too.</p><div class="ag mono">Invoice Generator</div></div>
+    <div class="step rv" style="transition-delay:.3s"><div class="n">04</div><h3>Sent and archived</h3><p>The PDF comes by email, goes to the contractor if you say so, and a copy is archived.</p><div class="ag mono">PDF Distributor · Notion</div></div>
   </div>
 </div></section>
 
@@ -246,9 +256,9 @@ footer .wrap{display:flex;justify-content:space-between}
   <div class="rv">
     <span class="mono eyebrow">Productiebon</span>
     <h2 style="font-size:clamp(34px,4.4vw,58px);line-height:1.02;margin:16px 0">Per hour or per m².<br>Both done right.</h2>
-    <p style="color:var(--mu);font-size:18px">Construction pays by the hour and by the square metre. Beent builds the productiebon from the stored rates, so every line adds up the same way every week.</p>
+    <p style="color:var(--mu);font-size:18px">Construction pays by the hour and by the square metre. Start a message with “Productiebon” and Beent builds the weekly slip from your hours per day, your m² and your rates.</p>
     <div class="toggle" id="tog"><span class="a">Per m²</span><span>Per hour</span></div>
-    <ul class="ticks"><li>Rates per contractor and per project</li><li>Weekly bonnen, numbered and dated</li><li>PDF with your logo, ready to sign</li><li>Totals computed by code, never guessed</li></ul>
+    <ul class="ticks"><li>Hours per day, Monday to Saturday</li><li>Numbered, dated and linked to the project</li><li>PDF with a box for signature and stamp</li><li>Totals computed by code, never guessed</li></ul>
   </div>
   <div class="bon rv" id="bonCard">
     <div class="t"><b>Productiebon 2026-W50</b><span id="bonType">PER M²</span></div>
@@ -259,20 +269,36 @@ footer .wrap{display:flex;justify-content:space-between}
   </div>
 </div></section>
 
+<section id="managers"><div class="wrap split">
+  <div class="rep rv" id="rep">
+    <div class="rh"><b>📊 Project report</b><span class="mono">DEMO DATA</span></div>
+    <p>Demo housing block · Demo Bouw B.V. · active</p>
+    <div class="pr"><span>Progress</span><b>62%</b></div><div class="pbar"><i></i></div>
+    <div id="repRows"></div>
+    <div class="mg"><span>Margin so far</span><b id="repMargin"></b></div>
+  </div>
+  <div class="rv">
+    <span class="mono eyebrow">For managers</span>
+    <h2 style="font-size:clamp(34px,4.4vw,58px);line-height:1.02;margin:16px 0">Ask for the margin.<br>Get it in the chat.</h2>
+    <p style="color:var(--mu);font-size:18px">Workers send invoices and productiebonnen. Managers also run their projects from the same chat, so the numbers are there while the job is still going.</p>
+    <ul class="ticks"><li>A new project from a message or a document</li><li>Payments, materials and hours added by chat</li><li>Report with progress, budget and margin</li><li>Announcements to the whole team, sent on time</li></ul>
+  </div>
+</div></section>
+
 <section><div class="wrap">
   <div class="head rv"><span class="mono eyebrow">Channels</span><h2>Where your team already talks.</h2></div>
   <div class="channels">
-    <div class="ch rv" style="--c1:#123a6b"><div><div class="big">✈︎</div><h3>Telegram</h3><p>The bot is live today. Crew leaders send hours and m² from the site.</p></div><span class="s">● CONNECTED</span></div>
-    <div class="ch rv" style="--c1:#0f4a35;transition-delay:.1s"><div><div class="big">◎</div><h3>WhatsApp</h3><p>Same flow, same agents, on the channel most crews use.</p></div><span class="s">○ NEXT</span></div>
-    <div class="ch rv" style="--c1:#3b1f6b;transition-delay:.2s"><div><div class="big">✉</div><h3>Email &amp; archive</h3><p>Invoices go out by email and every PDF is filed in Notion by project.</p></div><span class="s">● CONNECTED</span></div>
+    <div class="ch rv" style="--c1:#123a6b"><div><div class="big">✈︎</div><h3>Telegram</h3><p>Type or tap the buttons. The bot asks only for what is missing.</p></div><span class="s">● BUILT IN</span></div>
+    <div class="ch rv" style="--c1:#0f4a35;transition-delay:.1s"><div><div class="big">◎</div><h3>WhatsApp</h3><p>Same flow, same agents, on the channel most crews already use.</p></div><span class="s">● BUILT IN</span></div>
+    <div class="ch rv" style="--c1:#3b1f6b;transition-delay:.2s"><div><div class="big">✉</div><h3>Email &amp; archive</h3><p>Invoices go out by email. Every PDF is archived and logged in Notion.</p></div><span class="s">● BUILT IN</span></div>
   </div>
 </div></section>
 
 <section style="padding-top:40px"><div class="wrap nums">
   <div class="num rv"><b data-n="8">0</b><span>agents working in sequence</span></div>
-  <div class="num rv"><b data-n="3">0</b><span>document types: timesheet, productiebon, invoice</span></div>
-  <div class="num rv"><b data-n="2">0</b><span>rate models: per hour and per m²</span></div>
-  <div class="num rv"><b>1 tap</b><span>to approve before anything is sent</span></div>
+  <div class="num rv"><b data-n="2">0</b><span>languages in the chat: English and Romanian</span></div>
+  <div class="num rv"><b data-n="3">0</b><span>ways to bill: per hour, per m² or a fixed price</span></div>
+  <div class="num rv"><b>1 yes</b><span>from you before anything is made or sent</span></div>
 </div></section>
 
 <section class="final"><div class="wrap"><div class="box rv">
@@ -307,14 +333,18 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 document.querySelectorAll('[data-n]').forEach(e=>cio.observe(e));
 // pipeline (demo data; amounts = hours x rate, computed here)
 const R=[['Freelancer A','Demo Bouw B.V.',40,42],['Freelancer B','Demo Bouw B.V.',36,38.5],['Crew C (4)','North Build B.V.',152,42],['Freelancer D','Demo Renovatie',24,45],['Freelancer E','North Build B.V.',38,40]];
-const flow=['draft','approved','sent','paid'];
+const flow=['parsed','generating','sent','archived'];
 const eur=n=>'€'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 $('#rows').innerHTML=R.map((r,i)=>`<div class="tr"><span><i class="st ${flow[i%4]}" data-i="${i%4}">${flow[i%4]}</i></span><b>${r[0]}</b><span style="color:#aab2d6">${r[1]}</span><span class="amt">${eur(r[2]*r[3])}</span><span style="color:var(--mu)">${i+1}d ago</span><span class="pdf">⬇ PDF</span></div>`).join('');
 setInterval(()=>{const s=[...document.querySelectorAll('#rows .st')];const el=s[Math.floor(Math.random()*s.length)];let k=(+el.dataset.i+1)%4;el.dataset.i=k;el.className='st '+flow[k];el.textContent=flow[k]},900);
 // agents
-const A=[['Orchestrator','Routes every message to the right agent.','#4f7cff',1,92],['Telegram Bot','Talks to the crew on Telegram.','#2aa1e0',1,78],['WhatsApp Bot','Same flow on WhatsApp, coming next.','#22c55e',0,30],['Data Parser','Reads hours, m², project and week.','#8b5cf6',1,85],['Notion Storage','Files every document by project.','#64748b',0,60],['Invoice Generator','Builds the invoice from stored rates.','#f5a524',1,70],['PDF Distributor','Sends the PDF to the contractor.','#ef4444',0,55],['Project Manager','Tracks projects, weeks and crews.','#22d3ee',0,48]];
+const A=[['Orchestrator','Routes every message to the right agent.','#4f7cff',1,92],['Telegram Bot','Talks to the crew on Telegram.','#2aa1e0',1,78],['WhatsApp Bot','The same conversation on WhatsApp.','#22c55e',1,74],['Data Parser','Reads client, hours, m², week and VAT.','#8b5cf6',1,85],['Notion Storage','Keeps a record of every invoice.','#64748b',0,60],['Invoice Generator','Builds the invoice you confirmed.','#f5a524',1,70],['PDF Distributor','Emails the PDF and archives a copy.','#ef4444',0,55],['Project Manager','Tracks budget, hours and margin.','#22d3ee',0,48]];
 $('#agentGrid').innerHTML=A.map((a,i)=>`<div class="agent rv" style="--c:${a[2]};--w:${a[4]}%;transition-delay:${(i%4)*.08}s"><div class="ic">${'⚙✈◎⌘▤₪⇪◈'[i]}</div><h3>${a[0]}</h3><p>${a[1]}</p><span class="s ${a[3]?'run':''}">${a[3]?'● RUNNING':'IDLE'}</span><div class="bar2"></div></div>`).join('');
 document.querySelectorAll('#agentGrid .rv').forEach(e=>io.observe(e));
+// project report (demo data; margin = received - paid - materials, as in the app)
+const P={planned:38400,received:31200,paid:18400,materials:4210};
+$('#repRows').innerHTML=[['Revenue planned',P.planned],['Received from contractor',P.received],['Paid to workers',P.paid],['Materials',P.materials]].map(x=>`<div class="rr"><span>${x[0]}</span><b>${eur(x[1])}</b></div>`).join('');
+$('#repMargin').textContent=eur(P.received-P.paid-P.materials);
 // productiebon toggle (totals computed from qty x rate)
 const B={m2:[['Plaster walls',112,'m²',18.5],['Ceiling finish',64,'m²',21],['Corner beads',48,'m',4.25]],h:[['Plaster crew',152,'h',42],['Finishing',38,'h',45],['Site cleanup',8,'h',35]]};
 let mode='m2';function bon(){const rows=B[mode];$('#bonType').textContent=mode==='m2'?'PER M²':'PER HOUR';

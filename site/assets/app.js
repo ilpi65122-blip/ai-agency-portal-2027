@@ -30,7 +30,7 @@ const P=[
   problem:'A company running several business systems wanted one AI core to watch them, report and propose actions.',
   built:['Central AI core with secure sign-in','Agents that read connected systems through read-only doors','Reports and warnings computed in code','Proposed actions that a human approves'],
   tech:['Node.js','TypeScript','Claude','PostgreSQL'],results:['One place to see what every system is doing','Warnings before problems become costs','Humans approve every action that writes or sends']},
- {slug:'beent',vid:'invoice',img:'previews/invoice.jpg',url:'showcase/beent/',host:'beent · admin panel',name:'Beent Smart Invoice',sector:'Finance',category:'AI Automation',oneLine:'Chat-to-invoice assistant: a message becomes a timesheet, work slip or invoice PDF.',featured:1,
+ {slug:'beent',vid:'invoice',img:'previews/invoice.jpg',url:'showcase/beent/',host:'beent.cloud',name:'Beent Smart Invoice',sector:'Finance',category:'AI Automation',oneLine:'Chat-to-invoice assistant: a message becomes a checked invoice or work slip PDF.',featured:1,
   problem:'Field teams sent hours and measurements by chat, and someone retyped them into invoices every week.',
   built:['Chat bot that reads a message and drafts the document','Sender confirms before anything is saved','Timesheets, work slips per hour or m², and invoices','PDFs sent to the client','Admin panel for review'],
   tech:['Node.js','Telegram API','Claude','PDF'],results:['No retyping of hours and measurements','Documents confirmed by the person who sent them','PDF out the same day']}
