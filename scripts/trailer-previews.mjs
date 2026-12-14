@@ -4,7 +4,10 @@
 // with short whip transitions and the last one leads back to the first frame, so the clip loops.
 // Usage: npm run trailers [-- id1 id2 ...]     Shots live in scripts/trailers.config.json:
 //   y  scroll position      dy scroll distance during the shot    d  seconds
-//   z  [zoom from, to]      at [x, y] zoom centre, 0..1           click / open  done before the shot
+//   z  [zoom from, to]      at [x, y] zoom centre, 0..1           open  another address before the shot
+//   go  selector clicked before the shot      click  text clicked during it
+//   type  [selector, text] typed during the shot, then Enter
+// Per project: hide (selectors left out of the picture), signIn or login (demo copies only).
 import { chromium } from 'playwright';
 import { readFile, mkdir, rm } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -33,10 +36,10 @@ const run = (args) => {
 };
 const land = (t) => 1 - Math.pow(1 - t, 2.4); // quick start, soft landing
 
-const HIDE = () => {
+const HIDE = (extra) => {
   const add = () => {
     const s = document.createElement('style');
-    s.textContent = 'nextjs-portal, astro-dev-toolbar { display: none !important; } ::-webkit-scrollbar { display: none; }';
+    s.textContent = [...extra, 'nextjs-portal', 'astro-dev-toolbar'].join(', ') + ' { display: none !important; } ::-webkit-scrollbar { display: none; }';
     document.documentElement.appendChild(s);
   };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', add) : add();
@@ -54,6 +57,14 @@ async function signIn(page, item) {
   await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 15000 });
 }
 
+// Signs in to a demo copy that has a plain user name and password form behind /api/login.
+async function apiLogin(context, item) {
+  if (new URL(item.login).hostname !== 'localhost') throw new Error('login is only for demo copies on localhost');
+  const data = { username: process.env.DEMO_USER, password: process.env.DEMO_USER_PASSWORD };
+  const res = await context.request.post(item.login, { data });
+  if (!res.ok()) throw new Error('demo login failed: set DEMO_USER and DEMO_USER_PASSWORD');
+}
+
 async function scrollTo(page, y) {
   // Travel with the wheel: scroll-driven scenes and lazy sections only react to real scrolling.
   for (let i = 0; i < 60; i++) {
@@ -67,15 +78,19 @@ async function scrollTo(page, y) {
 
 async function shoot(page, shot, dir, vp) {
   if (shot.open) { await page.goto(shot.open, { waitUntil: 'load' }); await page.waitForTimeout(900); }
+  if (shot.go) await page.locator(shot.go).first().click();
   if (shot.y !== undefined) await scrollTo(page, shot.y);
   await page.waitForTimeout(shot.wait ?? 700);
   const frames = Math.round((shot.d + CUT) * FPS);
   const clickAt = shot.click ? Math.round(frames * 0.3) : -1;
+  const keys = shot.type ? [...shot.type[1]] : [];
+  if (shot.type) await page.locator(shot.type[0]).first().click();
   let done = 0;
   for (let i = 0; i < frames; i++) {
     const target = Math.round((shot.dy ?? 0) * land(i / (frames - 1)));
     if (target !== done) { await page.mouse.wheel(0, target - done); done = target; }
     if (i === clickAt) await page.getByText(shot.click, { exact: true }).first().click();
+    if (keys.length) { await page.keyboard.type(keys.splice(0, 2).join('')); if (!keys.length) await page.keyboard.press('Enter'); }
     await page.screenshot({ path: path.join(dir, `${String(i).padStart(4, '0')}.jpg`), type: 'jpeg', quality: 95 });
   }
   const [z0, z1] = shot.z ?? [1, 1.06];
@@ -96,10 +111,11 @@ for (const item of items) {
   process.stdout.write(`• ${item.id} … `);
   const vp = item.viewport ?? { width: 1440, height: 900 };
   const context = await browser.newContext({ viewport: vp, reducedMotion: 'no-preference' });
-  await context.addInitScript(HIDE);
+  await context.addInitScript(HIDE, item.hide ?? []);
   const page = await context.newPage();
   try {
     if (item.signIn) await signIn(page, item);
+    if (item.login) await apiLogin(context, item);
     await page.goto(item.url, { waitUntil: 'load', timeout: 45000 });
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await page.waitForTimeout(2500);
