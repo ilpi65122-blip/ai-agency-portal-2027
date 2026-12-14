@@ -2,12 +2,13 @@
 
 Portfolio site for iLPi Labs: a dark, scroll-driven front page and a library of project cards with looping motion previews.
 
-- **Hosting:** Vercel (free tier). Every push to `main` deploys to production; every pull request gets a preview URL.
+- **Hosting (now):** GitHub Pages. `.github/workflows/pages.yml` publishes `site/` on every push to `main`.
+- **Hosting (later):** Vercel (free tier), already configured by `vercel.json`; see below.
 - **CI:** `.github/workflows/ci.yml` installs, lints, type-checks and builds on every push and pull request (each step runs only when the matching npm script exists).
 - **Site:** static files in `site/` (no build step); Vercel serves that folder as-is (`vercel.json`).
 - **Motion previews:** short looping videos in `site/previews/`, recorded with `scripts/record-previews.mjs`.
 
-## Connect Vercel (one time)
+## Move to Vercel later (one time)
 
 1. Sign in at <https://vercel.com> with GitHub.
 2. **Add New → Project**, import this repository. Vercel detects the framework; keep the defaults.
