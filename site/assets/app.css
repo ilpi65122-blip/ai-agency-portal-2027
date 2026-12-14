@@ -428,3 +428,19 @@ form.sent .ok{display:block}
   .hero .pill{flex-wrap:wrap;border-radius:18px}
   .hero h1{font-size:clamp(46px,13vw,64px)}
 }
+
+/* hero: live work wall */
+.hero .lw{position:absolute;right:-12%;top:-30%;width:78%;height:160%;perspective:1600px;z-index:1;pointer-events:none;transform:translate3d(0,calc(var(--hp,0)*-140px),0);opacity:calc(1 - var(--hp,0)*.5)}
+.lw-tilt{position:absolute;inset:0;display:flex;gap:22px;transform:rotateX(14deg) rotateY(-22deg) rotateZ(-8deg);transform-style:preserve-3d}
+.lw-col{flex:1;display:flex;flex-direction:column;gap:22px;will-change:transform}
+.lw-card{border-radius:18px;overflow:hidden;background:#140c26;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);flex:none}
+.lw-card .chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;background:rgba(255,255,255,.05);font:500 10px var(--fm);letter-spacing:.12em;color:#bdb6d6;text-transform:uppercase}
+.lw-card .chrome i{width:7px;height:7px;border-radius:50%;background:#ffffff30}
+.lw-card .chrome b{margin-left:8px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-card .media img,.lw-card .media video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero .lw-fade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#120a20 0%,#120a20 36%,rgba(18,10,32,.82) 50%,transparent 72%),linear-gradient(0deg,#0d0c22 0%,transparent 22%),linear-gradient(180deg,#130a21 0%,transparent 20%)}
+.hero h1 .it{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.02em;padding-right:.06em;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .pill.live{padding:9px 18px}
+.hero .pill.live i{width:8px;height:8px;border-radius:50%;background:#2ee59d;box-shadow:0 0 0 0 #2ee59d99;animation:lwp 1.6s infinite}
+@keyframes lwp{70%{box-shadow:0 0 0 10px #2ee59d00}}
+@media (max-width:760px){.hero .lw{right:-40%;top:-10%;width:130%;height:120%;opacity:.35}.hero .lw-fade{background:linear-gradient(0deg,#0d0c22 10%,rgba(13,12,34,.6) 60%,rgba(13,12,34,.4))}}

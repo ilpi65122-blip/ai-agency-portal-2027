@@ -77,6 +77,22 @@ const sectors=()=>{const m={};for(const p of P)m[p.sector]=(m[p.sector]||0)+1;re
 const contour=()=>`<svg class="contour" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:14},(_,i)=>`<path d="M0 ${120+i*48} C 300 ${60+i*52}, 500 ${220+i*40}, 800 ${140+i*50} S 1100 ${90+i*55}, 1200 ${160+i*46}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`).join('')}</svg>`;
 const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='img/r-prism.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand><img src="${img}" alt="" loading="lazy"><div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31205550100','WhatsApp us','sec',1)}</div></div></div></section>`;
 
+/* ---------- hero live wall ---------- */
+const WALL=[['bellangio','bellangio-crm','bellangio-yachts'],['pmgt-2027','bellangio-live','excalibur-bcr'],['diesel-global-trading','beent','bellangio']];
+function wallCols(){
+ return WALL.map(col=>{const ps=col.map(s=>P.find(p=>p.slug===s)).filter(Boolean);const cards=[...ps,...ps].map(p=>`<div class="lw-card"><div class="chrome"><i></i><i></i><i></i><b>${esc(p.host)}</b></div><div class="media"><img src="previews/${p.vid}.jpg" alt="" data-vid="${p.vid}"></div></div>`).join('');return `<div class="lw-col">${cards}</div>`}).join('');
+}
+function startWall(){
+ const tilt=$('.lw-tilt');if(!tilt||reduce)return;
+ const cols=$$('.lw-col',tilt),speeds=[-34,28,-24];
+ if(innerWidth>=760)$$('img[data-vid]',tilt).forEach(im=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.poster=im.src;v.setAttribute('muted','');v.setAttribute('playsinline','');v.src=`previews/${im.dataset.vid}.mp4`;im.replaceWith(v)});
+ let id,t0=performance.now(),mx=0,my=0,cx=0,cy=0;
+ const mm=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5};addEventListener('mousemove',mm);
+ const f=now=>{const t=(now-t0)/1000;cols.forEach((c,i)=>{const h=c.scrollHeight/2;if(!h)return;let y=(t*speeds[i])%h;if(speeds[i]>0)y-=h;c.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`});
+  cx+=(mx-cx)*.06;cy+=(my-cy)*.06;tilt.style.transform=`rotateX(${(14-cy*8).toFixed(2)}deg) rotateY(${(-22+cx*10).toFixed(2)}deg) rotateZ(-8deg)`;id=requestAnimationFrame(f)};
+ id=requestAnimationFrame(f);cleanup.push(()=>{cancelAnimationFrame(id);removeEventListener('mousemove',mm)});
+}
+
 /* ---------- views ---------- */
 const V={};
 V.home=()=>{
@@ -84,13 +100,12 @@ V.home=()=>{
  const rot=['real estate','trading desks','construction','concerts','AI agents'];
  return `
 <section class="hero scene" data-dot="Intro">
-  <div id="hero-gl" aria-hidden="true"></div>
-  <img class="fallback" src="img/r-prism.jpg" alt="" id="hero-fallback">
-  <div class="hero-wall" aria-hidden="true"><div class="stack">${feat.slice(0,4).map((p,i)=>`<div style="--z:${[60,-40,20,-80][i]};--fy:${[260,-200,320,-260][i]}" class="frame"><div class="chrome"><i></i><i></i><i></i><b>${esc(p.host)}</b></div><div class="media"><img src="previews/${p.vid}.jpg" alt=""></div></div>`).join('')}</div></div>
+  <div class="lw" aria-hidden="true"><div class="lw-tilt">${wallCols()}</div></div>
+  <div class="lw-fade"></div>
   <div class="wrap">
-    <div class="pill rv"><b>iLPi Labs</b><span>From idea to working AI product</span></div>
-    <h1 class="split rv">${split('AI systems that run')} <span class="rot" aria-live="polite">${rot.map((r,i)=>`<span class="${i?'':'on'}">${r}</span>`).join('')}</span></h1>
-    <p class="lead rv" style="--d:.5s">iLPi Labs designs, builds and hosts AI agents, CRMs, trading platforms and web portals for companies that want software working for them.</p>
+    <div class="pill live rv"><i></i><span>Real work, playing live</span></div>
+    <h1 class="split rv">${split('From idea to')} <em class="it">working</em> ${split('AI product.')}</h1>
+    <p class="lead rv" style="--d:.5s">iLPi Labs designs, builds and hosts AI agents, CRMs, trading platforms and web portals. Everything on this wall is work we built.</p>
     <div class="cta rv" style="--d:.65s">${btn('#library','See the work')}${btn('#contact','Start a project','sec')}</div>
     <div class="trust rv" style="--d:.8s"><div><b data-count="9">0</b><span>Platforms shipped</span></div><div><b data-count="${sectors().length}">0</b><span>Industries</span></div><div><b data-count="3" data-unit="">0</b><span>Languages per build</span></div></div>
   </div>
@@ -262,6 +277,7 @@ function wire(){
  $$('video[data-auto]').forEach(v=>playObs.observe(v));
  $$('.pinstory .step').forEach(s=>stepObs.observe(s));
  $$('.ms').forEach(s=>msObs.observe(s));
+ startWall();
  // hero rotating phrase
  const rot=$$('.hero .rot>span');if(rot.length&&!reduce){let i=0;const id=setInterval(()=>{const a=rot[i];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),900);i=(i+1)%rot.length;rot[i].classList.add('on')},2600);cleanup.push(()=>clearInterval(id))}
  // filters (library + industry tiles)
@@ -347,7 +363,7 @@ function frameLoop(t){
  if(fine||!reduce){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;cdot.style.transform=`translate(${mx}px,${my}px)`;cring.style.transform=`translate(${rx}px,${ry}px)`}
  if(!reduce)drawFx(t);
  // hero: wall assembles as the 3D prisms break apart
- const hero=$('.hero');if(hero){const p=Math.min(1,Math.max(0,y/(vh*.8)));hero.style.setProperty('--hp',p);const wall=hero.querySelector('.hero-wall');if(wall){wall.style.setProperty('--wo',Math.min(1,p*1.6));wall.style.setProperty('--wp',p)}window.__heroP=p}
+ const hero=$('.hero');if(hero){const p=Math.min(1,Math.max(0,y/(vh*.8)));hero.style.setProperty('--hp',p);}
  // stacking stories
  $$('.story').forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty('--sp',Math.min(1,Math.max(0,1-r.top/vh)))});
  // horizontal industries
