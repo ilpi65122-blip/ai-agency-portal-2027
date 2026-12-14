@@ -96,6 +96,9 @@ section{padding:110px 0}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{display:block;transition:transform .4s}
+.shot{display:block}
+.cs{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:var(--pink)}
+.meta h3 a:hover{color:var(--pink)}
 .card[hidden]{display:none}
 .shot{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#0f0c14;border:1px solid var(--line);transition:border-color .35s,box-shadow .35s}
 .card:hover .shot,.card:focus-visible .shot{border-color:rgba(255,46,147,.6);box-shadow:0 20px 70px -24px rgba(255,46,147,.6),0 0 0 1px rgba(124,92,255,.3)}
@@ -297,8 +300,8 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:70px 0 26px;overflow:h
 .hx .trust{justify-content:center;gap:44px}
 .hx .trust b{font-size:30px}
 .rot{display:inline-grid;text-align:left}
-.rot span{grid-area:1/1;opacity:0;transform:translateY(35%);transition:opacity .55s,transform .55s;white-space:nowrap}
-.rot span.on{opacity:1;transform:none}
+.rot span{grid-area:1/1;opacity:0;transform:translateY(-30%);transition:opacity .25s,transform .25s;white-space:nowrap}
+.rot span.on{opacity:1;transform:none;transition:opacity .5s .25s,transform .5s .25s}
 .cue{position:absolute;bottom:28px;left:50%;translate:-50% 0;width:28px;height:46px;border:2px solid rgba(255,255,255,.35);border-radius:16px}
 .cue span{position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--grad);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{60%{transform:translateY(14px);opacity:0}}
@@ -384,8 +387,8 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:70px 0 26px;overflow:h
 
 <footer><div class="wrap">
   <div class="fcols">
-    <div><a class="logo" href="#"><img src="brand/ilpi-labs-logo-dark-bg.svg" alt="iLPi Labs" width="154" height="70"></a><p>AI systems that run real businesses. Agents, CRMs, trading desks, web portals and automation, built and hosted by one team.</p></div>
-    <div><h4>Work</h4><a href="#library">Library</a><a href="#p-meridian-estates">Real estate</a><a href="#p-stratum-metals">Commodities</a><a href="#p-atlas-orchestrator">AI agents</a></div>
+    <div><a class="logo" href="#"><img src="brand/ilpi-labs-logo-dark-bg.svg" alt="iLPi Labs" width="154" height="70"></a><p>From idea to working AI product. Agents, CRMs, trading desks, web portals and automation, built and hosted by one team.</p></div>
+    <div><h4>Work</h4><a href="#library">Library</a><a href="#p-bellangio">Real estate</a><a href="#p-rare-metals">Commodities</a><a href="#p-mapexx">AI agents</a></div>
     <div><h4>Agency</h4><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     <div><h4>Contact</h4><a href="#contact">hello@ilpilabs.example</a><a href="#contact">+31 20 555 0100</a><a href="#contact">WhatsApp</a></div>
   </div>
@@ -400,44 +403,44 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:70px 0 26px;overflow:h
 {
 /* ---------- data ---------- */
 const P=[
- {slug:'meridian-estates',vid:'realestate',name:'Meridian Estates',sector:'Real Estate',category:'Web Portal',oneLine:'Global property portal with listings in 40+ countries, off-market access and free valuations.',featured:1,
+ {slug:'bellangio',vid:'realestate',url:'https://srv2185258.hstgr.cloud/en',name:'Bellangio',sector:'Real Estate',category:'Web Portal',oneLine:'Global property portal with listings in 40+ countries, off-market access and free valuations.',featured:1,
   problem:'An international property group needed one portal for homes, rentals, holiday homes and investment property across more than 40 countries, with private listings for registered buyers.',
   built:['Multilingual listing portal with search by country, type and price','Off-market listings visible only to registered clients','Free valuation request flow for sellers','Market pages per country and city','Fast image-led design that works on any phone'],
   tech:['Next.js','React','Node.js','PostgreSQL','Tailwind'],results:['One portal for 40+ countries','Private off-market channel for serious buyers','Valuation leads straight to the sales team']},
- {slug:'keystone-crm',vid:'crm',name:'Keystone CRM',sector:'Real Estate',category:'CRM',oneLine:'Agency CRM with property pipelines, linked contacts and automatic tasks on every status change.',featured:1,
+ {slug:'bellangio-crm',vid:'crm',url:'https://crm.bellangio.com/login',name:'Bellangio CRM',sector:'Real Estate',category:'CRM',oneLine:'Agency CRM with property pipelines, linked contacts and automatic tasks on every status change.',featured:1,
   problem:'A real estate agency tracked properties, owners and buyers in spreadsheets and lost follow-ups between agents.',
   built:['Property pipeline from prospect to sold','Every contact linked to its property dossiers','Tasks created automatically on each status change','Multi-workspace sign-in for agency teams'],
   tech:['TypeScript','Node.js','PostgreSQL','React'],results:['One shared record per property','No missed follow-ups between agents','Clear pipeline view for management']},
- {slug:'azure-marine',vid:'yacht',gen:'yacht',name:'Azure Marine',sector:'Yachting',category:'Web Portal',oneLine:'Yacht brokerage platform for listing, presenting and selling vessels.',
+ {slug:'yacht-brokerage',vid:'yacht',gen:'yacht',name:'Yacht Brokerage',sector:'Yachting',category:'Web Portal',oneLine:'Yacht brokerage platform for listing, presenting and selling vessels.',
   problem:'A yacht broker needed a premium place to present vessels for sale and charter to international buyers.',
   built:['Fleet listings with specifications and galleries','Sale and charter enquiries','Broker dashboard for new listings'],tech:['Next.js','React','Node.js'],results:['Case study details coming soon']},
- {slug:'stratum-metals',vid:'metals',gen:'metals',name:'Stratum Metals',sector:'Commodities',category:'Trading Platform',oneLine:'Rare metals trading desk with offers, deals and counterparties in one place.',featured:1,
+ {slug:'rare-metals',vid:'metals',gen:'metals',name:'Rare Metals Trading',sector:'Commodities',category:'Trading Platform',oneLine:'Rare metals trading desk with offers, deals and counterparties in one place.',featured:1,
   problem:'A metals trader handled offers, counterparties and deal documents across e-mail and chat.',
   built:['Offer book for precious and rare metals','Counterparty records and deal history','Deal documents generated from stored data'],tech:['React','Node.js','PostgreSQL'],results:['Case study details coming soon']},
- {slug:'petrolink',vid:'fuel',gen:'fuel',name:'Petrolink',sector:'Energy',category:'Trading Platform',oneLine:'Fuel trading platform that tracks offers, contracts and deliveries.',
+ {slug:'fuel-trading',vid:'fuel',gen:'fuel',name:'Fuel Trading',sector:'Energy',category:'Trading Platform',oneLine:'Fuel trading platform that tracks offers, contracts and deliveries.',
   problem:'A fuel trading desk needed one view of offers, contracts and deliveries across products and buyers.',
   built:['Offers and contracts per product','Delivery tracking','Price board for the desk'],tech:['React','Node.js','PostgreSQL'],results:['Case study details coming soon']},
- {slug:'pulse-live',vid:'events',gen:'events',name:'Pulse Live',sector:'Events',category:'Platform',oneLine:'Event and concert platform covering planning, line-ups and ticketing.',
+ {slug:'events-concerts',vid:'events',gen:'events',name:'Events & Concerts',sector:'Events',category:'Platform',oneLine:'Event and concert platform covering planning, line-ups and ticketing.',
   problem:'An events organiser ran planning, artists and ticket sales in separate tools.',
   built:['Event and line-up planning','Venue and schedule pages','Ticketing flow'],tech:['React','Vite','Node.js'],results:['Case study details coming soon']},
- {slug:'ironframe',vid:'construction',name:'Ironframe',sector:'Construction',category:'Management Suite',oneLine:'Construction management suite: crews, weekly hours and m², invoices, costs and margin.',featured:1,
+ {slug:'excalibur-bcr',vid:'construction',name:'Excalibur BCR',sector:'Construction',category:'Management Suite',oneLine:'Construction management suite: crews, weekly hours and m², invoices, costs and margin.',featured:1,
   problem:'A construction team leader staffs crews for large contractors, bills per hour or per m², and needed to see the margin on every job.',
   built:['Scroll-driven 3D public website in English, Dutch and Polish','CRM for contractors, crews, projects, rates and weekly registers','Chat bot that turns a message into a timesheet or invoice','Supervising agent that flags budget, time and margin risks','Every amount computed from stored rates and quantities'],
   tech:['Astro','Three.js','GSAP','Node.js','PostgreSQL','Telegram API','Claude'],results:['Margin visible per job and per week','Invoices built from approved hours and m²','One system across four connected apps']},
- {slug:'atlas-orchestrator',vid:'jarvis',name:'Atlas Orchestrator',sector:'AI Agents',category:'Agent System',oneLine:'Jarvis-style supervisor that runs and monitors a team of AI agents.',featured:1,
+ {slug:'mapexx',vid:'jarvis',url:'https://srv2233848.hstgr.cloud/',name:'MAPEXX',sector:'AI Agents',category:'Agent System',oneLine:'Jarvis-style supervisor that runs and monitors a team of AI agents.',featured:1,
   problem:'A company running several business systems wanted one AI core to watch them, report and propose actions.',
   built:['Central AI core with secure sign-in','Agents that read connected systems through read-only doors','Reports and warnings computed in code','Proposed actions that a human approves'],
   tech:['Node.js','TypeScript','Claude','PostgreSQL'],results:['One place to see what every system is doing','Warnings before problems become costs','Humans approve every action that writes or sends']},
- {slug:'ledgerly',vid:'invoice',name:'Ledgerly',sector:'Finance',category:'AI Automation',oneLine:'Chat-to-invoice assistant: a message becomes a timesheet, work slip or invoice PDF.',featured:1,
+ {slug:'beent',vid:'invoice',url:'https://beent.cloud/',name:'Beent Smart Invoice',sector:'Finance',category:'AI Automation',oneLine:'Chat-to-invoice assistant: a message becomes a timesheet, work slip or invoice PDF.',featured:1,
   problem:'Field teams sent hours and measurements by chat, and someone retyped them into invoices every week.',
   built:['Chat bot that reads a message and drafts the document','Sender confirms before anything is saved','Timesheets, work slips per hour or m², and invoices','PDFs sent to the client','Admin panel for review'],
   tech:['Node.js','Telegram API','Claude','PDF'],results:['No retyping of hours and measurements','Documents confirmed by the person who sent them','PDF out the same day']}
 ];
 const S=[
- {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',proof:['atlas-orchestrator'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
- {id:'platforms',name:'CRM and business platforms',short:'Custom CRMs, trading desks and management suites.',proof:['keystone-crm','ironframe'],get:['One source of truth for your records','Pipelines, tasks and documents','Money computed from stored data','Roles and secure sign-in'],icon:'M4 6h16M4 12h16M4 18h10'},
- {id:'portals',name:'Web portals',short:'Fast, multilingual, scroll-driven public sites.',proof:['meridian-estates','azure-marine'],get:['Design with motion that sells','Listings, search and lead forms','Several languages from day one','Hosting and care'],icon:'M3 5h18v14H3z M3 9h18'},
- {id:'bots',name:'Automation bots',short:'Chat bots that turn messages into documents and records.',proof:['ledgerly'],get:['Telegram and WhatsApp bots','Message to timesheet, slip or invoice','Confirmation before saving','PDFs sent automatically'],icon:'M4 5h16v11H8l-4 4z'}
+ {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',proof:['mapexx'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
+ {id:'platforms',name:'CRM and business platforms',short:'Custom CRMs, trading desks and management suites.',proof:['bellangio-crm','excalibur-bcr'],get:['One source of truth for your records','Pipelines, tasks and documents','Money computed from stored data','Roles and secure sign-in'],icon:'M4 6h16M4 12h16M4 18h10'},
+ {id:'portals',name:'Web portals',short:'Fast, multilingual, scroll-driven public sites.',proof:['bellangio','yacht-brokerage'],get:['Design with motion that sells','Listings, search and lead forms','Several languages from day one','Hosting and care'],icon:'M3 5h18v14H3z M3 9h18'},
+ {id:'bots',name:'Automation bots',short:'Chat bots that turn messages into documents and records.',proof:['beent'],get:['Telegram and WhatsApp bots','Message to timesheet, slip or invoice','Confirmation before saving','PDFs sent automatically'],icon:'M4 5h16v11H8l-4 4z'}
 ];
 const T=['Claude','Next.js','React','Node.js','TypeScript','PostgreSQL','Three.js','GSAP','Astro','Telegram','WhatsApp','Tailwind','Vite','Docker'];
 const FAQ=[
@@ -465,7 +468,8 @@ const GEN={
 const media=(p,eager)=>p.gen
  ? GEN[p.gen](esc(p.name))+`<video src="previews/${p.vid}.mp4" muted loop playsinline preload="metadata" aria-hidden="true" onerror="this.remove()" onloadeddata="this.previousElementSibling.style.display='none'"></video>`
  : `<video src="previews/${p.vid}.mp4" poster="previews/${p.vid}.jpg" muted loop playsinline preload="${eager?'auto':'metadata'}" aria-hidden="true"></video>`;
-const card=p=>`<a class="card reveal" href="#p-${p.slug}" data-sector="${esc(p.sector)}"><div class="shot">${media(p)}<span class="pv">Preview <span class="arrow">→</span></span></div><div class="meta"><div><h3>${esc(p.name)}</h3><p>${esc(p.oneLine)}</p></div><span class="tag">${esc(p.category)}</span></div></a>`;
+const go=p=>p.url?`href="${p.url}" target="_blank" rel="noopener"`:`href="#p-${p.slug}"`;
+const card=p=>`<article class="card reveal" data-sector="${esc(p.sector)}"><a class="shot" ${go(p)} aria-label="${p.url?'Open the live site of ':'Case study: '}${esc(p.name)}">${media(p)}<span class="pv">${p.url?'Open live site <span class="arrow">↗</span>':'Preview <span class="arrow">→</span>'}</span></a><div class="meta"><div><h3><a href="#p-${p.slug}">${esc(p.name)}</a></h3><p>${esc(p.oneLine)}</p><a class="cs" href="#p-${p.slug}">Case study <span class="arrow">→</span></a></div><span class="tag">${esc(p.category)}</span></div></article>`;
 const yours=`<div class="panel yours reveal"><div class="label">Your project here</div><h3>Want a platform built around your business?</h3><p>Bespoke builds for companies that need more than a template.</p><a href="#contact">Start a project <span class="arrow">→</span></a></div>`;
 const icon=d=>`<div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></div>`;
 const head=(l,h,p)=>`<div class="head reveal"><div><div class="label">${l}</div><h2>${h}</h2></div>${p?`<p>${p}</p>`:''}</div>`;
@@ -487,7 +491,7 @@ V.home=()=>{
   <div class="veil" id="veil"></div>
   <span class="beam b1" id="beam1"></span><span class="beam b2" id="beam2"></span>
   <div class="hx-copy wrap" id="hxCopy">
-   <a class="pill" href="#library"><i>New</i>Nine platforms live across eight industries <span class="arrow">→</span></a>
+   <a class="pill" href="#library"><i>iLPi Labs</i>From idea to working AI product <span class="arrow">→</span></a>
    <h1 class="words">${words.map((w,i)=>`<span class="w" style="--d:${.15+i*.12}s">${w}</span>`).join(' ')} <span class="w" style="--d:${.15+words.length*.12}s"><span class="rot" id="rot">${['real estate.','trading desks.','construction.','events.'].map((t,i)=>`<span class="g${i?'':' on'}">${t}</span>`).join('')}</span></span></h1>
    <p class="lead w" style="--d:.9s">iLPi Labs designs, builds and hosts AI agents, CRMs, trading platforms and web portals for companies that want software working for them.</p>
    <div class="cta w" style="--d:1.05s"><a class="btn pri" href="#library">See the work <span class="arrow">→</span></a><a class="btn sec" href="#contact">Start a project</a></div>
@@ -528,12 +532,12 @@ V.home=()=>{
 </div></section>
 
 <section class="spot" style="padding-top:0"><div class="wrap spot-in">
- <div class="spot-media"><div class="player">${media(bySlug('ironframe'))}</div></div>
+ <div class="spot-media"><div class="player">${media(bySlug('excalibur-bcr'))}</div></div>
  <div class="spot-text">
-  <div class="label">Spotlight · Construction</div><h2>Ironframe: margin visible on every job</h2>
-  <div class="chapter reveal"><h3>The problem</h3><p>${esc(bySlug('ironframe').problem)}</p></div>
-  <div class="chapter reveal"><h3>What we built</h3><ul class="ticks">${bySlug('ironframe').built.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
-  <div class="chapter reveal"><h3>What changed</h3><ul class="ticks">${bySlug('ironframe').results.map(b=>`<li>${esc(b)}</li>`).join('')}</ul><a class="btn sec" href="#p-ironframe">Read the case <span class="arrow">→</span></a></div>
+  <div class="label">Spotlight · Construction</div><h2>Excalibur BCR: margin visible on every job</h2>
+  <div class="chapter reveal"><h3>The problem</h3><p>${esc(bySlug('excalibur-bcr').problem)}</p></div>
+  <div class="chapter reveal"><h3>What we built</h3><ul class="ticks">${bySlug('excalibur-bcr').built.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
+  <div class="chapter reveal"><h3>What changed</h3><ul class="ticks">${bySlug('excalibur-bcr').results.map(b=>`<li>${esc(b)}</li>`).join('')}</ul><a class="btn sec" href="#p-excalibur-bcr">Read the case <span class="arrow">→</span></a></div>
  </div>
 </div></section>
 
@@ -557,7 +561,7 @@ function flowSVG(){
  </svg>`;
 }
 V.library=()=>`
-<header class="page-top"><div class="wrap"><div class="label reveal">${P.length} projects in the library</div><h1 class="reveal">The <span class="g">library</span></h1><p class="reveal">Every platform here runs for a real business. Names are shown as demo names to protect our clients.</p></div></header>
+<header class="page-top"><div class="wrap"><div class="label reveal">${P.length} projects in the library</div><h1 class="reveal">The <span class="g">library</span></h1><p class="reveal">Every platform here runs for a real business. Open any card to visit the live system, or read the case study.</p></div></header>
 <section style="padding-top:10px"><div class="wrap">
  <div class="chips reveal" id="chips" role="group" aria-label="Filter by sector">${[['All',P.length],...sectors()].map(([s,n])=>`<button aria-pressed="${s==='All'}" data-s="${esc(s)}">${esc(s)}<small>${n}</small></button>`).join('')}</div>
  <div class="grid" id="lib">${P.map(card).join('')}${yours}</div>
@@ -568,8 +572,8 @@ V.project=slug=>{
  return `
 <header class="page-top"><div class="wrap"><a class="label reveal" href="#library">← Library</a><h1 class="reveal">${esc(p.name)}</h1><p class="reveal">${esc(p.oneLine)}</p></div></header>
 <section style="padding-top:10px"><div class="wrap">
- <div class="dhero"><div class="player reveal">${media(p,true)}</div>
-  <dl class="panel facts reveal"><div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div><div><dt>Category</dt><dd>${esc(p.category)}</dd></div><div><dt>Tech</dt><dd class="chipset">${p.tech.map(t=>`<span>${esc(t)}</span>`).join('')}</dd></div><div><a class="btn pri" href="#contact">Build something similar <span class="arrow">→</span></a></div></dl></div>
+ <div class="dhero"><a class="player reveal" ${go(p)}>${media(p,true)}</a>
+  <dl class="panel facts reveal"><div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div><div><dt>Category</dt><dd>${esc(p.category)}</dd></div><div><dt>Tech</dt><dd class="chipset">${p.tech.map(t=>`<span>${esc(t)}</span>`).join('')}</dd></div><div class="cta">${p.url?`<a class="btn pri" href="${p.url}" target="_blank" rel="noopener">Visit live site <span class="arrow">↗</span></a>`:''}<a class="btn ${p.url?'sec':'pri'}" href="#contact">Build something similar <span class="arrow">→</span></a></div></dl></div>
  <div class="cols">
   <div class="panel reveal"><div class="label">The problem</div><h3 style="margin-top:12px">Why it was needed</h3><p>${esc(p.problem)}</p></div>
   <div class="panel reveal"><div class="label">What we built</div><h3 style="margin-top:12px">The system</h3><ul class="ticks">${p.built.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
@@ -618,7 +622,7 @@ function route(){
  else if(V[h]&&h!=='project')view=h;
  else if(h&&document.getElementById(h)){return}
  app.innerHTML=V[view](arg);
- document.title=(view==='home'?'iLPi Labs · AI systems that run real businesses':(view==='project'?(bySlug(arg)?.name||'Project'):view[0].toUpperCase()+view.slice(1))+' · iLPi Labs');
+ document.title=(view==='home'?'iLPi Labs · From idea to working AI product':(view==='project'?(bySlug(arg)?.name||'Project'):view[0].toUpperCase()+view.slice(1))+' · iLPi Labs');
  for(const a of document.querySelectorAll('#menu a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+(view==='project'?'library':view)),a.getAttribute('aria-current')!==null&&a.setAttribute('aria-current','page');
  $('#menu').classList.remove('open');
  scrollTo({top:0,behavior:'instant'});
