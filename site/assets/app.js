@@ -1,0 +1,409 @@
+/* iLPi Labs portal: data, views, router and interactions (no build step) */
+(()=>{
+/* ---------- data ---------- */
+const P=[
+ {slug:'bellangio',vid:'realestate',img:'previews/realestate.jpg',url:'https://srv2185258.hstgr.cloud/en',host:'bellangio · real estate',name:'BELLANGIO',sector:'Real Estate',category:'Web Portal',oneLine:'Global property portal with listings in 40+ countries, off-market access and free valuations.',featured:1,
+  problem:'An international property group needed one portal for homes, rentals, holiday homes and investment property across more than 40 countries, with private listings for registered buyers.',
+  built:['Multilingual listing portal with search by country, type and price','Off-market listings visible only to registered clients','Free valuation request flow for sellers','Market pages per country and city','Fast image-led design that works on any phone'],
+  tech:['Next.js','React','Node.js','PostgreSQL','Tailwind'],results:['One portal for 40+ countries','Private off-market channel for serious buyers','Valuation leads straight to the sales team']},
+ {slug:'bellangio-crm',vid:'crm',img:'previews/crm.jpg',url:'https://crm.bellangio.com/login',host:'crm.bellangio.com',name:'Bellangio CRM',sector:'Real Estate',category:'CRM',oneLine:'Agency CRM with property pipelines, linked contacts and automatic tasks on every status change.',featured:1,
+  problem:'A real estate agency tracked properties, owners and buyers in spreadsheets and lost follow-ups between agents.',
+  built:['Dashboard with tasks, appointments, leads and viewing requests','Property pipeline from prospect to sold, for sale, rent and auction','Every contact linked to its property dossiers','Integrations with listing portals, telephony, accounting and AI texts','Mission Control for automatic tasks'],
+  tech:['TypeScript','Node.js','PostgreSQL','React'],results:['One shared record per property','No missed follow-ups between agents','Listings published to partner portals from one place']},
+ {slug:'bellangio-yachts',vid:'yacht',img:'img/yacht.jpg',host:'private demo · yachts',name:'Bellangio Yachts',sector:'Yachting',category:'Web Portal',oneLine:'Cinematic yacht brokerage site for Europe: yachts for sale, sell your yacht, services and offices.',
+  problem:'A new European yacht brokerage needed a launch site that feels like the product it sells: calm, cinematic and premium.',
+  built:['Scroll-driven film hero along the Riviera','Yachts for sale and a sell-your-yacht flow','Services and offices pages','Light and dark display modes'],tech:['Next.js','React','GSAP'],results:['Opening in 2027','Full case study coming soon']},
+ {slug:'pmgt-2027',vid:'metals',img:'img/bullion.jpg',host:'private demo · synthetic data',name:'PMGT 2027',sector:'Commodities',category:'Trading Platform',oneLine:'Private wholesale bullion desk: one request, private supplier quotes, like-for-like comparison, every step audited.',featured:1,
+  problem:'Wholesale bullion buyers compare supplier quotes by email and lose track of who offered what, on which terms.',
+  built:['A buyer opens a case and invites named suppliers','Each supplier quotes privately; nobody sees a competitor','Like-for-like comparison where missing costs show as gaps','Every change writes an audit event','A simulated assistant that explains and drafts, never decides'],tech:['React','Node.js','PostgreSQL'],results:['Shown here as a demo with synthetic data','No orders, funds or real market prices in the demo']},
+ {slug:'diesel-global-trading',vid:'fuel',img:'img/tanker.jpg',host:'private pilot · fictional data',name:'Diesel Global Trading',sector:'Energy',category:'Trading Platform',oneLine:'Private diesel trading desk that takes a deal from enquiry to settled cargo on one shared cargo record.',
+  problem:'Quotes in email, revised windows in chat and missing specification sheets leave buyers unsure which terms to sign.',
+  built:['One cargo ID with one agreed revision','Offers opened up term by term, earlier versions kept','Route view to the delivery port','Operator review and named invitations','Five roles on one shared record'],tech:['React','Node.js','PostgreSQL'],results:['Pilot with fictional people, companies and prices']},
+ {slug:'bellangio-live',vid:'events',img:'img/stage.jpg',host:'private demo · concerts',name:'Bellangio Live',sector:'Events',category:'Web Portal',oneLine:'Concert organiser site with an immersive stage hero, concert calendar, venues, productions and ticket links.',
+  problem:'A concert organiser wanted fans to feel the show before they buy, then find the date and ticket in two clicks.',
+  built:['Film hero that walks from the crowd to backstage','Concert calendar and venue pages','Productions overview','Official ticket links and presale alerts'],tech:['React','Vite','GSAP'],results:['Full case study coming soon']},
+ {slug:'excalibur-bcr',vid:'construction',img:'img/c-tower-dusk.jpg',host:'excalibur-bcr · local build',name:'Excalibur BCR',sector:'Construction',category:'Management Suite',oneLine:'Construction management suite: crews, weekly hours and m², invoices, costs and margin.',featured:1,
+  problem:'A construction team leader staffs crews for large contractors, bills per hour or per m², and needed to see the margin on every job.',
+  built:['Scroll-driven 3D public website in English, Dutch and Polish','CRM for contractors, crews, projects, rates and weekly registers','Chat bot that turns a message into a timesheet or invoice','Supervising agent that flags budget, time and margin risks','Every amount computed from stored rates and quantities'],
+  tech:['Astro','Three.js','GSAP','Node.js','PostgreSQL','Telegram API','Claude'],results:['Margin visible per job and per week','Invoices built from approved hours and m²','One system across four connected apps']},
+ {slug:'mapexx',vid:'jarvis',img:'img/r-orbs.jpg',url:'https://srv2233848.hstgr.cloud/',host:'mapexx · agent core',name:'MAPEXX',sector:'AI Agents',category:'Agent System',oneLine:'Jarvis-style supervisor that runs and monitors a team of AI agents.',featured:1,
+  problem:'A company running several business systems wanted one AI core to watch them, report and propose actions.',
+  built:['Central AI core with secure sign-in','Agents that read connected systems through read-only doors','Reports and warnings computed in code','Proposed actions that a human approves'],
+  tech:['Node.js','TypeScript','Claude','PostgreSQL'],results:['One place to see what every system is doing','Warnings before problems become costs','Humans approve every action that writes or sends']},
+ {slug:'beent',vid:'invoice',img:'previews/invoice.jpg',url:'showcase/beent/',host:'beent.cloud · presentation',name:'Beent Smart Invoice',sector:'Finance',category:'AI Automation',oneLine:'Chat-to-invoice assistant: a message becomes a timesheet, work slip or invoice PDF.',featured:1,
+  problem:'Field teams sent hours and measurements by chat, and someone retyped them into invoices every week.',
+  built:['Chat bot that reads a message and drafts the document','Sender confirms before anything is saved','Timesheets, work slips per hour or m², and invoices','PDFs sent to the client','Admin panel for review'],
+  tech:['Node.js','Telegram API','Claude','PDF'],results:['No retyping of hours and measurements','Documents confirmed by the person who sent them','PDF out the same day']}
+];
+const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/c-room-2-frame.jpg','AI Agents':'img/r-orbs.jpg','Finance':'img/r-wave.jpg'};
+const S=[
+ {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',img:'img/r-orbs.jpg',proof:['mapexx'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
+ {id:'platforms',name:'CRM and business platforms',short:'Custom CRMs, trading desks and management suites.',img:'img/bullion.jpg',proof:['bellangio-crm','pmgt-2027','excalibur-bcr'],get:['One source of truth for your records','Pipelines, tasks and documents','Money computed from stored data','Roles and secure sign-in'],icon:'M4 6h16M4 12h16M4 18h10'},
+ {id:'portals',name:'Web portals',short:'Fast, multilingual, scroll-driven public sites.',img:'img/yacht.jpg',proof:['bellangio','bellangio-yachts','bellangio-live'],get:['Design with motion that sells','Listings, search and lead forms','Several languages from day one','Hosting and care'],icon:'M3 5h18v14H3z M3 9h18'},
+ {id:'bots',name:'Automation bots',short:'Chat bots that turn messages into documents and records.',img:'img/r-wave.jpg',proof:['beent'],get:['Telegram and WhatsApp bots','Message to timesheet, slip or invoice','Confirmation before saving','PDFs sent automatically'],icon:'M4 5h16v11H8l-4 4z'}
+];
+const T=['Claude','Next.js','React','Node.js','TypeScript','PostgreSQL','Three.js','GSAP','Astro','Telegram','WhatsApp','Tailwind','Vite','Docker'];
+const FAQ=[
+ ['How long does a build take?','Most platforms go live in 6 to 12 weeks. You see working screens every week, and we agree the scope in writing before we start.'],
+ ['Do you work with companies outside the Netherlands?','Yes. We work with clients internationally and build in English, Dutch, Polish and other languages on request.'],
+ ['Who owns the code?','You do. The code lives in your repository and runs on your own server or account.'],
+ ['How do you keep AI safe in a business?','Numbers are computed by code, not by a model. Agents read through read-only connections, and any action that writes, sends or publishes waits for a human to approve it.'],
+ ['What happens after launch?','We host, monitor and update the platform, and add features in small releases.']
+];
+const FLAG=[
+ {slug:'bellangio',bg:'previews/realestate.jpg',k:'Real estate · Web portal',h:'One portal for <em>40+</em> countries.',li:['Homes, rentals, holiday homes and investment property in one search','Off-market listings for registered buyers only','Valuation requests straight to the sales team'],phone:'img/re.jpg'},
+ {slug:'pmgt-2027',bg:'img/bullion.jpg',k:'Commodities · Trading desk',h:'Bullion quotes, kept <em>private.</em>',li:['One request, private quotes from invited suppliers','Like-for-like comparison where gaps never count as zero','Every step written to an audit trail (demo, synthetic data)'],phone:'img/r-prism.jpg'},
+ {slug:'mapexx',bg:'img/r-orbs.jpg',k:'AI agents · Supervisor',h:'One core that <em>watches</em> every system.',li:['Agents read connected systems through read-only doors','Signals and warnings computed in code, not guessed','A human approves every action that writes or sends'],phone:'img/r-rings.jpg'},
+ {slug:'excalibur-bcr',bg:'img/c-tower-dusk.jpg',k:'Construction · Management suite',h:'Margin, visible on <em>every</em> job.',li:['Crews, weekly hours and m² measured per project','Invoices built from approved hours, never typed twice','A chat bot and a supervising agent around one CRM'],phone:'img/c-room-4-ceiling.jpg'}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bySlug=s=>P.find(p=>p.slug===s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const split=(html)=>{let i=0;return html.replace(/(<[^>]+>)|([^<\s]+)/g,(m,tag,word)=>tag?tag:`<span class="w"><i style="--i:${i++}">${word}</i></span>`)};
+const arrow='<i class="arr">→</i>';
+const btn=(href,txt,cls='pri',ext)=>`<a class="btn ${cls} mag" href="${href}"${ext?' target="_blank" rel="noopener"':''}><span>${txt}</span>${arrow}</a>`;
+const label=t=>`<div class="label">${t}</div>`;
+const frame=(p,opts={})=>`<div class="frame"><div class="chrome"><i></i><i></i><i></i><b>${esc(p.host||p.name)}</b></div><div class="media"><video muted loop playsinline preload="${opts.eager?'auto':'none'}" poster="previews/${p.vid}.jpg" ${opts.auto?'data-auto':''}><source src="previews/${p.vid}.mp4" type="video/mp4"></video></div></div>`;
+const card=(p,i=0)=>`<article class="card rv" style="--d:${(i%3)*.08}s" data-sector="${esc(p.sector)}" data-slug="${p.slug}">
+  <div class="tilt" data-view="${p.slug}" role="button" tabindex="0" aria-label="Open ${esc(p.name)} in the viewer">${frame(p,{auto:1})}<span class="glare"></span><span class="float">${p.url?'Live site ↗':'Preview'}</span></div>
+  <div class="meta"><div><h3>${esc(p.name)}</h3><p>${esc(p.oneLine)}</p><div class="links"><a class="link" href="#p-${p.slug}">Case study →</a>${p.url?`<a class="link" href="${p.url}" target="_blank" rel="noopener">Live site ↗</a>`:''}</div></div><span class="tag">${esc(p.category)}</span></div></article>`;
+const head=(l,h,p)=>`<div class="head"><div>${label(l)}<h2 class="split rv">${split(h)}</h2></div>${p?`<p class="lead rv" style="--d:.2s">${p}</p>`:''}</div>`;
+const icon=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const sectors=()=>{const m={};for(const p of P)m[p.sector]=(m[p.sector]||0)+1;return Object.entries(m)};
+const contour=()=>`<svg class="contour" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:14},(_,i)=>`<path d="M0 ${120+i*48} C 300 ${60+i*52}, 500 ${220+i*40}, 800 ${140+i*50} S 1100 ${90+i*55}, 1200 ${160+i*46}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`).join('')}</svg>`;
+const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='img/r-prism.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand><img src="${img}" alt="" loading="lazy"><div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31205550100','WhatsApp us','sec',1)}</div></div></div></section>`;
+
+/* ---------- hero live wall ---------- */
+const WALL=[['bellangio','bellangio-crm','bellangio-yachts'],['pmgt-2027','bellangio-live','excalibur-bcr'],['diesel-global-trading','beent','bellangio']];
+function wallCols(){
+ return WALL.map(col=>{const ps=col.map(s=>P.find(p=>p.slug===s)).filter(Boolean);const cards=[...ps,...ps].map(p=>`<div class="lw-card"><div class="chrome"><i></i><i></i><i></i><b>${esc(p.host)}</b></div><div class="media"><img src="previews/${p.vid}.jpg" alt="" data-vid="${p.vid}"></div></div>`).join('');return `<div class="lw-col">${cards}</div>`}).join('');
+}
+function startWall(){
+ const tilt=$('.lw-tilt');if(!tilt||reduce)return;
+ const cols=$$('.lw-col',tilt),speeds=[-34,28,-24];
+ if(innerWidth>=760)$$('img[data-vid]',tilt).forEach(im=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.poster=im.src;v.setAttribute('muted','');v.setAttribute('playsinline','');v.src=`previews/${im.dataset.vid}.mp4`;im.replaceWith(v)});
+ let id,t0=performance.now(),mx=0,my=0,cx=0,cy=0;
+ const mm=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5};addEventListener('mousemove',mm);
+ const f=now=>{const t=(now-t0)/1000;cols.forEach((c,i)=>{const h=c.scrollHeight/2;if(!h)return;let y=(t*speeds[i])%h;if(speeds[i]>0)y-=h;c.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`});
+  cx+=(mx-cx)*.06;cy+=(my-cy)*.06;tilt.style.transform=`rotateX(${(14-cy*8).toFixed(2)}deg) rotateY(${(-22+cx*10).toFixed(2)}deg) rotateZ(-8deg)`;id=requestAnimationFrame(f)};
+ id=requestAnimationFrame(f);cleanup.push(()=>{cancelAnimationFrame(id);removeEventListener('mousemove',mm)});
+}
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>{
+ const feat=P.filter(p=>p.featured);
+ const rot=['real estate','trading desks','construction','concerts','AI agents'];
+ return `
+<section class="hero scene" data-dot="Intro">
+  <div class="lw" aria-hidden="true"><div class="lw-tilt">${wallCols()}</div></div>
+  <div class="lw-fade"></div>
+  <div class="wrap">
+    <div class="pill live rv"><i></i><span>Real work, playing live</span></div>
+    <h1 class="split rv">${split('From idea to')} <em class="it">working</em> ${split('AI product.')}</h1>
+    <p class="lead rv" style="--d:.5s">iLPi Labs designs, builds and hosts AI agents, CRMs, trading platforms and web portals. Everything on this wall is work we built.</p>
+    <div class="cta rv" style="--d:.65s">${btn('#library','See the work')}${btn('#contact','Start a project','sec')}</div>
+    <div class="trust rv" style="--d:.8s"><div><b data-count="9">0</b><span>Platforms shipped</span></div><div><b data-count="${sectors().length}">0</b><span>Industries</span></div><div><b data-count="3" data-unit="">0</b><span>Languages per build</span></div></div>
+  </div>
+  <div class="cue"><i></i>Scroll</div>
+</section>
+
+<div class="ticker" aria-label="Technology we use"><div class="row">${[...T,...T].map(t=>`<span>${t}</span>`).join('')}</div></div>
+
+<section class="scene" data-dot="Work">${contour()}<div class="wrap">
+  ${head('Selected work','Products that are <em>live</em> and working.','Every card plays the real product. Hover to tilt it, click to open it full screen.')}
+  <div class="grid">${feat.map(card).join('')}</div>
+  <div class="cta" style="margin-top:56px;justify-content:center">${btn('#library','Open the full library')}</div>
+</div></section>
+
+<section class="stories" data-dot="Stories">${FLAG.map((f,i)=>{const p=bySlug(f.slug);return `
+  <div class="story" style="z-index:${i+1}"><div class="bg" style="background-image:url(${f.bg})"></div><div class="tint"></div>
+   <div class="wrap"><div>
+     <div class="num"><b>0${i+1}</b>${esc(f.k)}</div>
+     <h2 class="split rv">${split(f.h)}</h2>
+     <ul>${f.li.map((l,j)=>`<li class="rv" style="--d:${.15+j*.1}s">${esc(l)}</li>`).join('')}</ul>
+     <div class="cta rv">${btn('#p-'+p.slug,'Read the case')}${p.url?btn(p.url,'Visit live site','sec',1):''}</div>
+   </div><div style="position:relative"><div class="device">${frame(p,{auto:1})}</div><div class="phone"><img src="${f.phone}" alt="" loading="lazy"></div></div></div>
+  </div>`}).join('')}</section>
+
+<section class="hscroll" data-dot="Industries" id="ind"><div class="pin">
+  <div class="wrap">${head('Industries we build for','Eight sectors, <em>one</em> standard.','Click a sector to filter the library.')}</div>
+  <div class="track">${sectors().map(([s,n])=>`<a class="tile" href="#library" data-filter="${esc(s)}"><img src="${SECT[s]||'img/r-rings.jpg'}" alt="" loading="lazy"><span class="go">→</span><div class="t"><b>${n} project${n>1?'s':''}</b><h3>${esc(s)}</h3></div></a>`).join('')}<div style="flex:none;width:12vw"></div></div>
+</div></section>
+
+<section class="light scene" data-dot="Services"><div class="wrap">
+  ${head('What we build','Four services, <em>one</em> team.','From the first sketch to the server it runs on. Each service comes with a live project as proof.')}
+  <div class="svc">${S.map((s,i)=>`<a href="#services" class="rv" style="--d:${i*.08}s"><div class="im"><img src="${s.img}" alt="" loading="lazy"></div><div class="tx"><div class="ic">${icon(s.icon)}</div><h3>${s.name}</h3><p>${s.short}</p><span class="n">Proof · ${s.proof.map(x=>bySlug(x).name).join(', ')}</span></div></a>`).join('')}</div>
+</div></section>
+
+<section class="pinstory scene" data-dot="How it works"><div class="wrap">
+  ${head('How an AI system works','A message goes in. A <em>checked</em> result comes out.')}
+  <div class="cols">
+    <div class="steps">${[
+      ['01 · Message in','Someone sends a message.','A field worker types hours in Telegram, a buyer opens a request, a sensor reports a value. Nothing new to learn.','img/r-wave.jpg',['Telegram','WhatsApp','Web form']],
+      ['02 · Agents work','Agents read and draft.','Specialised agents read the connected systems through read-only doors and draft the timesheet, quote or report.','img/r-orbs.jpg',['Read-only doors','Drafts only']],
+      ['03 · Code checks','Code does the numbers.','Every amount is computed from stored rates and quantities. A model never invents money.','img/bullion.jpg',['Rates × quantities','Audit trail']],
+      ['04 · Human approves','A person says yes.','Anything that writes, sends or publishes waits for a human to approve it, in one tap.','img/c-office-unfinished.jpg',['One-tap approval','Roles']],
+      ['05 · Result out','The result lands.','The invoice PDF goes out, the CRM updates, the warning reaches the right person.','previews/crm.jpg',['PDF sent','CRM updated']]
+    ].map(([k,h,p,img,chips],i)=>`<div class="step" data-step="${i}"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="mini" style="display:none"><img src="${img}" alt="" loading="lazy"></div></div>`).join('')}</div>
+    <div><div class="stage">${[['img/r-wave.jpg',['Telegram','WhatsApp','Web form']],['img/r-orbs.jpg',['Read-only doors','Drafts only']],['img/bullion.jpg',['Rates × quantities','Audit trail']],['img/c-office-unfinished.jpg',['One-tap approval','Roles']],['previews/crm.jpg',['PDF sent','CRM updated']]].map(([img,ch],i)=>`<div class="shot${i?'':' on'}" data-shot="${i}"><img src="${img}" alt="" loading="lazy"><div class="cap">${ch.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('')}</div></div>
+  </div>
+</div></section>
+
+<section class="scene" data-dot="Process" style="--sx:20%;--sy:30%"><div class="wrap">
+  ${head('From idea to working AI product','A route you can <em>see</em>, week by week.')}
+  <div class="timeline" id="tl"><svg class="path" aria-hidden="true"><line x1="2" y1="0" x2="2" y2="100%"/><line class="draw" x1="2" y1="0" x2="2" y2="100%"/></svg>
+   ${[['Week 0','Brief','A call and a written brief: who it is for, what it must do and what done looks like.','img/c-room-1-measure.jpg'],
+      ['Week 1–2','Prototype','Clickable screens and the data model. You see the product before a line of production code.','img/c-room-2-frame.jpg'],
+      ['Week 2–8','Build','Design, code and tests in short loops, shown to you every week on a live preview.','img/c-room-3-board.jpg'],
+      ['Launch','Go live','Deployed on your server, in your languages, with your team trained to run it.','img/c-room-4-ceiling.jpg'],
+      ['After','Care','Hosting, monitoring and small releases. Agents watch the system and warn before it costs money.','img/c-tower-dusk.jpg']
+     ].map(([k,h,p,img])=>`<div class="ms"><span class="dotm"></span><div class="txt"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p></div><div class="pic"><img src="${img}" alt="" loading="lazy"></div></div>`).join('')}
+  </div>
+</div></section>
+
+<section class="numbers scene" data-dot="Numbers"><div class="bgimg" style="background-image:url(img/stage.jpg)"></div><div class="wrap">
+  ${head('In numbers','Built, shipped, <em>running.</em>','Demo figures until launch.')}
+  <div class="stats">${[[9,'','Platforms shipped'],[sectors().length,'','Industries served'],[6,' wks','Typical time to first launch'],[100,'%','Code owned by the client']].map(([n,u,l],i)=>`<div class="rv" style="--d:${i*.08}s"><b class="gt" data-count="${n}" data-unit="${u}">0${u}</b><span>${l}</span></div>`).join('')}</div>
+</div></section>
+
+<section class="light scene" data-dot="Questions"><div class="wrap faqwrap">
+  <div><div class="img"><img src="img/r-rings.jpg" alt="" loading="lazy"></div></div>
+  <div>${label('Questions')}<h2 class="split rv" style="margin:18px 0 40px">${split('What buyers <em>ask</em> us.')}</h2>${FAQ.map(([q,a],i)=>`<details class="rv" style="--d:${i*.06}s"${i?'':' open'}><summary>${q}<i>+</i></summary><p>${a}</p></details>`).join('')}</div>
+</div></section>
+
+${ctaBand()}`};
+
+V.library=()=>`
+<section class="phead scene"><img class="bgart" src="img/r-rings.jpg" alt="" aria-hidden="true"><div class="wrap">
+  ${label(`Library · ${P.length} projects`)}<h1 class="split rv">${split('The <em>library.</em>')}</h1>
+  <p class="lead rv">Every card plays the real product. Filter by sector, tilt a card, or open it full screen with next and previous.</p>
+</div></section>
+<section style="padding-top:0" data-dot="Projects"><div class="wrap">
+  <div class="filters" role="tablist"><button class="on" data-f="All">All<sup>${P.length}</sup></button>${sectors().map(([s,n])=>`<button data-f="${esc(s)}">${esc(s)}<sup>${n}</sup></button>`).join('')}</div>
+  <div class="grid" id="lib">${P.map(card).join('')}<div class="card rv" data-sector="*"><a class="yours" href="#contact"><span class="tag" style="align-self:flex-start">Your project here</span><h3>Want a platform built around your business?</h3><p>Bespoke builds for companies that need more than a template.</p><span class="link">Start a project →</span></a></div></div>
+</div></section>${ctaBand()}`;
+
+V.project=slug=>{const p=bySlug(slug);if(!p)return V.library();const i=P.indexOf(p),prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length];
+ return `
+<section class="pd-hero" data-dot="Overview"><div class="bg" style="background-image:url(${p.img})"></div><div class="wrap">
+  <div>${label(`${esc(p.sector)} · ${esc(p.category)}`)}<h1 class="split rv">${split(esc(p.name))}</h1>
+   <p class="lead rv">${esc(p.oneLine)}</p>
+   <div class="cta rv" style="margin-top:34px">${p.url?btn(p.url,'Visit live site','pri',1):''}${btn('#library','Back to library','sec')}</div></div>
+  <div class="device rv">${frame(p,{auto:1,eager:1})}</div>
+</div></section>
+<section style="padding-top:60px" data-dot="Case"><div class="wrap">
+  <div class="pd-body">
+   <div class="box rv">${label('The problem')}<h3>Why it was built</h3><p class="lead" style="font-size:17px">${esc(p.problem)}</p></div>
+   <div class="box rv" style="--d:.1s">${label('What we built')}<h3>${p.built.length} parts</h3><ul>${p.built.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
+   <div class="box rv">${label('Results')}<h3>What changed</h3><ul>${p.results.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>
+   <div class="box rv" style="--d:.1s">${label('Technology')}<h3>Stack</h3><div class="techs">${p.tech.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+  </div>
+  <div class="pnav"><a href="#p-${prev.slug}"><img src="${prev.img}" alt="" loading="lazy"><b>← Previous</b><h3>${esc(prev.name)}</h3></a><a href="#p-${next.slug}"><img src="${next.img}" alt="" loading="lazy"><b>Next →</b><h3>${esc(next.name)}</h3></a></div>
+</div></section>${ctaBand('Want one like <em>this?</em>')}`};
+
+V.services=()=>`
+<section class="phead scene"><img class="bgart" src="img/r-orbs.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
+<section style="padding-top:0"><div class="wrap">${S.map((s,i)=>{const pr=bySlug(s.proof[0]);return `<div class="srow" data-dot="${esc(s.name.split(' ')[0])}">
+  <div class="si rv"><img src="${s.img}" alt="" loading="lazy">${frame(pr,{auto:1})}</div>
+  <div>${label('0'+(i+1))}<h2 class="split rv">${split(s.name)}</h2><p class="lead rv">${s.short}</p><ul>${s.get.map(g=>`<li class="rv">${g}</li>`).join('')}</ul><div class="cta rv">${s.proof.map((x,j)=>j?`<a class="link" href="#p-${x}">${bySlug(x).name} →</a>`:btn('#p-'+x,'See '+bySlug(x).name)).join('')}</div></div></div>`}).join('')}</div></section>
+<section class="light scene" data-dot="Process"><div class="wrap">${head('How we work','Brief, build, <em>launch.</em>')}
+ <div class="vals">${[['Brief','A call and a written brief: who it is for, what it must do and what done looks like.','img/c-room-1-measure.jpg'],['Build','Design, code and tests in short loops. You see working screens every week.','img/c-room-3-board.jpg'],['Launch','Deployed on your server in your languages, with your team trained to run it.','img/c-tower-dusk.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><img src="${img}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
+</div></section>${ctaBand()}`;
+
+V.about=()=>`
+<section class="phead scene"><img class="bgart" src="img/r-prism.jpg" alt="" aria-hidden="true"><div class="wrap">${label('About')}<h1 class="split rv">${split('Small team. <em>Working</em> software.')}</h1><p class="lead rv">iLPi Labs is an international AI agency. We design, build and host the systems companies run on: agents, CRMs, trading desks, web portals and chat bots.</p></div></section>
+<section class="scene" data-dot="Reach"><div class="wrap about-grid">
+  <div>${label('International reach')}<h2 class="split rv" style="margin:18px 0 24px">${split('Built for clients <em>across</em> borders.')}</h2><p class="lead rv">Our products serve buyers and teams in more than 40 countries, in English, Dutch, Polish and other languages on request. Drag the globe to turn it.</p></div>
+  <canvas id="globe" aria-label="Globe with the countries our products serve"></canvas>
+</div></section>
+<section class="light scene" data-dot="Values"><div class="wrap">${head('How we work','Three rules we <em>never</em> bend.')}
+ <div class="vals">${[['Code does the numbers','Every amount is computed from stored data. A model never invents money.','img/bullion.jpg'],['Humans approve','Agents draft and warn. A person approves anything that writes, sends or publishes.','img/c-office-unfinished.jpg'],['You own it','Your code, your server, your data. No lock-in.','img/r-prism.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><img src="${img}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
+</div></section>${ctaBand()}`;
+
+V.contact=()=>`
+<section class="phead scene"><img class="bgart" src="img/r-rings.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Contact')}<h1 class="split rv">${split('Start a <em>project.</em>')}</h1><p class="lead rv">Tell us what your business runs on. We reply within one working day with a first plan.</p></div></section>
+<section style="padding-top:0" data-dot="Form"><div class="wrap contact-grid">
+  <form class="box rv" id="cform" novalidate>
+   <label>Name<input required name="name" autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
+   <label>Email<input required type="email" name="email" autocomplete="email"></label>
+   <label>Project type<select name="type"><option>AI agents</option><option>CRM or business platform</option><option>Web portal</option><option>Automation bot</option><option>Not sure yet</option></select></label>
+   <label class="full">Message<textarea name="msg" required></textarea></label>
+   <div class="full" style="grid-column:1/-1"><button class="btn pri mag" type="submit"><span>Send message</span>${arrow}</button></div>
+   <div class="ok" role="status">Thanks. This demo form does not send yet; we will connect it before launch.</div>
+  </form>
+  <div class="cinfo rv" style="--d:.1s">
+   <a class="row" href="mailto:hello@ilpilabs.example"><i>@</i><span><small>Email</small>hello@ilpilabs.example</span></a>
+   <a class="row" href="tel:+31205550100"><i>☏</i><span><small>Phone</small>+31 20 555 0100</span></a>
+   <a class="row" href="https://wa.me/31205550100" target="_blank" rel="noopener"><i>✆</i><span><small>WhatsApp</small>Chat with us</span></a>
+   <div class="pic"><img src="img/r-orbs.jpg" alt="" loading="lazy"></div>
+   <p class="mono" style="color:var(--dim)">Contact details shown are demo data</p>
+  </div>
+</div></section>`;
+
+/* ---------- router ---------- */
+const app=$('#app');let cleanup=[];
+function route(){
+ cleanup.forEach(f=>f());cleanup=[];closeViewer(true);
+ const h=location.hash.slice(1);
+ let html,view='home';
+ if(h.startsWith('p-')){html=V.project(h.slice(2));view='project'}
+ else if(V[h]&&h!=='project'){html=V[h]();view=h}
+ else html=V.home();
+ app.innerHTML=html;document.body.dataset.view=view;
+ $$('#menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+ $('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ scrollTo(0,0);smooth.reset();
+ wire();
+ document.title=(view==='home'?'iLPi Labs · From idea to working AI product':view==='project'?`${bySlug(h.slice(2))?.name||'Project'} · iLPi Labs`:`${h[0].toUpperCase()+h.slice(1)} · iLPi Labs`);
+ window.dispatchEvent(new CustomEvent('ilpi:view',{detail:view}));
+}
+addEventListener('hashchange',route);
+
+/* ---------- observers ---------- */
+const playObs=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&!reduce){v.preload='auto';v.play().catch(()=>{})}else v.pause()}},{threshold:.25});
+const revObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target)}},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const cntObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cntObs.unobserve(e.target);const el=e.target,n=+el.dataset.count,u=el.dataset.unit||'',t0=performance.now();if(reduce){el.textContent=n+u;continue}const f=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(n*(1-(1-k)**4));el.textContent=v+u;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}},{threshold:.5});
+const stepObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=e.target.dataset.step;$$('.pinstory .step').forEach(s=>s.classList.toggle('on',s===e.target));$$('.pinstory .shot').forEach(s=>s.classList.toggle('on',s.dataset.shot===i))}},{rootMargin:'-45% 0px -45% 0px'});
+const msObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('in')},{rootMargin:'0px 0px -35% 0px'});
+
+function wire(){
+ $$('.rv,.split').forEach(el=>revObs.observe(el));
+ $$('[data-count]').forEach(el=>cntObs.observe(el));
+ $$('video[data-auto]').forEach(v=>playObs.observe(v));
+ $$('.pinstory .step').forEach(s=>stepObs.observe(s));
+ $$('.ms').forEach(s=>msObs.observe(s));
+ startWall();
+ // hero rotating phrase
+ const rot=$$('.hero .rot>span');if(rot.length&&!reduce){let i=0;const id=setInterval(()=>{const a=rot[i];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),900);i=(i+1)%rot.length;rot[i].classList.add('on')},2600);cleanup.push(()=>clearInterval(id))}
+ // filters (library + industry tiles)
+ const lib=$('#lib');
+ if(lib){const want=sessionStorage.getItem('ilpi-filter');sessionStorage.removeItem('ilpi-filter');
+  const apply=f=>{const first=new Map($$('#lib .card').map(c=>[c,c.getBoundingClientRect()]));
+   $$('.filters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+   $$('#lib .card').forEach(c=>c.classList.toggle('hide',!(f==='All'||c.dataset.sector===f||c.dataset.sector==='*')));
+   if(reduce)return;$$('#lib .card:not(.hide)').forEach(c=>{const a=first.get(c),b=c.getBoundingClientRect();c.classList.add('in');if(a&&a.width){c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.2,.7,.1,1)'})}else c.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'})})};
+  $$('.filters button').forEach(b=>b.onclick=()=>apply(b.dataset.f));if(want)apply(want)}
+ $$('[data-filter]').forEach(a=>a.addEventListener('click',()=>sessionStorage.setItem('ilpi-filter',a.dataset.filter)));
+ // cards: tilt, glare, viewer
+ $$('.card .tilt').forEach(t=>{
+  const v=t.querySelector('video');
+  t.addEventListener('pointermove',e=>{if(!fine||reduce)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.setProperty('--ry',`${(x-.5)*14}deg`);t.style.setProperty('--rx',`${(.5-y)*12}deg`);t.style.setProperty('--gx',x*100+'%');t.style.setProperty('--gy',y*100+'%')});
+  t.addEventListener('pointerleave',()=>{t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')});
+  t.addEventListener('pointerenter',()=>{if(v&&!reduce){v.preload='auto';v.play().catch(()=>{})}});
+  const open=()=>openViewer(t.dataset.view);t.addEventListener('click',open);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+ });
+ // contact form
+ const f=$('#cform');if(f)f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent')});
+ // globe
+ if($('#globe'))cleanup.push(globe($('#globe')));
+ // section dots
+ const dots=$('#dots');dots.innerHTML='';const secs=$$('[data-dot]');
+ secs.forEach((s,i)=>{const a=document.createElement('a');a.href='#';a.setAttribute('aria-label',s.dataset.dot);a.innerHTML=`<span>${s.dataset.dot}</span>`;a.onclick=e=>{e.preventDefault();smooth.to(s.getBoundingClientRect().top+scrollY)};dots.appendChild(a)});
+ const dObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=secs.indexOf(e.target);[...dots.children].forEach((d,j)=>d.classList.toggle('on',i===j))}},{rootMargin:'-50% 0px -50% 0px'});
+ secs.forEach(s=>dObs.observe(s));cleanup.push(()=>dObs.disconnect());
+ magnets();
+}
+
+/* ---------- viewer ---------- */
+const viewer=$('#viewer');let vIdx=-1,lastFocus=null;
+function openViewer(slug){
+ vIdx=P.findIndex(p=>p.slug===slug);if(vIdx<0)return;lastFocus=document.activeElement;renderViewer();viewer.hidden=false;requestAnimationFrame(()=>viewer.classList.add('open'));document.documentElement.style.overflow='hidden';smooth.pause=true;viewer.querySelector('.x').focus()}
+function renderViewer(){const p=P[vIdx];viewer.innerHTML=`<button class="x" aria-label="Close viewer">✕</button>
+ <div class="vm">${frame(p,{eager:1})}</div>
+ <div class="vi"><span class="count">${String(vIdx+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}</span>${label(`${esc(p.sector)} · ${esc(p.category)}`)}<h2>${esc(p.name)}</h2><p class="lead">${esc(p.oneLine)}</p>
+ <ul style="padding-left:18px;color:var(--mut);margin:6px 0 0">${p.built.slice(0,3).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+ <div class="cta" style="margin-top:14px">${p.url?btn(p.url,'Visit live site','pri',1):''}${btn('#p-'+p.slug,'Read the case','sec')}</div>
+ <div class="vnav"><button data-d="-1">← Previous</button><button data-d="1">Next →</button></div></div>`;
+ const v=viewer.querySelector('video');v.play().catch(()=>{});
+ viewer.querySelector('.x').onclick=()=>closeViewer();
+ viewer.querySelectorAll('.vnav button').forEach(b=>b.onclick=()=>{vIdx=(vIdx+(+b.dataset.d)+P.length)%P.length;renderViewer()});
+ viewer.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>closeViewer(true)));
+ magnets(viewer);
+}
+function closeViewer(silent){if(viewer.hidden)return;viewer.classList.remove('open');document.documentElement.style.overflow='';smooth.pause=false;const done=()=>{viewer.hidden=true;viewer.innerHTML=''};silent?done():setTimeout(done,350);if(!silent&&lastFocus)lastFocus.focus()}
+addEventListener('keydown',e=>{if(viewer.hidden)return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){vIdx=(vIdx+(e.key==='ArrowRight'?1:-1)+P.length)%P.length;renderViewer()}});
+viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});
+
+/* ---------- smooth inertial scroll (wheel only; touch and keys stay native) ---------- */
+const smooth={y:scrollY,t:scrollY,on:fine&&!reduce,pause:false,reset(){this.y=this.t=scrollY},to(y){if(!this.on){scrollTo({top:y,behavior:reduce?'auto':'smooth'});return}this.t=Math.max(0,Math.min(y,document.documentElement.scrollHeight-innerHeight))}};
+if(smooth.on){
+ addEventListener('wheel',e=>{if(smooth.pause||e.ctrlKey||e.defaultPrevented)return;let n=e.target;while(n&&n!==document.body){if(n.scrollHeight>n.clientHeight+2&&/(auto|scroll)/.test(getComputedStyle(n).overflowY))return;n=n.parentElement}
+  e.preventDefault();smooth.t=Math.max(0,Math.min(smooth.t+e.deltaY*(e.deltaMode===1?40:1),document.documentElement.scrollHeight-innerHeight))},{passive:false});
+ addEventListener('scroll',()=>{if(Math.abs(scrollY-smooth.y)>2){smooth.y=smooth.t=scrollY}},{passive:true});
+}
+
+/* ---------- cursor + magnetic buttons ---------- */
+const cur=$('#cursor'),cdot=cur.querySelector('.dot'),cring=cur.querySelector('.ring');let mx=-100,my=-100,rx=-100,ry=-100;
+if(fine&&!reduce){document.documentElement.classList.add('cur');
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target.closest?.('a,button,summary,[data-view],input,select,textarea');cur.classList.toggle('view',!!e.target.closest?.('[data-view]'));cur.classList.toggle('link',!!t&&!e.target.closest('[data-view]'))},{passive:true});
+}else cur.style.display='none';
+function magnets(root=document){if(!fine||reduce)return;root.querySelectorAll('.mag').forEach(b=>{if(b._m)return;b._m=1;b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--bx',(e.clientX-r.left-r.width/2)*.28+'px');b.style.setProperty('--by',(e.clientY-r.top-r.height/2)*.38+'px')});b.addEventListener('pointerleave',()=>{b.style.setProperty('--bx','0px');b.style.setProperty('--by','0px')})})}
+
+/* ---------- background light field ---------- */
+const fx=$('#fx'),g=fx.getContext('2d');let fw,fh;const blobs=[{c:'255,90,31',x:.15,y:.85,r:.55,s:.00011},{c:'255,46,147',x:.55,y:.45,r:.45,s:.00015},{c:'124,92,255',x:.85,y:.12,r:.6,s:.00009},{c:'90,60,220',x:.3,y:.2,r:.35,s:.00013}];
+function fxSize(){fw=fx.width=Math.round(innerWidth/6);fh=fx.height=Math.round(innerHeight/6)}fxSize();addEventListener('resize',fxSize);
+let pmx=.5,pmy=.5;
+function drawFx(t){g.clearRect(0,0,fw,fh);pmx+=(mx/innerWidth-pmx)*.03;pmy+=(my/innerHeight-pmy)*.03;const sh=scrollY/innerHeight;
+ blobs.forEach((b,i)=>{const x=(b.x+Math.sin(t*b.s+i)*.12+(isFinite(pmx)?(pmx-.5)*.08*(i%2?1:-1):0))*fw,y=(b.y+Math.cos(t*b.s*1.3+i*2)*.1+Math.sin(sh*.6+i)*.08)*fh,r=b.r*Math.max(fw,fh);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${b.c},${i===3?.35:.55})`);gr.addColorStop(1,`rgba(${b.c},0)`);g.fillStyle=gr;g.fillRect(0,0,fw,fh)});
+ // cursor spotlight
+ if(fine){const x=mx/6,y=my/6,gr=g.createRadialGradient(x,y,0,x,y,fw*.18);gr.addColorStop(0,'rgba(255,170,220,.35)');gr.addColorStop(1,'rgba(255,170,220,0)');g.fillStyle=gr;g.fillRect(0,0,fw,fh)}}
+
+/* ---------- one frame loop for all scroll scenes ---------- */
+const top=$('.top'),prog=$('#progress');let lastY=0;
+function frameLoop(t){
+ if(smooth.on&&!smooth.pause){const d=smooth.t-smooth.y;if(Math.abs(d)>.4){smooth.y+=d*.1;scrollTo(0,smooth.y)}}
+ const y=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh;
+ prog.style.setProperty('--p',H>0?y/H:0);
+ top.classList.toggle('solid',y>40);top.classList.toggle('hide',y>200&&y>lastY);lastY=y;
+ if(fine||!reduce){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;cdot.style.transform=`translate(${mx}px,${my}px)`;cring.style.transform=`translate(${rx}px,${ry}px)`}
+ if(!reduce)drawFx(t);
+ // hero: wall assembles as the 3D prisms break apart
+ const hero=$('.hero');if(hero){const p=Math.min(1,Math.max(0,y/(vh*.8)));hero.style.setProperty('--hp',p);}
+ // stacking stories
+ $$('.story').forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty('--sp',Math.min(1,Math.max(0,1-r.top/vh)))});
+ // horizontal industries
+ const hs=$('#ind');if(hs&&innerWidth>760){const tr=hs.querySelector('.track'),dist=tr.scrollWidth-innerWidth;hs.style.height=(vh+dist)+'px';const r=hs.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(dist||1)));tr.style.transform=`translate3d(${-p*dist}px,0,0)`;tr.querySelectorAll('.tile img').forEach((im,i)=>im.style.setProperty('--px',(p*60-30+i*4)+'px'))}
+ // timeline draw
+ const tl=$('#tl');if(tl){const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.6-r.top)/r.height));tl.style.setProperty('--tp',p);tl.style.setProperty('--len',r.height+'px')}
+ // parallax backgrounds
+ $$('.numbers,.pd-hero,.phead').forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty('--py',(r.top*-.15).toFixed(1))});
+ // CTA expand
+ $$('[data-expand]').forEach(b=>{const r=b.getBoundingClientRect();b.style.setProperty('--ep',Math.min(1,Math.max(0,(vh-r.top)/(vh*.85))))});
+ // footer wordmark gradient
+ document.documentElement.style.setProperty('--sh',H>0?(y/H).toFixed(3):0);
+ requestAnimationFrame(frameLoop);
+}
+requestAnimationFrame(frameLoop);
+
+/* ---------- globe (2D canvas, orthographic) ---------- */
+function globe(cv){
+ const ctx=cv.getContext('2d'),DPR=Math.min(2,devicePixelRatio||1);let S,rot=.6,tilt=.35,vel=.0025,drag=null,raf;
+ const size=()=>{S=cv.clientWidth;cv.width=cv.height=S*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)};size();addEventListener('resize',size);
+ // rough land mask from a few continents (lat,lon,radius in degrees)
+ const land=[[50,10,22],[45,-100,30],[60,-100,22],[-15,-60,22],[5,20,28],[-25,25,15],[35,100,35],[60,90,25],[-25,135,15],[22,78,12],[64,-40,10],[15,45,10],[40,-5,8]];
+ const pts=[];for(let la=-80;la<=80;la+=4)for(let lo=-180;lo<180;lo+=4/Math.cos(la*Math.PI/180)){const isL=land.some(([a,b,r])=>{const d=Math.hypot(la-a,((lo-b+540)%360-180)*Math.cos(la*Math.PI/180));return d<r});if(isL)pts.push([la*Math.PI/180,lo*Math.PI/180])}
+ const cities=[['Amsterdam',52.4,4.9],['Warsaw',52.2,21],['London',51.5,-.1],['Madrid',40.4,-3.7],['Dubai',25.2,55.3],['New York',40.7,-74],['Monaco',43.7,7.4],['Singapore',1.3,103.8],['Lisbon',38.7,-9.1],['Athens',37.9,23.7]].map(([n,a,b])=>[n,a*Math.PI/180,b*Math.PI/180]);
+ const proj=(la,lo)=>{const x=Math.cos(la)*Math.sin(lo+rot),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo+rot);const y2=y*Math.cos(tilt)-z*Math.sin(tilt),z2=y*Math.sin(tilt)+z*Math.cos(tilt);return [x,-y2,z2]};
+ cv.addEventListener('pointerdown',e=>{drag=[e.clientX,rot];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(drag){rot=drag[1]+(e.clientX-drag[0])*.008}});cv.addEventListener('pointerup',()=>drag=null);
+ const draw=()=>{const R=S*.42,c=S/2;ctx.clearRect(0,0,S,S);
+  const halo=ctx.createRadialGradient(c,c,R*.7,c,c,R*1.25);halo.addColorStop(0,'rgba(255,46,147,.25)');halo.addColorStop(1,'rgba(124,92,255,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,S,S);
+  const sp=ctx.createRadialGradient(c-R*.3,c-R*.3,R*.1,c,c,R);sp.addColorStop(0,'rgba(60,30,110,.95)');sp.addColorStop(1,'rgba(14,8,30,.95)');ctx.fillStyle=sp;ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.stroke();
+  for(const [la,lo] of pts){const [x,y,z]=proj(la,lo);if(z<0)continue;const k=.4+z*.6;ctx.fillStyle=`rgba(${Math.round(255-130*(x+1)/2)},${Math.round(90-40*z)},${Math.round(31+224*(x+1)/2)},${k})`;ctx.fillRect(c+x*R-1,c+y*R-1,2.2,2.2)}
+  const vis=[];for(const [n,la,lo] of cities){const [x,y,z]=proj(la,lo);if(z>0)vis.push([n,c+x*R,c+y*R,z])}
+  ctx.strokeStyle='rgba(255,200,230,.5)';ctx.lineWidth=1.2;const home=vis.find(v=>v[0]==='Amsterdam');if(home)for(const v of vis){if(v===home)continue;ctx.beginPath();ctx.moveTo(home[1],home[2]);const mx2=(home[1]+v[1])/2,my2=(home[2]+v[2])/2-R*.25;ctx.quadraticCurveTo(mx2,my2,v[1],v[2]);ctx.stroke()}
+  for(const [n,x,y,z] of vis){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,3.2,0,7);ctx.fill();ctx.strokeStyle='rgba(255,46,147,.8)';ctx.beginPath();ctx.arc(x,y,6+Math.sin(performance.now()/300+x)*2,0,7);ctx.stroke();if(z>.5){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='500 11px "JetBrains Mono",monospace';ctx.fillText(n.toUpperCase(),x+9,y-7)}}
+  if(!drag&&!reduce)rot+=vel;raf=requestAnimationFrame(draw)};draw();
+ return ()=>{cancelAnimationFrame(raf);removeEventListener('resize',size)};
+}
+
+/* ---------- misc ---------- */
+$('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+window.ILPI={P};
+route();
+})();

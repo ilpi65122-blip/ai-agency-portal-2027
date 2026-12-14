@@ -1,14 +1,79 @@
 {
-  "viewport": { "width": 1440, "height": 900 },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
   "previews": [
-    { "id": "realestate",   "url": "https://srv2185258.hstgr.cloud/en" },
-    { "id": "crm",          "url": "https://crm.bellangio.com/login" },
-    { "id": "yacht",        "url": "http://localhost:3000/en" },
-    { "id": "metals",       "url": "http://localhost:3027/" },
-    { "id": "fuel",         "url": "http://localhost:4270/" },
-    { "id": "events",       "url": "http://localhost:5180/" },
-    { "id": "construction", "url": "file:///C:/Users/Mire%20Link/construction-Excalibur-BCR-2027/.local/start.html" },
-    { "id": "jarvis",       "url": "https://srv2233848.hstgr.cloud/" },
-    { "id": "invoice",      "url": "https://beent.cloud/" }
+    {
+      "id": "realestate",
+      "url": "https://srv2185258.hstgr.cloud/en",
+      "mode": "tour",
+      "stopAt": 12650
+    },
+    {
+      "id": "crm",
+      "url": "http://localhost:5273/dashboard",
+      "mode": "crm",
+      "signIn": "Bellangio",
+      "viewport": {
+        "width": 1360,
+        "height": 850
+      },
+      "seconds": 34,
+      "speed": 1.3
+    },
+    {
+      "id": "yacht",
+      "url": "http://localhost:3000/en",
+      "mode": "tour",
+      "stopAt": 10900
+    },
+    {
+      "id": "metals",
+      "url": "http://localhost:3027/",
+      "mode": "tour",
+      "stopAt": 3700,
+      "step": 530,
+      "glide": 700,
+      "hold": 450,
+      "speed": 1
+    },
+    {
+      "id": "fuel",
+      "url": "http://localhost:4270/",
+      "mode": "tour",
+      "stopAt": 1840,
+      "step": 370,
+      "glide": 800,
+      "hold": 700,
+      "speed": 1
+    },
+    {
+      "id": "events",
+      "url": "http://localhost:5180/",
+      "mode": "tour",
+      "stopAt": 3750,
+      "step": 420,
+      "glide": 650,
+      "hold": 300,
+      "speed": 1
+    },
+    {
+      "id": "construction",
+      "url": "http://localhost:4321/en/",
+      "mode": "tour"
+    },
+    {
+      "id": "jarvis",
+      "url": "https://srv2233848.hstgr.cloud/",
+      "mode": "login"
+    },
+    {
+      "id": "invoice",
+      "url": "http://localhost:8090/showcase/beent/",
+      "mode": "tour",
+      "note": "Presentation page in site/showcase/beent; serve site/ on port 8090 first (python -m http.server 8090)",
+      "intro": 2600
+    }
   ]
 }
