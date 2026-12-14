@@ -388,7 +388,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:70px 0 26px;overflow:h
 <footer><div class="wrap">
   <div class="fcols">
     <div><a class="logo" href="#"><img src="brand/ilpi-labs-logo-dark-bg.svg" alt="iLPi Labs" width="154" height="70"></a><p>From idea to working AI product. Agents, CRMs, trading desks, web portals and automation, built and hosted by one team.</p></div>
-    <div><h4>Work</h4><a href="#library">Library</a><a href="#p-bellangio">Real estate</a><a href="#p-rare-metals">Commodities</a><a href="#p-mapexx">AI agents</a></div>
+    <div><h4>Work</h4><a href="#library">Library</a><a href="#p-bellangio">Real estate</a><a href="#p-pmgt-2027">Commodities</a><a href="#p-mapexx">AI agents</a></div>
     <div><h4>Agency</h4><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     <div><h4>Contact</h4><a href="#contact">hello@ilpilabs.example</a><a href="#contact">+31 20 555 0100</a><a href="#contact">WhatsApp</a></div>
   </div>
@@ -403,7 +403,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:70px 0 26px;overflow:h
 {
 /* ---------- data ---------- */
 const P=[
- {slug:'bellangio',vid:'realestate',url:'https://srv2185258.hstgr.cloud/en',name:'Bellangio',sector:'Real Estate',category:'Web Portal',oneLine:'Global property portal with listings in 40+ countries, off-market access and free valuations.',featured:1,
+ {slug:'bellangio',vid:'realestate',url:'https://srv2185258.hstgr.cloud/en',name:'BELLANGIO',sector:'Real Estate',category:'Web Portal',oneLine:'Global property portal with listings in 40+ countries, off-market access and free valuations.',featured:1,
   problem:'An international property group needed one portal for homes, rentals, holiday homes and investment property across more than 40 countries, with private listings for registered buyers.',
   built:['Multilingual listing portal with search by country, type and price','Off-market listings visible only to registered clients','Free valuation request flow for sellers','Market pages per country and city','Fast image-led design that works on any phone'],
   tech:['Next.js','React','Node.js','PostgreSQL','Tailwind'],results:['One portal for 40+ countries','Private off-market channel for serious buyers','Valuation leads straight to the sales team']},
@@ -411,18 +411,18 @@ const P=[
   problem:'A real estate agency tracked properties, owners and buyers in spreadsheets and lost follow-ups between agents.',
   built:['Property pipeline from prospect to sold','Every contact linked to its property dossiers','Tasks created automatically on each status change','Multi-workspace sign-in for agency teams'],
   tech:['TypeScript','Node.js','PostgreSQL','React'],results:['One shared record per property','No missed follow-ups between agents','Clear pipeline view for management']},
- {slug:'yacht-brokerage',vid:'yacht',gen:'yacht',name:'Yacht Brokerage',sector:'Yachting',category:'Web Portal',oneLine:'Yacht brokerage platform for listing, presenting and selling vessels.',
-  problem:'A yacht broker needed a premium place to present vessels for sale and charter to international buyers.',
-  built:['Fleet listings with specifications and galleries','Sale and charter enquiries','Broker dashboard for new listings'],tech:['Next.js','React','Node.js'],results:['Case study details coming soon']},
- {slug:'rare-metals',vid:'metals',gen:'metals',name:'Rare Metals Trading',sector:'Commodities',category:'Trading Platform',oneLine:'Rare metals trading desk with offers, deals and counterparties in one place.',featured:1,
-  problem:'A metals trader handled offers, counterparties and deal documents across e-mail and chat.',
-  built:['Offer book for precious and rare metals','Counterparty records and deal history','Deal documents generated from stored data'],tech:['React','Node.js','PostgreSQL'],results:['Case study details coming soon']},
- {slug:'fuel-trading',vid:'fuel',gen:'fuel',name:'Fuel Trading',sector:'Energy',category:'Trading Platform',oneLine:'Fuel trading platform that tracks offers, contracts and deliveries.',
-  problem:'A fuel trading desk needed one view of offers, contracts and deliveries across products and buyers.',
-  built:['Offers and contracts per product','Delivery tracking','Price board for the desk'],tech:['React','Node.js','PostgreSQL'],results:['Case study details coming soon']},
- {slug:'events-concerts',vid:'events',gen:'events',name:'Events & Concerts',sector:'Events',category:'Platform',oneLine:'Event and concert platform covering planning, line-ups and ticketing.',
-  problem:'An events organiser ran planning, artists and ticket sales in separate tools.',
-  built:['Event and line-up planning','Venue and schedule pages','Ticketing flow'],tech:['React','Vite','Node.js'],results:['Case study details coming soon']},
+ {slug:'bellangio-yachts',vid:'yacht',gen:'yacht',name:'Bellangio Yachts',sector:'Yachting',category:'Web Portal',oneLine:'Yacht brokerage site for Europe: yachts for sale and a simple way for owners to sell.',
+  problem:'A yacht brokerage needed a premium European site to present vessels for sale and charter to international buyers.',
+  built:['Fleet pages with specifications and galleries','Sale and charter enquiries','Multilingual pages for European buyers'],tech:['Next.js','React','Node.js'],results:['Full case study coming soon']},
+ {slug:'pmgt-2027',vid:'metals',gen:'metals',name:'PMGT 2027',sector:'Commodities',category:'Trading Platform',oneLine:'Private wholesale bullion quotation desk for invited buyers and suppliers.',featured:1,
+  problem:'A wholesale bullion trader needed a private desk to issue quotations and follow deals with known counterparties.',
+  built:['Quotation desk for gold, silver and other bullion','Counterparty records and deal history','Deal documents generated from stored data'],tech:['React','Node.js','PostgreSQL'],results:['Shown here as a demo with synthetic data']},
+ {slug:'diesel-global-trading',vid:'fuel',gen:'fuel',name:'Diesel Global Trading',sector:'Energy',category:'Trading Platform',oneLine:'Private diesel trading desk that follows every deal from enquiry to settled cargo.',
+  problem:'A diesel trader needed one private desk to follow each deal from first enquiry to the settled cargo.',
+  built:['Enquiries, offers and contracts per cargo','Delivery and settlement tracking','Price board for the desk'],tech:['React','Node.js','PostgreSQL'],results:['Shown here as a demo with synthetic data']},
+ {slug:'bellangio-live',vid:'events',gen:'events',name:'Bellangio Live',sector:'Events',category:'Platform',oneLine:'Concert organiser site with an events calendar, venues and ticket links.',
+  problem:'A concert organiser needed one site where fans find upcoming shows, venues and tickets.',
+  built:['Events calendar with line-ups','Venue pages','Ticket links for every show'],tech:['React','Vite','Node.js'],results:['Full case study coming soon']},
  {slug:'excalibur-bcr',vid:'construction',name:'Excalibur BCR',sector:'Construction',category:'Management Suite',oneLine:'Construction management suite: crews, weekly hours and m², invoices, costs and margin.',featured:1,
   problem:'A construction team leader staffs crews for large contractors, bills per hour or per m², and needed to see the margin on every job.',
   built:['Scroll-driven 3D public website in English, Dutch and Polish','CRM for contractors, crews, projects, rates and weekly registers','Chat bot that turns a message into a timesheet or invoice','Supervising agent that flags budget, time and margin risks','Every amount computed from stored rates and quantities'],
@@ -439,7 +439,7 @@ const P=[
 const S=[
  {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',proof:['mapexx'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
  {id:'platforms',name:'CRM and business platforms',short:'Custom CRMs, trading desks and management suites.',proof:['bellangio-crm','excalibur-bcr'],get:['One source of truth for your records','Pipelines, tasks and documents','Money computed from stored data','Roles and secure sign-in'],icon:'M4 6h16M4 12h16M4 18h10'},
- {id:'portals',name:'Web portals',short:'Fast, multilingual, scroll-driven public sites.',proof:['bellangio','yacht-brokerage'],get:['Design with motion that sells','Listings, search and lead forms','Several languages from day one','Hosting and care'],icon:'M3 5h18v14H3z M3 9h18'},
+ {id:'portals',name:'Web portals',short:'Fast, multilingual, scroll-driven public sites.',proof:['bellangio','bellangio-yachts'],get:['Design with motion that sells','Listings, search and lead forms','Several languages from day one','Hosting and care'],icon:'M3 5h18v14H3z M3 9h18'},
  {id:'bots',name:'Automation bots',short:'Chat bots that turn messages into documents and records.',proof:['beent'],get:['Telegram and WhatsApp bots','Message to timesheet, slip or invoice','Confirmation before saving','PDFs sent automatically'],icon:'M4 5h16v11H8l-4 4z'}
 ];
 const T=['Claude','Next.js','React','Node.js','TypeScript','PostgreSQL','Three.js','GSAP','Astro','Telegram','WhatsApp','Tailwind','Vite','Docker'];
