@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.next/
+.astro/
+.vercel/
+.env*
+!.env.example
+site/previews/_raw/
