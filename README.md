@@ -2,17 +2,14 @@
 
 Portfolio site for iLPi Labs: a dark, scroll-driven front page and a library of project cards with looping motion previews.
 
-- **Hosting (now):** GitHub Pages. `.github/workflows/pages.yml` publishes `site/` on every push to `main`.
-- **Hosting (later):** Vercel (free tier), already configured by `vercel.json`; see below.
+- **Hosting:** GitHub Pages. `.github/workflows/pages.yml` publishes `site/` on every push to `main`.
 - **CI:** `.github/workflows/ci.yml` installs, lints, type-checks and builds on every push and pull request (each step runs only when the matching npm script exists).
-- **Site:** static files in `site/` (no build step); Vercel serves that folder as-is (`vercel.json`).
+- **Site:** static files in `site/` (no build step); GitHub Pages serves that folder as-is.
 - **Motion previews:** short looping videos in `site/previews/`, recorded with `scripts/record-previews.mjs`.
 
-## Move to Vercel later (one time)
+## Turn on GitHub Pages (one time)
 
-1. Sign in at <https://vercel.com> with GitHub.
-2. **Add New → Project**, import this repository. Vercel detects the framework; keep the defaults.
-3. Optional: **Settings → Domains** to add your domain and follow the DNS records Vercel shows.
+In the repo: **Settings → Pages → Source: GitHub Actions**. On a free GitHub plan, Pages needs a public repository.
 
 ## Record motion previews on your PC
 
