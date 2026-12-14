@@ -23,7 +23,12 @@
     },
     {
       "id": "fuel",
-      "url": "http://localhost:4270/"
+      "url": "http://localhost:4270/",
+      "bursts": [
+        640,
+        620,
+        500
+      ]
     },
     {
       "id": "events",
@@ -31,7 +36,7 @@
     },
     {
       "id": "construction",
-      "url": "file:///C:/Users/Mire%20Link/construction-Excalibur-BCR-2027/.local/start.html"
+      "url": "http://localhost:4329/en/"
     },
     {
       "id": "jarvis",
