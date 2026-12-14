@@ -12,8 +12,15 @@
     },
     {
       "id": "crm",
-      "url": "https://crm.bellangio.com/login",
-      "mode": "login"
+      "url": "http://localhost:5273/dashboard",
+      "mode": "crm",
+      "signIn": "Bellangio",
+      "viewport": {
+        "width": 1360,
+        "height": 850
+      },
+      "seconds": 34,
+      "speed": 1.3
     },
     {
       "id": "yacht",
