@@ -80,12 +80,9 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 #progress i{display:block;height:100%;width:100%;background:var(--g);transform-origin:0 50%;transform:scaleX(var(--p,0));box-shadow:0 0 12px rgba(255,46,147,.8)}
 #cursor{position:fixed;inset:0;pointer-events:none;z-index:80;mix-blend-mode:normal}
 #cursor i{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
-#cursor .dot{width:6px;height:6px;margin:-3px;background:#fff;transition:opacity .25s,background .25s}
-#cursor .ring{width:26px;height:26px;margin:-13px;border:1px solid rgba(255,255,255,.4);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),border-color .35s}
-#cursor .ring b{display:none}
-#cursor.link .ring{width:36px;height:36px;margin:-18px;border-color:rgba(255,255,255,.7)}
-#cursor.view .ring{width:40px;height:40px;margin:-20px;border-color:#FF2E93}
-#cursor.view .dot{background:#FF2E93}
+#cursor .dot{width:6px;height:6px;margin:-3px;background:#fff;box-shadow:0 0 0 1px rgba(18,10,31,.45)}
+#cursor .ring{width:24px;height:24px;margin:-12px;border:1.5px solid rgba(255,255,255,.55);transition:border-color .25s,background .25s}
+#cursor.link .ring{border-color:#FF2E93;background:rgba(255,46,147,.16)}
 @media (hover:hover) and (pointer:fine){html.cur,html.cur a,html.cur button{cursor:none}}
 @media not (hover:hover){#cursor{display:none}}
 #dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
