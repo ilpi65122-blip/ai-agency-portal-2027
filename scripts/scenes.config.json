@@ -43,12 +43,12 @@
       {"word":"","y":12500,"d":1.7,"acts":[[0.1,"scroll",2000,1.5]]}
     ]},
     {"id":"crm","vp":{"width":1280,"height":800},"url":"http://localhost:5273/dashboard","signIn":"Bellangio","hide":[".dash-notif:nth-child(n+4)"],"wipe":{"kind":"tiles","colors":["#f9e29c","#c9e2fa","#dfd3f7","#fbd0bd","#cfe9dc"],"ink":"#14161a","font":"'Segoe UI', sans-serif","weight":800},"scenes":[
-      {"word":"DASHBOARD","open":"http://localhost:5273/dashboard","wait":1500,"d":1.8,"acts":[[0.1,"move",[0.45,0.36],0.5],[0.6,"lift",[0.45,0.36]],[1.4,"drop"]]},
-      {"cut":false,"d":3.3,"acts":[[0,"scroll",430,0.8],[1.3,"scroll",600,0.8],[1.4,"move",[0.45,0.86],0.8]]},
-      {"word":"FOR SALE","open":"http://localhost:5273/properties/sale","wait":1500,"enter":"deal","d":2,"acts":[[0.6,"move",[0.45,0.72],0.5],[1.3,"move",[0.93,0.27],0.6]]},
-      {"word":"SOLD","press":"Sold","enter":"deal","d":2.2,"acts":[[0.7,"move",[0.6,0.5],0.5],[1.2,"scroll",300,0.8]]},
-      {"word":"INTEGRATIONS","open":"http://localhost:5273/settings/integrations","wait":1500,"enter":"flip","d":2.2,"acts":[[0.8,"move",[0.72,0.31],0.4],[1.2,"lift",[0.72,0.31]],[1.9,"drop"]]},
-      {"cut":false,"d":2.2,"acts":[[0,"scroll",900,0.9],[0.9,"move",[0.6,0.62],0.5],[1.3,"lift",[0.6,0.62]],[1.9,"drop"]]}
+      {"word":"DASHBOARD","open":"http://localhost:5273/dashboard","wait":1500,"d":1.4,"acts":[[0.05,"move",[0.45,0.36],0.35],[0.4,"lift",[0.45,0.36]],[1.1,"drop"]]},
+      {"cut":false,"d":2.1,"acts":[[0,"scroll",430,0.5],[0.85,"scroll",600,0.5],[0.9,"move",[0.45,0.86],0.5]]},
+      {"word":"FOR SALE","open":"http://localhost:5273/properties/sale","wait":1500,"enter":"deal","d":1.6,"acts":[[0.5,"move",[0.45,0.72],0.35],[1,"move",[0.93,0.27],0.45]]},
+      {"word":"SOLD","press":"Sold","enter":"deal","d":1.7,"acts":[[0.6,"move",[0.6,0.5],0.35],[0.95,"scroll",300,0.5]]},
+      {"word":"INTEGRATIONS","open":"http://localhost:5273/settings/integrations","wait":1500,"enter":"flip","d":1.7,"acts":[[0.65,"move",[0.72,0.31],0.3],[0.95,"lift",[0.72,0.31]],[1.5,"drop"]]},
+      {"cut":false,"d":1.6,"acts":[[0,"scroll",900,0.55],[0.5,"move",[0.6,0.62],0.35],[0.85,"lift",[0.6,0.62]],[1.4,"drop"]]}
     ]},
     {"id":"jarvis","vp":{"width":1200,"height":750},"url":"http://127.0.0.1:4910/","hide":["#hud-otd",".hr-line:first-child",".side-foot"],"wipe":{"kind":"iris","colors":["#04101f","#0b3358","#04101f"],"ink":"#f2c24b","font":"'Segoe UI', sans-serif","weight":700},"scenes":[
       {"word":"MAPEXX","go":".side-item[data-page=\"home\"], .side-item","d":0.6,"acts":[[0.0,"move",[0.58,0.5],0.6]]},
