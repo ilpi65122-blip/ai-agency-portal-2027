@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beent Smart Invoice: from a chat message to a sent invoice</title>
+<meta name="description" content="Presentation page for Beent Smart Invoice. Demo data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#070a16;--bg2:#0c1124;--card:#111833;--line:#1f2a4d;--tx:#e9ecf8;--mu:#8a93b5;--blue:#4f7cff;--vio:#8b5cf6;--grn:#22c55e;--red:#ef4444;--amb:#f5a524;--cy:#22d3ee}
+*{box-sizing:border-box}html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.025em;margin:0}
+.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 600px at 85% -10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(79,124,255,.18),transparent 60%);pointer-events:none;z-index:-1}
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);pointer-events:none;z-index:-1}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.s{background:rgba(7,10,22,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--vio));display:grid;place-items:center;font-style:normal;box-shadow:0 8px 24px -6px rgba(124,92,255,.7)}
+.logo small{display:block;color:var(--mu);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.links{display:flex;gap:30px;color:var(--mu);font-size:14px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:14px;background:linear-gradient(135deg,var(--blue),var(--vio));box-shadow:0 10px 30px -10px rgba(110,100,255,.8);position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.2s infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+.btn.ghost::after{display:none}
+/* hero */
+.hero{min-height:100vh;padding:130px 0 60px;display:grid;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(17,24,51,.7);color:#c9cff0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h1{font-size:clamp(46px,6.2vw,86px);line-height:.98;margin:24px 0 22px}
+.grad{background:linear-gradient(90deg,#7aa2ff,#b28cff 50%,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#b7bedb;font-size:19px;max-width:540px}
+.cta{display:flex;gap:14px;margin-top:34px}
+.chips{display:flex;gap:10px;margin-top:38px;flex-wrap:wrap}
+.chips span{padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;color:#c9cff0}
+/* hero visual */
+.stage{position:relative;height:600px}
+.phone{position:absolute;left:0;top:30px;width:300px;height:560px;border-radius:40px;background:#0a0f22;border:1px solid #2a3560;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 6px #0e142b;padding:22px 16px;overflow:hidden;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:6px 6px 14px;border-bottom:1px solid var(--line)}
+.phone .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2aa1e0,#4f7cff);display:grid;place-items:center;font-size:15px}
+.phone .bar b{font-size:14px}.phone .bar small{display:block;color:var(--grn);font-size:11px}
+.msgs{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.m{max-width:84%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.45;opacity:0;transform:translateY(12px) scale(.96);transition:.45s cubic-bezier(.2,.8,.2,1)}
+.m.on{opacity:1;transform:none}
+.m.me{align-self:flex-end;background:#2b5bd7;border-bottom-right-radius:4px}
+.m.bot{align-self:flex-start;background:#18213f;border:1px solid var(--line);border-bottom-left-radius:4px}
+.m .k{color:#8fb0ff;font-family:"JetBrains Mono";font-size:11px}
+.m .ok{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;background:var(--grn);color:#04210f;font-weight:700;font-size:12px}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#8a93b5;animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px);opacity:.4}}
+.doc{position:absolute;right:0;top:110px;width:330px;border-radius:18px;background:#f8f9fc;color:#111;padding:24px;box-shadow:0 50px 90px -30px rgba(0,0,0,.9);transform:rotate(4deg) translateY(30px);opacity:0;transition:1s cubic-bezier(.2,.8,.2,1)}
+.doc.on{opacity:1;transform:rotate(4deg)}
+.doc h4{margin:0;font:700 20px "Space Grotesk"}
+.doc .meta{display:flex;justify-content:space-between;color:#667;font-size:11px;margin:4px 0 16px}
+.doc table{width:100%;border-collapse:collapse;font-size:12px}
+.doc td{padding:7px 0;border-bottom:1px solid #e5e7ef}.doc td:last-child{text-align:right;font-weight:700}
+.doc .tot{display:flex;justify-content:space-between;margin-top:14px;font:700 18px "Space Grotesk"}
+.stamp{position:absolute;right:18px;bottom:64px;border:3px solid #16a34a;color:#16a34a;font:700 14px "JetBrains Mono";padding:4px 10px;border-radius:8px;transform:rotate(-14deg) scale(2);opacity:0;transition:.4s cubic-bezier(.3,1.6,.5,1) .7s}
+.doc.on .stamp{opacity:1;transform:rotate(-14deg) scale(1)}
+.flow{position:absolute;left:270px;top:250px;width:120px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--blue),var(--vio),transparent);background-size:200% 100%;animation:flow 1.2s linear infinite;opacity:.9}
+@keyframes flow{to{background-position:-200% 0}}
+.badge-f{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(17,24,51,.92);border:1px solid var(--line);font-size:13px;display:flex;gap:10px;align-items:center;backdrop-filter:blur(8px);box-shadow:0 20px 40px -20px #000;animation:float 5s ease-in-out infinite}
+.badge-f b{font-family:"Space Grotesk"}
+/* sections */
+section{padding:120px 0;position:relative}
+.head{max-width:720px;margin-bottom:56px}
+.head h2{font-size:clamp(34px,4.4vw,58px);line-height:1.02;margin:16px 0}
+.head p{color:var(--mu);font-size:18px}
+.eyebrow{color:#8fb0ff}
+.rv{opacity:0;transform:translateY(46px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:rgba(12,17,36,.6)}
+.ticker .row{display:flex;gap:56px;width:max-content;animation:tick 26s linear infinite;color:#aab2d6;font:600 18px "Space Grotesk"}
+.ticker .row span::before{content:"✦";color:var(--vio);margin-right:56px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:46px;height:2px;background:linear-gradient(90deg,var(--blue),var(--vio),var(--cy));transform-origin:left;transform:scaleX(var(--p,0));transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.step{background:linear-gradient(180deg,#121a38,#0d1329);border:1px solid var(--line);border-radius:22px;padding:26px;position:relative}
+.step .n{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 15px "JetBrains Mono";background:#18224a;border:1px solid #2a3870;margin-bottom:26px;position:relative;z-index:1}
+.step h3{font-size:21px;margin-bottom:8px}.step p{color:var(--mu);font-size:14.5px;margin:0}
+.step .ag{margin-top:18px;font-size:12px;color:#9fb4ff}
+/* dashboard */
+.dash{border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,#0e1430,#0a0f22);box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(139,92,246,.08);overflow:hidden;display:grid;grid-template-columns:220px 1fr}
+.side{border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:#a7afd2}
+.side .it{padding:9px 12px;border-radius:10px;display:flex;gap:10px;align-items:center}
+.side .it.a{background:#1a2550;color:#fff}
+.side .lab{font:600 10px "JetBrains Mono";letter-spacing:.14em;color:#5d668c;margin:14px 12px 4px}
+.main{padding:26px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.kpi{background:#111833;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.kpi b{font:700 28px "Space Grotesk";display:block}.kpi span{font:600 10px "JetBrains Mono";letter-spacing:.12em;color:var(--mu)}
+.tbl{margin-top:18px;background:#111833;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tbl .h{padding:14px 18px;font-weight:700;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.tr{display:grid;grid-template-columns:110px 1.3fr 1.2fr .8fr .8fr 90px;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid #172042;font-size:13.5px}
+.tr.th{font:600 10px "JetBrains Mono";letter-spacing:.12em;color:#6c759c}
+.st{font:700 10px "JetBrains Mono";padding:4px 9px;border-radius:7px;text-transform:uppercase;letter-spacing:.06em;transition:.3s;display:inline-block}
+.st.draft{background:#2a2f4a;color:#b7bedb}.st.approved{background:rgba(79,124,255,.18);color:#8fb0ff}.st.sent{background:rgba(34,197,94,.16);color:#4ade80}.st.paid{background:rgba(245,165,36,.16);color:#fbbf24}
+.pdf{font:700 11px "JetBrains Mono";padding:6px 10px;border-radius:8px;background:var(--blue);text-align:center}
+.amt{color:#4ade80;font-weight:700}
+/* agents */
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.agent{background:linear-gradient(180deg,#111833,#0c1228);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden;transition:transform .4s,border-color .4s}
+.agent:hover{transform:translateY(-6px);border-color:#3a4a8c}
+.agent .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--c);margin-bottom:18px;box-shadow:0 10px 24px -10px var(--c)}
+.agent h3{font-size:18px}.agent p{color:var(--mu);font-size:13.5px;margin:6px 0 16px}
+.agent .s{font:600 10px "JetBrains Mono";letter-spacing:.1em;padding:4px 9px;border-radius:6px;background:#1b2448;color:#9aa4cc}
+.agent .s.run{background:rgba(79,124,255,.2);color:#8fb0ff}
+.agent .bar2{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--vio));width:0;transition:width 1.2s .3s}
+.agent.in .bar2{width:var(--w)}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.bon{background:#f8f9fc;color:#111;border-radius:22px;padding:28px;box-shadow:0 50px 100px -40px #000;transform:perspective(1200px) rotateY(-10deg) rotateX(4deg)}
+.bon .t{display:flex;justify-content:space-between;align-items:center}
+.bon .t b{font:700 22px "Space Grotesk"}.bon .t span{font:700 11px "JetBrains Mono";background:#111;color:#fff;padding:5px 10px;border-radius:6px}
+.bon .rw{display:grid;grid-template-columns:1.5fr .6fr .6fr .8fr;padding:11px 0;border-bottom:1px solid #e4e6ee;font-size:13.5px}
+.bon .rw.h{font:700 10px "JetBrains Mono";letter-spacing:.1em;color:#778}
+.bon .rw div:last-child{text-align:right;font-weight:700}
+.toggle{display:inline-flex;background:#111833;border:1px solid var(--line);border-radius:999px;padding:5px;margin:22px 0}
+.toggle span{padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mu);transition:.35s}
+.toggle span.a{background:linear-gradient(135deg,var(--blue),var(--vio));color:#fff}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;color:#c3c9e6}.ticks li::before{content:"✓";color:var(--grn);font-weight:800}
+/* channels */
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ch{border-radius:24px;padding:30px;border:1px solid var(--line);background:linear-gradient(160deg,var(--c1),#0c1228 60%);min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
+.ch .big{font-size:42px}.ch h3{font-size:24px;margin:10px 0 6px}.ch p{color:#b2badb;margin:0;font-size:14.5px}
+.ch .s{font:600 11px "JetBrains Mono";letter-spacing:.1em;color:#9fb4ff}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.num{border-left:2px solid var(--line);padding:6px 24px}
+.num b{font:700 64px/1 "Space Grotesk";display:block;background:linear-gradient(180deg,#fff,#9aa6dd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num span{color:var(--mu);font-size:14.5px}
+/* cta */
+.final{text-align:center;padding:150px 0}
+.final .box{border-radius:36px;padding:90px 40px;background:radial-gradient(600px 300px at 50% 0%,rgba(139,92,246,.45),transparent),linear-gradient(180deg,#121a3c,#0b1026);border:1px solid #2a3870;position:relative;overflow:hidden}
+.final h2{font-size:clamp(40px,5.4vw,76px);line-height:1}
+.final p{color:#b7bedb;font-size:19px;max-width:560px;margin:22px auto 34px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mu);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between}
+.demo{font:600 11px "JetBrains Mono";letter-spacing:.1em;color:#5d668c}
+@media (max-width:900px){.hero .wrap,.split{grid-template-columns:1fr}.stage{height:560px;transform:scale(.86);transform-origin:top left}.steps,.agents,.channels,.nums{grid-template-columns:1fr 1fr}.dash{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.tr{grid-template-columns:90px 1fr 80px}.tr>*:nth-child(3),.tr>*:nth-child(4),.tr>*:nth-child(5){display:none}.links{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.m,.doc{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#"><i>✦</i><span>Beent Smart Invoice<small>Admin portal</small></span></a>
+  <div class="links"><a href="#how">How it works</a><a href="#pipeline">Pipeline</a><a href="#agents">Agents</a><a href="#bon">Productiebon</a></div>
+  <a class="btn" href="https://beent.cloud/">Open the portal →</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="pill mono"><i class="dot"></i>8 agents online</span>
+    <h1>Send a message.<br><span class="grad">Get a sent invoice.</span></h1>
+    <p class="lead">Beent turns a Telegram message from the site into a checked timesheet, productiebon or invoice. It builds the PDF, sends it to the contractor and files a copy, while you stay on the job.</p>
+    <div class="cta"><a class="btn" href="https://beent.cloud/">See it in action →</a><a class="btn ghost" href="#how">How it works</a></div>
+    <div class="chips"><span>Telegram bot</span><span>WhatsApp next</span><span>Per hour or per m²</span><span>PDF in seconds</span><span>Notion archive</span></div>
+  </div>
+  <div class="stage">
+    <div class="phone">
+      <div class="bar"><div class="av">✦</div><div><b>Beent Bot</b><small>online</small></div></div>
+      <div class="msgs" id="msgs">
+        <div class="m me">Week 50, site B: 38 hrs, 4 crew. Plaster 112 m² on floor 3.</div>
+        <div class="m bot"><span class="k">PARSED</span><br>Timesheet · 38 h × 4<br>Productiebon · 112 m²<br>Contractor · Demo Bouw B.V.</div>
+        <div class="m bot">Draft invoice INV-2026-0148 ready. Send it?<br><span class="ok">✓ Confirm &amp; send</span></div>
+        <div class="m me">Confirm</div>
+        <div class="m bot"><span class="k">SENT</span> PDF delivered to the contractor, copy archived in Notion.</div>
+      </div>
+    </div>
+    <div class="flow"></div>
+    <div class="doc" id="doc">
+      <h4>Invoice INV-2026-0148</h4>
+      <div class="meta"><span>Demo Bouw B.V.</span><span>Week 50</span></div>
+      <table>
+        <tr><td>Labour · 152 h × €42.00</td><td>€6,384.00</td></tr>
+        <tr><td>Plaster · 112 m² × €18.50</td><td>€2,072.00</td></tr>
+        <tr><td>VAT 21%</td><td>€1,775.76</td></tr>
+      </table>
+      <div class="tot"><span>Total</span><span>€10,231.76</span></div>
+      <div class="stamp">SENT</div>
+    </div>
+    <div class="badge-f" style="right:20px;top:20px"><i class="dot"></i><span><b>Data Parser</b> read 3 lines</span></div>
+    <div class="badge-f" style="right:60px;bottom:40px;animation-delay:-2s">📄 <span><b>PDF Distributor</b> sent 1 file</span></div>
+  </div>
+</div></header>
+
+<div class="ticker"><div class="row" id="tick"></div></div>
+
+<section id="how"><div class="wrap">
+  <div class="head rv"><span class="mono eyebrow">How it works</span><h2>Four steps, no paperwork.</h2><p>Every message passes the same chain of agents. Code does the maths and you confirm before anything leaves.</p></div>
+  <div class="steps" id="steps">
+    <div class="step rv"><div class="n">01</div><h3>Message the bot</h3><p>Hours, crew and m² in plain words from the site, in Telegram.</p><div class="ag mono">Telegram Bot</div></div>
+    <div class="step rv" style="transition-delay:.1s"><div class="n">02</div><h3>It reads the details</h3><p>Week, project, contractor, rate type and quantities are picked out and checked.</p><div class="ag mono">Data Parser</div></div>
+    <div class="step rv" style="transition-delay:.2s"><div class="n">03</div><h3>You confirm the draft</h3><p>The timesheet, productiebon or invoice comes back for one tap of approval.</p><div class="ag mono">Invoice Generator</div></div>
+    <div class="step rv" style="transition-delay:.3s"><div class="n">04</div><h3>Sent and archived</h3><p>The PDF goes to the contractor and a copy is filed with the project.</p><div class="ag mono">PDF Distributor · Notion</div></div>
+  </div>
+</div></section>
+
+<section id="pipeline" style="padding-top:40px"><div class="wrap">
+  <div class="head rv"><span class="mono eyebrow">The admin portal</span><h2>Every invoice, one pipeline.</h2><p>Freelancers, invoices, productiebonnen and projects in one dark, fast dashboard. Statuses move on their own as the agents work.</p></div>
+  <div class="dash rv">
+    <div class="side">
+      <div class="logo" style="margin:0 8px 18px"><i>✦</i><span style="font-size:13px">Beent Smart Invoice<small>Admin portal</small></span></div>
+      <div class="it a">▦ Dashboard</div><div class="it">👥 Freelancers</div><div class="it">🧾 Invoices</div><div class="it">📐 Productiebon</div><div class="it">🏗 Project management</div><div class="it">📣 Announcements</div>
+      <div class="lab">CONFIGURATION</div><div class="it">💬 Messaging bots</div><div class="it">✉ Email &amp; archive</div><div class="it">🗂 Notion storage</div>
+      <div class="lab">SYSTEM</div><div class="it">🤖 Agents</div><div class="it">⚙ Settings</div>
+    </div>
+    <div class="main">
+      <div class="kpis">
+        <div class="kpi" style="--c:var(--blue)"><b data-n="148">0</b><span>TOTAL INVOICES</span></div>
+        <div class="kpi" style="--c:var(--amb)"><b data-n="6">0</b><span>IN PROGRESS</span></div>
+        <div class="kpi" style="--c:var(--grn)"><b data-n="142">0</b><span>COMPLETED</span></div>
+        <div class="kpi" style="--c:var(--red)"><b data-n="0">0</b><span>FAILED</span></div>
+        <div class="kpi" style="--c:var(--cy)"><b data-n="61480" data-eur>€0</b><span>REVENUE (DEMO)</span></div>
+      </div>
+      <div class="tbl">
+        <div class="h"><span>🧾 Invoice pipeline</span><span class="mono" style="color:var(--mu);font-size:10px">LIVE · DEMO DATA</span></div>
+        <div class="tr th"><span>STATUS</span><span>FREELANCER</span><span>CONTRACTOR</span><span>AMOUNT</span><span>CREATED</span><span>ACTIONS</span></div>
+        <div id="rows"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="agents"><div class="wrap">
+  <div class="head rv"><span class="mono eyebrow">The agents</span><h2>Eight agents, <span class="grad">one crew.</span></h2><p>Each agent does one job and hands over to the next. Pause or resume any of them from the portal.</p></div>
+  <div class="agents" id="agentGrid"></div>
+</div></section>
+
+<section id="bon"><div class="wrap split">
+  <div class="rv">
+    <span class="mono eyebrow">Productiebon</span>
+    <h2 style="font-size:clamp(34px,4.4vw,58px);line-height:1.02;margin:16px 0">Per hour or per m².<br>Both done right.</h2>
+    <p style="color:var(--mu);font-size:18px">Construction pays by the hour and by the square metre. Beent builds the productiebon from the stored rates, so every line adds up the same way every week.</p>
+    <div class="toggle" id="tog"><span class="a">Per m²</span><span>Per hour</span></div>
+    <ul class="ticks"><li>Rates per contractor and per project</li><li>Weekly bonnen, numbered and dated</li><li>PDF with your logo, ready to sign</li><li>Totals computed by code, never guessed</li></ul>
+  </div>
+  <div class="bon rv" id="bonCard">
+    <div class="t"><b>Productiebon 2026-W50</b><span id="bonType">PER M²</span></div>
+    <p style="color:#667;font-size:12px;margin:6px 0 14px">Project: Demo housing block, floor 3 · Contractor: Demo Bouw B.V.</p>
+    <div class="rw h"><div>WORK</div><div>QTY</div><div>RATE</div><div>TOTAL</div></div>
+    <div id="bonRows"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:16px;font:700 20px 'Space Grotesk'"><span>Total</span><span id="bonTot"></span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head rv"><span class="mono eyebrow">Channels</span><h2>Where your team already talks.</h2></div>
+  <div class="channels">
+    <div class="ch rv" style="--c1:#123a6b"><div><div class="big">✈︎</div><h3>Telegram</h3><p>The bot is live today. Crew leaders send hours and m² from the site.</p></div><span class="s">● CONNECTED</span></div>
+    <div class="ch rv" style="--c1:#0f4a35;transition-delay:.1s"><div><div class="big">◎</div><h3>WhatsApp</h3><p>Same flow, same agents, on the channel most crews use.</p></div><span class="s">○ NEXT</span></div>
+    <div class="ch rv" style="--c1:#3b1f6b;transition-delay:.2s"><div><div class="big">✉</div><h3>Email &amp; archive</h3><p>Invoices go out by email and every PDF is filed in Notion by project.</p></div><span class="s">● CONNECTED</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:40px"><div class="wrap nums">
+  <div class="num rv"><b data-n="8">0</b><span>agents working in sequence</span></div>
+  <div class="num rv"><b data-n="3">0</b><span>document types: timesheet, productiebon, invoice</span></div>
+  <div class="num rv"><b data-n="2">0</b><span>rate models: per hour and per m²</span></div>
+  <div class="num rv"><b>1 tap</b><span>to approve before anything is sent</span></div>
+</div></section>
+
+<section class="final"><div class="wrap"><div class="box rv">
+  <span class="mono eyebrow">Beent Smart Invoice</span>
+  <h2>Stop typing invoices.<br><span class="grad">Start sending them.</span></h2>
+  <p>Built by iLPi Labs for construction teams who bill by the hour and by the square metre.</p>
+  <a class="btn" href="https://beent.cloud/">Open the portal →</a>
+</div></div></section>
+
+<footer><div class="wrap"><span>© 2026 Beent Smart Invoice · built by iLPi Labs</span><span class="demo">ALL NAMES AND AMOUNTS ON THIS PAGE ARE DEMO DATA</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+addEventListener('scroll',()=>$('#nav').classList.toggle('s',scrollY>20),{passive:true});
+// ticker
+const words=['Telegram Bot','Data Parser','Invoice Generator','PDF Distributor','Notion Storage','Project Manager','WhatsApp Bot','Orchestrator','Productiebon per m²','Timesheets per hour'];
+$('#tick').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+// hero chat loop
+const ms=[...document.querySelectorAll('#msgs .m')],doc=$('#doc');
+function chat(){ms.forEach(m=>m.classList.remove('on'));doc.classList.remove('on');
+  ms.forEach((m,i)=>setTimeout(()=>m.classList.add("on"),80+i*320));
+  setTimeout(()=>doc.classList.add("on"),700);}
+chat();setInterval(chat,7000);
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.style.setProperty('--p',1)}),{threshold:.3});sio.observe($('#steps'));
+// count up
+const fmt=(n,eur)=>eur?'€'+Math.round(n).toLocaleString('en-US'):Math.round(n).toString();
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.n,eur='eur' in el.dataset,t0=performance.now();
+  (function f(now){const p=Math.min(1,(now-t0)/900),v=to*(1-Math.pow(1-p,3));el.textContent=fmt(v,eur);if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.4});
+document.querySelectorAll('[data-n]').forEach(e=>cio.observe(e));
+// pipeline (demo data; amounts = hours x rate, computed here)
+const R=[['Freelancer A','Demo Bouw B.V.',40,42],['Freelancer B','Demo Bouw B.V.',36,38.5],['Crew C (4)','North Build B.V.',152,42],['Freelancer D','Demo Renovatie',24,45],['Freelancer E','North Build B.V.',38,40]];
+const flow=['draft','approved','sent','paid'];
+const eur=n=>'€'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+$('#rows').innerHTML=R.map((r,i)=>`<div class="tr"><span><i class="st ${flow[i%4]}" data-i="${i%4}">${flow[i%4]}</i></span><b>${r[0]}</b><span style="color:#aab2d6">${r[1]}</span><span class="amt">${eur(r[2]*r[3])}</span><span style="color:var(--mu)">${i+1}d ago</span><span class="pdf">⬇ PDF</span></div>`).join('');
+setInterval(()=>{const s=[...document.querySelectorAll('#rows .st')];const el=s[Math.floor(Math.random()*s.length)];let k=(+el.dataset.i+1)%4;el.dataset.i=k;el.className='st '+flow[k];el.textContent=flow[k]},900);
+// agents
+const A=[['Orchestrator','Routes every message to the right agent.','#4f7cff',1,92],['Telegram Bot','Talks to the crew on Telegram.','#2aa1e0',1,78],['WhatsApp Bot','Same flow on WhatsApp, coming next.','#22c55e',0,30],['Data Parser','Reads hours, m², project and week.','#8b5cf6',1,85],['Notion Storage','Files every document by project.','#64748b',0,60],['Invoice Generator','Builds the invoice from stored rates.','#f5a524',1,70],['PDF Distributor','Sends the PDF to the contractor.','#ef4444',0,55],['Project Manager','Tracks projects, weeks and crews.','#22d3ee',0,48]];
+$('#agentGrid').innerHTML=A.map((a,i)=>`<div class="agent rv" style="--c:${a[2]};--w:${a[4]}%;transition-delay:${(i%4)*.08}s"><div class="ic">${'⚙✈◎⌘▤₪⇪◈'[i]}</div><h3>${a[0]}</h3><p>${a[1]}</p><span class="s ${a[3]?'run':''}">${a[3]?'● RUNNING':'IDLE'}</span><div class="bar2"></div></div>`).join('');
+document.querySelectorAll('#agentGrid .rv').forEach(e=>io.observe(e));
+// productiebon toggle (totals computed from qty x rate)
+const B={m2:[['Plaster walls',112,'m²',18.5],['Ceiling finish',64,'m²',21],['Corner beads',48,'m',4.25]],h:[['Plaster crew',152,'h',42],['Finishing',38,'h',45],['Site cleanup',8,'h',35]]};
+let mode='m2';function bon(){const rows=B[mode];$('#bonType').textContent=mode==='m2'?'PER M²':'PER HOUR';
+  $('#bonRows').innerHTML=rows.map(r=>`<div class="rw"><div>${r[0]}</div><div>${r[1]} ${r[2]}</div><div>${eur(r[3])}</div><div>${eur(r[1]*r[3])}</div></div>`).join('');
+  $('#bonTot').textContent=eur(rows.reduce((s,r)=>s+r[1]*r[3],0));
+  [...$('#tog').children].forEach((s,i)=>s.classList.toggle('a',(i===0)===(mode==='m2')))}
+bon();setInterval(()=>{mode=mode==='m2'?'h':'m2';bon()},2600);
+[...$('#tog').children].forEach((s,i)=>s.onclick=()=>{mode=i?'h':'m2';bon()});
+</script>
+</body>
+</html>
