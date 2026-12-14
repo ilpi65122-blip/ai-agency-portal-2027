@@ -32,6 +32,10 @@ const CURSOR = () => {
     c.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
     Object.assign(c.style, { position: 'fixed', left: '0', top: '0', zIndex: 2147483647, pointerEvents: 'none', transform: 'translate(-100px,-100px)', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.45))' });
     document.documentElement.appendChild(c);
+    // Dev servers draw their own badges over the page (Next.js, Astro); keep them out of the clip.
+    const hide = document.createElement('style');
+    hide.textContent = 'nextjs-portal, astro-dev-toolbar { display: none !important; }';
+    document.documentElement.appendChild(hide);
     addEventListener('mousemove', (e) => { c.style.transform = `translate(${e.clientX - 3}px,${e.clientY - 2}px)`; }, true);
     addEventListener('mousedown', (e) => {
       const r = document.createElement('div');
@@ -158,12 +162,12 @@ for (const item of items) {
       await loginTour(page);
     } else {
       await hoverSomething(page); // a button in the hero
-      const bursts = item.bursts ?? [620, 780, 700, 860];
+      const bursts = item.bursts ?? [900, 1000, 1060];
       const total = await scrollTour(page, bursts);
       await wheel(page, -total - 400, 1300); // glide back to the top so the clip loops
       await sleep(page, 900);
     }
-    const length = Math.min(item.seconds ?? 16, (Date.now() - t0) / 1000 - start);
+    const length = Math.min(item.seconds ?? 20, (Date.now() - t0) / 1000 - start);
     const video = page.video();
     await context.close();
     const webm = await video.path();
