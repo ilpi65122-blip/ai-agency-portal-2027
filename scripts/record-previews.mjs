@@ -246,7 +246,7 @@ for (const item of items) {
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await page.mouse.move(mouse.x, mouse.y);
     const start = (Date.now() - t0) / 1000 + 0.4;
-    await sleep(page, 1200); // let the intro play
+    await sleep(page, item.intro ?? 1200); // let the intro play
     if (item.mode === 'tour') {
       await page.mouse.move(viewport.width / 2, viewport.height - 4);
       await pageTour(page, item);

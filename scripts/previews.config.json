@@ -70,8 +70,10 @@
     },
     {
       "id": "invoice",
-      "url": "https://beent.cloud/",
-      "mode": "login"
+      "url": "http://localhost:8090/showcase/beent/",
+      "mode": "tour",
+      "note": "Presentation page in site/showcase/beent; serve site/ on port 8090 first (python -m http.server 8090)",
+      "intro": 2600
     }
   ]
 }
