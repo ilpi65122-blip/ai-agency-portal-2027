@@ -1,0 +1,20 @@
+{
+  "trailers": [
+    {"id":"jarvis","url":"http://127.0.0.1:4910/","hide":["#hud-otd",".hr-line:first-child",".side-foot"],"cut":0.6,"cuts":["fade","fade","slideup","slideup","slideup","slideup","slideup"],"shots":[
+      {"d":1.4,"z":[1,1.04],"at":[0.58,0.4]},
+      {"type":["#cmd-input","Find sea view villas in Spain under 6 million"],"d":1.2,"z":[1.04,1.1],"at":[0.6,0.9]},
+      {"d":1.8,"z":[1.1,1.35],"at":[1,0.88],"wait":900},
+      {"go":".side-item[data-page=\"workspace\"]","d":1.6,"z":[1,1.04]},
+      {"go":".side-item[data-page=\"properties\"]","dy":620,"d":2.2,"z":[1,1]},
+      {"go":".side-item[data-page=\"pipeline\"]","d":1.5,"z":[1,1.04],"at":[0.5,0.2]},
+      {"go":".side-item[data-page=\"tasks\"]","dy":200,"d":1.8,"z":[1,1]}
+    ]},
+    {"id":"invoice","url":"http://localhost:8199/showcase/beent/","login":"http://localhost:3998/api/login","viewport":{"width":1360,"height":850},"cut":0.6,"cuts":["slideup"],"shots":[
+      {"d":1.8,"z":[1,1.04],"at":[0.8,0.4],"wait":2500},
+      {"open":"http://localhost:3998/#/","dy":450,"d":2.4,"z":[1,1]},
+      {"open":"http://localhost:3998/#/invoices","d":1.5,"z":[1,1.04],"at":[0.6,0.1]},
+      {"open":"http://localhost:3998/#/productiebon","d":1.5,"z":[1,1.04],"at":[0.6,0.1]},
+      {"open":"http://localhost:3998/#/projects","click":"📊 Report","d":2.2,"z":[1,1.12],"at":[0.5,0.35]}
+    ]}
+  ]
+}
