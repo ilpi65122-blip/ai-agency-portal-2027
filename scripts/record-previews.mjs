@@ -113,6 +113,26 @@ async function scrollTour(page, bursts) {
   return scrolled;
 }
 
+// Scrolltide-style tour: a steady, continuous scroll through the whole page, about one
+// viewport per second (glide, short hold), no cursor, so the site's own scroll motion carries it.
+async function pageTour(page, item) {
+  const vh = viewport.height;
+  const room = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  const end = Math.min(room, item.stopAt ?? Infinity);
+  const maxSteps = item.steps ?? 22;
+  let steps = Math.max(3, Math.ceil(end / vh));
+  const step = steps > maxSteps ? end / maxSteps : vh;
+  steps = Math.min(steps, maxSteps);
+  let done = 0;
+  for (let i = 0; i < steps && done < end; i++) {
+    const d = Math.min(step, end - done);
+    await wheel(page, d, item.glide ?? 480);
+    done += d;
+    await sleep(page, item.hold ?? 300);
+  }
+  await sleep(page, 500);
+}
+
 async function loginTour(page) {
   const email = page.locator('input[type="email"], input[name*="mail" i], input[autocomplete="username"], input[type="text"]').first();
   const pass = page.locator('input[type="password"]').first();
@@ -149,7 +169,7 @@ for (const item of items) {
   process.stdout.write(`• ${item.id} … `);
   mouse = { x: viewport.width * 0.82, y: viewport.height * 0.9 };
   const context = await browser.newContext({ viewport, recordVideo: { dir: rawDir, size: viewport }, reducedMotion: 'no-preference' });
-  await context.addInitScript(CURSOR);
+  if (item.mode !== 'tour') await context.addInitScript(CURSOR);
   const page = await context.newPage();
   const t0 = Date.now();
   try {
@@ -158,7 +178,10 @@ for (const item of items) {
     await page.mouse.move(mouse.x, mouse.y);
     const start = (Date.now() - t0) / 1000 + 0.4;
     await sleep(page, 1200); // let the intro play
-    if (item.mode === 'login') {
+    if (item.mode === 'tour') {
+      await page.mouse.move(viewport.width / 2, viewport.height - 4);
+      await pageTour(page, item);
+    } else if (item.mode === 'login') {
       await loginTour(page);
     } else {
       await hoverSomething(page); // a button in the hero
@@ -167,11 +190,12 @@ for (const item of items) {
       await wheel(page, -total - 400, 1300); // glide back to the top so the clip loops
       await sleep(page, 900);
     }
-    const length = Math.min(item.seconds ?? 20, (Date.now() - t0) / 1000 - start);
+    const length = Math.min(item.seconds ?? 28, (Date.now() - t0) / 1000 - start);
     const video = page.video();
     await context.close();
     const webm = await video.path();
-    const vf = 'scale=960:600:force_original_aspect_ratio=increase,crop=960:600,fps=30';
+    const speed = item.speed ?? (item.mode === 'tour' ? 1.3 : 1);
+    const vf = `setpts=PTS/${speed},scale=960:600:force_original_aspect_ratio=increase,crop=960:600,fps=30`;
     spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-ss', String(start), '-t', String(length), '-i', webm, '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(outDir, `${item.id}.mp4`)]);
     spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-ss', String(start + 0.6), '-i', webm, '-frames:v', '1', '-vf', vf, '-q:v', '4', path.join(outDir, `${item.id}.jpg`)]);
     console.log(`saved (${length.toFixed(1)} s)`);

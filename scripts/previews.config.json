@@ -6,7 +6,8 @@
   "previews": [
     {
       "id": "realestate",
-      "url": "https://srv2185258.hstgr.cloud/en"
+      "url": "https://srv2185258.hstgr.cloud/en",
+      "mode": "tour"
     },
     {
       "id": "crm",
@@ -15,28 +16,29 @@
     },
     {
       "id": "yacht",
-      "url": "http://localhost:3000/en"
+      "url": "http://localhost:3000/en",
+      "mode": "tour"
     },
     {
       "id": "metals",
-      "url": "http://localhost:3027/"
+      "url": "http://localhost:3027/",
+      "mode": "tour"
     },
     {
       "id": "fuel",
       "url": "http://localhost:4270/",
-      "bursts": [
-        640,
-        620,
-        500
-      ]
+      "mode": "tour",
+      "stopAt": 2400
     },
     {
       "id": "events",
-      "url": "http://localhost:5180/"
+      "url": "http://localhost:5180/",
+      "mode": "tour"
     },
     {
       "id": "construction",
-      "url": "http://localhost:4329/en/"
+      "url": "http://localhost:4321/en/",
+      "mode": "tour"
     },
     {
       "id": "jarvis",
