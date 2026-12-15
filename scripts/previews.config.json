@@ -60,7 +60,7 @@
     },
     {
       "id": "construction",
-      "url": "http://localhost:4321/en/",
+      "url": "http://localhost:4321/en/","stopAt": 22000,
       "mode": "tour"
     },
     {
