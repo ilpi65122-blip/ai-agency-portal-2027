@@ -78,7 +78,7 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 /* ---------- cursor, progress, dots ---------- */
 #progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;pointer-events:none}
 #progress i{display:block;height:100%;width:100%;background:var(--g);transform-origin:0 50%;transform:scaleX(var(--p,0));box-shadow:0 0 12px rgba(255,46,147,.8)}
-#cursor{position:fixed;inset:0;pointer-events:none;z-index:80;mix-blend-mode:normal}
+#cursor{position:fixed;inset:0;pointer-events:none;z-index:2147483000;mix-blend-mode:normal}
 #cursor i{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
 #cursor .dot{width:6px;height:6px;margin:-3px;background:#fff;transition:opacity .25s,background .25s}
 #cursor .ring{width:26px;height:26px;margin:-13px;border:1px solid rgba(255,255,255,.4);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),border-color .35s}
