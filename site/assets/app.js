@@ -207,7 +207,14 @@ V.project=slug=>{const p=bySlug(slug);if(!p)return V.library();const i=P.indexOf
 </div></section>${ctaBand('Want one like <em>this?</em>')}`};
 
 V.services=()=>`
-<section class="phead scene"><div class="fan" aria-hidden="true">${[['previews/yacht.jpg','yachts'],['previews/crm.jpg','crm'],['img/beent-front.jpg','beent']].map(([s,h],i)=>`<figure style="--i:${i}"><span><i></i><i></i><i></i><b>${h}</b></span><img src="${s}" alt=""></figure>`).join('')}</div><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
+<section class="phead scene"><div class="hart hsvc" aria-hidden="true"><div class="win "><div class="wbar"><i></i><i></i><i></i><b>your-platform</b></div><div class="bp">
+<div class="blk nav" style="--d:0s"><s></s><s></s><s></s><u></u></div>
+<div class="blk hero" style="--d:.35s"><s class="h1"></s><s class="h2"></s><u></u></div>
+<div class="blk side" style="--d:.7s"><em class="bars"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:65%"></i></em></div>
+<div class="blk card" style="--d:1.05s"><s></s><s class="sh"></s></div><div class="blk card" style="--d:1.25s"><s></s><s class="sh"></s></div><div class="blk card" style="--d:1.45s"><s></s><s class="sh"></s></div>
+<div class="blk chat" style="--d:1.8s"><em class="bub">Hours: 38 · Week 50</em><em class="bub me">✓ Invoice ready</em></div>
+</div></div>
+<span class="chip" style="--x:6%;--y:-4%;--d:.35s">Portals</span><span class="chip" style="--x:88%;--y:30%;--d:.7s">CRMs</span><span class="chip" style="--x:4%;--y:78%;--d:1.05s">AI agents</span><span class="chip" style="--x:84%;--y:86%;--d:1.8s">Chat bots</span></div><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
 <section style="padding-top:0"><div class="wrap">${S.map((s,i)=>{const pr=bySlug(s.proof[0]);return `<div class="srow" data-dot="${esc(s.name.split(' ')[0])}">
   <div class="si rv"><img src="${s.img}" alt="" loading="lazy">${frame(pr,{auto:1})}</div>
   <div>${label('0'+(i+1))}<h2 class="split rv">${split(s.name)}</h2><p class="lead rv">${s.short}</p><ul>${s.get.map(g=>`<li class="rv">${g}</li>`).join('')}</ul><div class="cta rv">${s.proof.map((x,j)=>j?`<a class="link" href="#p-${x}">${bySlug(x).name} →</a>`:btn('#p-'+x,'See '+bySlug(x).name)).join('')}</div></div></div>`}).join('')}</div></section>
@@ -216,7 +223,8 @@ V.services=()=>`
 </div></section>${ctaBand()}`;
 
 V.about=()=>`
-<section class="phead scene"><img class="bgart" src="img/c-tower-dusk.jpg" alt="" aria-hidden="true"><div class="wrap">${label('About')}<h1 class="split rv">${split('Small team. <em>Working</em> software.')}</h1><p class="lead rv">iLPi Labs is an international AI agency. We design, build and host the systems companies run on: agents, CRMs, trading desks, web portals and chat bots.</p></div></section>
+<section class="phead scene"><div class="hart habt" aria-hidden="true"><div class="win "><div class="wbar"><i></i><i></i><i></i><b>ilpi-labs · main</b></div><div class="ed"><div class="ln" style="--d:0.0s;--w:16ch"><b>1</b><code><span class="c">// how we ship</span></code></div><div class="ln" style="--d:0.9s;--w:27ch"><b>2</b><code><span class="k">const </span><span class="v">total</span> = rate * hours;</code></div><div class="ln" style="--d:1.8s;--w:40ch"><b>3</b><code><span class="k">const </span><span class="v">draft</span> = await agent.prepare(task);</code></div><div class="ln" style="--d:2.7s;--w:44ch"><b>4</b><code><span class="k">if </span>(await human.approve(draft)) send(draft);</code></div><div class="ln" style="--d:3.6s;--w:28ch"><b>5</b><code><span class="f">deploy</span>({ server: <span class="s">'yours'</span> });</code></div></div><div class="ship"><span style="--d:4.6s">build ✓</span><span style="--d:5.2s">tests ✓</span><span style="--d:5.8s">review ✓</span><span class="live" style="--d:6.4s">● live</span></div></div>
+<div class="note" style="--d:6.8s"><b>Deployed</b><small>to your own server</small></div></div><div class="wrap">${label('About')}<h1 class="split rv">${split('Small team. <em>Working</em> software.')}</h1><p class="lead rv">iLPi Labs is an international AI agency. We design, build and host the systems companies run on: agents, CRMs, trading desks, web portals and chat bots.</p></div></section>
 <section class="scene" data-dot="Reach"><div class="wrap about-grid">
   <div>${label('International reach')}<h2 class="split rv" style="margin:18px 0 24px">${split('Built for clients <em>across</em> borders.')}</h2><p class="lead rv">Our products serve buyers and teams in more than 40 countries, in English, Dutch, Polish and other languages on request. Drag the globe to turn it.</p></div>
   <canvas id="globe" aria-label="Globe with the countries our products serve"></canvas>
@@ -226,7 +234,11 @@ V.about=()=>`
 </div></section>${ctaBand()}`;
 
 V.contact=()=>`
-<section class="phead scene"><img class="bgart" src="img/yacht.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Contact')}<h1 class="split rv">${split('Start a <em>project.</em>')}</h1><p class="lead rv">Tell us what your business runs on. We reply within one working day with a first plan.</p></div></section>
+<section class="phead scene"><div class="hart hcon" aria-hidden="true"><div class="win "><div class="wbar"><i></i><i></i><i></i><b>new project</b></div><div class="chatw"><em class="bub" style="--d:.3s">We run 12 crews and bill per m².</em><em class="bub" style="--d:1.3s">Can an agent warn us when a job loses margin?</em><em class="bub dots" style="--d:2.3s"><i></i><i></i><i></i></em></div></div>
+<div class="plan" style="--d:3.4s"><div class="ph"><b>First plan</b><small>within 1 working day</small></div>
+<div class="pr" style="--d:3.9s"><span>Brief</span><i style="--w:18%"></i><small>week 1</small></div>
+<div class="pr" style="--d:4.3s"><span>Build</span><i style="--w:66%"></i><small>weeks 2 to 5</small></div>
+<div class="pr" style="--d:4.7s"><span>Launch</span><i style="--w:16%"></i><small>week 6</small></div></div></div><div class="wrap">${label('Contact')}<h1 class="split rv">${split('Start a <em>project.</em>')}</h1><p class="lead rv">Tell us what your business runs on. We reply within one working day with a first plan.</p></div></section>
 <section style="padding-top:0" data-dot="Form"><div class="wrap contact-grid">
   <form class="box rv" id="cform" novalidate>
    <label>Name<input required name="name" autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
