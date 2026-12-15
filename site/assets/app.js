@@ -252,7 +252,12 @@ V.contact=()=>`
    <a class="row" href="mailto:hello@ilpilabs.nl"><i>@</i><span><small>Email</small>hello@ilpilabs.nl</span></a>
    <a class="row" href="tel:+31626602131"><i>☏</i><span><small>Phone</small>+31 6 2660 2131</span></a>
    <a class="row" href="https://wa.me/31626602131" target="_blank" rel="noopener"><i>✆</i><span><small>WhatsApp</small>Chat with us</span></a>
-   <div class="pic"><img src="img/stage.jpg" alt="" loading="lazy"></div>
+   <div class="pic phone3d" aria-hidden="true"><div class="p3glow"></div><div class="p3" id="p3"><i class="pe" style="--z:-1px"></i><i class="pe" style="--z:-2px"></i><i class="pe" style="--z:-3px"></i><i class="pe" style="--z:-4px"></i><i class="pe" style="--z:-5px"></i><i class="pe" style="--z:-6px"></i><i class="pe" style="--z:-7px"></i><i class="pe" style="--z:-8px"></i><i class="pe" style="--z:-9px"></i><i class="pe" style="--z:-10px"></i><i class="pe" style="--z:-11px"></i><i class="pe" style="--z:-12px"></i><i class="bk"></i>
+<div class="scr"><div class="isl"></div><div class="p3hd"><span class="av">iL</span><span><b>iLPi Labs</b><small>online</small></span></div>
+<div class="feed"><em class="b me b1">Hi! We need a CRM for 3 offices.<s>✓✓</s></em><em class="b them b2"><span class="dts"><i></i><i></i><i></i></span><span class="p3t">Great! First plan within 1 working day.</span></em><em class="b file b3"><u>PDF</u><span><b>first-plan.pdf</b><small>Brief · Build · Launch</small></span></em></div>
+<div class="inp"><span class="p3tx">Hi! We need a CRM for 3 offices.</span><span class="send">➤</span></div></div></div>
+<div class="fly f1"><svg viewBox="0 0 24 24"><path d="M2 11 22 3l-6 18-4-8-10-2z" fill="#fff"/><path d="m12 13 4-4" stroke="#c9a7ff" stroke-width="1.5"/></svg></div>
+<div class="flt t1">✓✓ Delivered</div><div class="flt t2">⚡ Reply in &lt; 24 h</div></div>
   </div>
 </div></section>`;
 
@@ -348,6 +353,8 @@ if(smooth.on){
  addEventListener('scroll',()=>{if(Math.abs(scrollY-smooth.y)>2){smooth.y=smooth.t=scrollY}},{passive:true});
 }
 
+/* ---------- contact 3D phone: tilt with the pointer ---------- */
+if(fine&&!reduce)addEventListener('pointermove',e=>{const s=e.target.closest?.('.phone3d');document.querySelectorAll('.phone3d').forEach(el=>{if(el!==s){el.style.removeProperty('--tx');el.style.removeProperty('--ty');return}const r=el.getBoundingClientRect();el.style.setProperty('--ty',((e.clientX-r.left)/r.width-.5)*22+'deg');el.style.setProperty('--tx',((e.clientY-r.top)/r.height-.5)*-16+'deg')})},{passive:true});
 /* ---------- cursor + magnetic buttons ---------- */
 const cur=$('#cursor'),cdot=cur.querySelector('.dot'),cring=cur.querySelector('.ring');let mx=-100,my=-100,rx=-100,ry=-100;
 if(fine&&!reduce){document.documentElement.classList.add('cur');
