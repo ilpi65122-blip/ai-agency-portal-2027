@@ -26,7 +26,7 @@ const P=[
   problem:'A construction team leader staffs crews for large contractors, bills per hour or per m², and needed to see the margin on every job.',
   built:['Scroll-driven 3D public website in English, Dutch and Polish','CRM for contractors, crews, projects, rates and weekly registers','Chat bot that turns a message into a timesheet or invoice','Supervising agent that flags budget, time and margin risks','Every amount computed from stored rates and quantities'],
   tech:['Astro','Three.js','GSAP','Node.js','PostgreSQL','Telegram API','Claude'],results:['Margin visible per job and per week','Invoices built from approved hours and m²','One system across four connected apps']},
- {slug:'mapexx',vid:'jarvis',img:'img/mapexx-front.jpg',url:'showcase/mapexx/',host:'mapexx · presentation',name:'MAPEXX',sector:'AI Agents',category:'Agent System',oneLine:'Jarvis-style supervisor that runs and monitors a team of AI agents.',featured:1,
+ {slug:'mapexx',vid:'jarvis',img:'previews/jarvis.jpg',url:'https://srv2233848.hstgr.cloud/',host:'mapexx · agent core',name:'MAPEXX',sector:'AI Agents',category:'Agent System',oneLine:'Jarvis-style supervisor that runs and monitors a team of AI agents.',featured:1,
   problem:'A company running several business systems wanted one AI core to watch them, report and propose actions.',
   built:['Central AI core with secure sign-in','Agents that read connected systems through read-only doors','Reports and warnings computed in code','Proposed actions that a human approves'],
   tech:['Node.js','TypeScript','Claude','PostgreSQL'],results:['One place to see what every system is doing','Warnings before problems become costs','Humans approve every action that writes or sends']},
@@ -35,9 +35,9 @@ const P=[
   built:['Chat bot that reads a message and drafts the document','Sender confirms before anything is saved','Timesheets, work slips per hour or m², and invoices','PDFs sent to the client','Admin panel for review'],
   tech:['Node.js','Telegram API','Claude','PDF'],results:['No retyping of hours and measurements','Documents confirmed by the person who sent them','PDF out the same day']}
 ];
-const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/c-room-2-frame.jpg','AI Agents':'img/mapexx-tile.jpg','Finance':'img/beent-tile.jpg'};
+const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/c-room-2-frame.jpg','AI Agents':'previews/jarvis.jpg','Finance':'img/beent-tile.jpg'};
 const S=[
- {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',img:'img/mapexx-front.jpg',proof:['mapexx'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
+ {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',img:'previews/jarvis.jpg',proof:['mapexx'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
  {id:'platforms',name:'CRM and business platforms',short:'Custom CRMs, trading desks and management suites.',img:'img/bullion.jpg',proof:['bellangio-crm','pmgt-2027','excalibur-bcr'],get:['One source of truth for your records','Pipelines, tasks and documents','Money computed from stored data','Roles and secure sign-in'],icon:'M4 6h16M4 12h16M4 18h10'},
  {id:'portals',name:'Web portals',short:'Fast, multilingual, scroll-driven public sites.',img:'img/yacht.jpg',proof:['bellangio','bellangio-yachts','bellangio-live'],get:['Design with motion that sells','Listings, search and lead forms','Several languages from day one','Hosting and care'],icon:'M3 5h18v14H3z M3 9h18'},
  {id:'bots',name:'Automation bots',short:'Chat bots that turn messages into documents and records.',img:'img/beent-front.jpg',proof:['beent'],get:['Telegram and WhatsApp bots','Message to timesheet, slip or invoice','Confirmation before saving','PDFs sent automatically'],icon:'M4 5h16v11H8l-4 4z'}
@@ -53,7 +53,7 @@ const FAQ=[
 const FLAG=[
  {slug:'bellangio',bg:'previews/realestate.jpg',k:'Real estate · Web portal',h:'One portal for <em>40+</em> countries.',li:['Homes, rentals, holiday homes and investment property in one search','Off-market listings for registered buyers only','Valuation requests straight to the sales team'],phone:'img/re.jpg'},
  {slug:'pmgt-2027',bg:'img/bullion.jpg',k:'Commodities · Trading desk',h:'Bullion quotes, kept <em>private.</em>',li:['One request, private quotes from invited suppliers','Like-for-like comparison where gaps never count as zero','Every step written to an audit trail (demo, synthetic data)'],phone:'img/pmgt-phone.jpg'},
- {slug:'mapexx',bg:'img/mapexx-story.jpg',k:'AI agents · Supervisor',h:'One core that <em>watches</em> every system.',li:['Agents read connected systems through read-only doors','Signals and warnings computed in code, not guessed','A human approves every action that writes or sends'],phone:'img/mapexx-phone.jpg'},
+ {slug:'mapexx',bg:'previews/jarvis.jpg',k:'AI agents · Supervisor',h:'One core that <em>watches</em> every system.',li:['Agents read connected systems through read-only doors','Signals and warnings computed in code, not guessed','A human approves every action that writes or sends'],phone:'previews/jarvis.jpg'},
  {slug:'excalibur-bcr',bg:'img/c-tower-dusk.jpg',k:'Construction · Management suite',h:'Margin, visible on <em>every</em> job.',li:['Crews, weekly hours and m² measured per project','Invoices built from approved hours, never typed twice','A chat bot and a supervising agent around one CRM'],phone:'img/c-room-4-ceiling.jpg'}
 ];
 
@@ -145,12 +145,12 @@ V.home=()=>{
   <div class="cols">
     <div class="steps">${[
       ['01 · Message in','Someone sends a message.','A field worker types hours in Telegram, a buyer opens a request, a sensor reports a value. Nothing new to learn.','img/beent-front.jpg',['Telegram','WhatsApp','Web form']],
-      ['02 · Agents work','Agents read and draft.','Specialised agents read the connected systems through read-only doors and draft the timesheet, quote or report.','img/mapexx-front.jpg',['Read-only doors','Drafts only']],
+      ['02 · Agents work','Agents read and draft.','Specialised agents read the connected systems through read-only doors and draft the timesheet, quote or report.','previews/jarvis.jpg',['Read-only doors','Drafts only']],
       ['03 · Code checks','Code does the numbers.','Every amount is computed from stored rates and quantities. A model never invents money.','img/bullion.jpg',['Rates × quantities','Audit trail']],
       ['04 · Human approves','A person says yes.','Anything that writes, sends or publishes waits for a human to approve it, in one tap.','img/c-office-unfinished.jpg',['One-tap approval','Roles']],
       ['05 · Result out','The result lands.','The invoice PDF goes out, the CRM updates, the warning reaches the right person.','previews/crm.jpg',['PDF sent','CRM updated']]
     ].map(([k,h,p,img,chips],i)=>`<div class="step" data-step="${i}"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="mini" style="display:none"><img src="${img}" alt="" loading="lazy"></div></div>`).join('')}</div>
-    <div><div class="stage">${[['img/beent-front.jpg',['Telegram','WhatsApp','Web form']],['img/mapexx-front.jpg',['Read-only doors','Drafts only']],['img/bullion.jpg',['Rates × quantities','Audit trail']],['img/c-office-unfinished.jpg',['One-tap approval','Roles']],['previews/crm.jpg',['PDF sent','CRM updated']]].map(([img,ch],i)=>`<div class="shot${i?'':' on'}" data-shot="${i}"><img src="${img}" alt="" loading="lazy"><div class="cap">${ch.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('')}</div></div>
+    <div><div class="stage">${[['img/beent-front.jpg',['Telegram','WhatsApp','Web form']],['previews/jarvis.jpg',['Read-only doors','Drafts only']],['img/bullion.jpg',['Rates × quantities','Audit trail']],['img/c-office-unfinished.jpg',['One-tap approval','Roles']],['previews/crm.jpg',['PDF sent','CRM updated']]].map(([img,ch],i)=>`<div class="shot${i?'':' on'}" data-shot="${i}"><img src="${img}" alt="" loading="lazy"><div class="cap">${ch.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('')}</div></div>
   </div>
 </div></section>
 
