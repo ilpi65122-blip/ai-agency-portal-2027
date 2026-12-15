@@ -75,7 +75,7 @@ const head=(l,h,p)=>`<div class="head"><div>${label(l)}<h2 class="split rv">${sp
 const icon=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const sectors=()=>{const m={};for(const p of P)m[p.sector]=(m[p.sector]||0)+1;return Object.entries(m)};
 const contour=()=>`<svg class="contour" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:14},(_,i)=>`<path d="M0 ${120+i*48} C 300 ${60+i*52}, 500 ${220+i*40}, 800 ${140+i*50} S 1100 ${90+i*55}, 1200 ${160+i*46}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`).join('')}</svg>`;
-const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='img/r-prism.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand><img src="${img}" alt="" loading="lazy"><div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31626602131','WhatsApp us','sec',1)}</div></div></div></section>`;
+const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='previews/realestate.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand><img src="${img}" alt="" loading="lazy"><div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31626602131','WhatsApp us','sec',1)}</div></div></div></section>`;
 
 /* ---------- hero live wall ---------- */
 const WALL=[['bellangio','bellangio-crm','bellangio-yachts'],['pmgt-2027','bellangio-live','excalibur-bcr'],['diesel-global-trading','beent','bellangio']];
@@ -132,7 +132,7 @@ V.home=()=>{
 
 <section class="hscroll" data-dot="Industries" id="ind"><div class="pin">
   <div class="wrap">${head('Industries we build for','Eight sectors, <em>one</em> standard.','Click a sector to filter the library.')}</div>
-  <div class="track">${sectors().map(([s,n])=>`<a class="tile" href="#library" data-filter="${esc(s)}"><img src="${SECT[s]||'img/r-rings.jpg'}" alt="" loading="lazy"><span class="go">→</span><div class="t"><b>${n} project${n>1?'s':''}</b><h3>${esc(s)}</h3></div></a>`).join('')}<div style="flex:none;width:12vw"></div></div>
+  <div class="track">${sectors().map(([s,n])=>`<a class="tile" href="#library" data-filter="${esc(s)}"><img src="${SECT[s]||'previews/realestate.jpg'}" alt="" loading="lazy"><span class="go">→</span><div class="t"><b>${n} project${n>1?'s':''}</b><h3>${esc(s)}</h3></div></a>`).join('')}<div style="flex:none;width:12vw"></div></div>
 </div></section>
 
 <section class="light scene" data-dot="Services"><div class="wrap">
@@ -172,14 +172,14 @@ V.home=()=>{
 </div></section>
 
 <section class="light scene" data-dot="Questions"><div class="wrap faqwrap">
-  <div><div class="img"><img src="img/r-rings.jpg" alt="" loading="lazy"></div></div>
+  <div><div class="img"><img src="img/yacht.jpg" alt="" loading="lazy"></div></div>
   <div>${label('Questions')}<h2 class="split rv" style="margin:18px 0 40px">${split('What buyers <em>ask</em> us.')}</h2>${FAQ.map(([q,a],i)=>`<details class="rv" style="--d:${i*.06}s"${i?'':' open'}><summary>${q}<i>+</i></summary><p>${a}</p></details>`).join('')}</div>
 </div></section>
 
 ${ctaBand()}`};
 
 V.library=()=>`
-<section class="phead scene"><img class="bgart" src="img/r-rings.jpg" alt="" aria-hidden="true"><div class="wrap">
+<section class="phead scene"><img class="bgart" src="previews/realestate.jpg" alt="" aria-hidden="true"><div class="wrap">
   ${label(`Library · ${P.length} projects`)}<h1 class="split rv">${split('The <em>library.</em>')}</h1>
   <p class="lead rv">Every card plays the real product. Filter by sector, tilt a card, or open it full screen with next and previous.</p>
 </div></section>
@@ -207,7 +207,7 @@ V.project=slug=>{const p=bySlug(slug);if(!p)return V.library();const i=P.indexOf
 </div></section>${ctaBand('Want one like <em>this?</em>')}`};
 
 V.services=()=>`
-<section class="phead scene"><img class="bgart" src="img/r-orbs.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
+<section class="phead scene"><img class="bgart" src="previews/crm.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
 <section style="padding-top:0"><div class="wrap">${S.map((s,i)=>{const pr=bySlug(s.proof[0]);return `<div class="srow" data-dot="${esc(s.name.split(' ')[0])}">
   <div class="si rv"><img src="${s.img}" alt="" loading="lazy">${frame(pr,{auto:1})}</div>
   <div>${label('0'+(i+1))}<h2 class="split rv">${split(s.name)}</h2><p class="lead rv">${s.short}</p><ul>${s.get.map(g=>`<li class="rv">${g}</li>`).join('')}</ul><div class="cta rv">${s.proof.map((x,j)=>j?`<a class="link" href="#p-${x}">${bySlug(x).name} →</a>`:btn('#p-'+x,'See '+bySlug(x).name)).join('')}</div></div></div>`}).join('')}</div></section>
@@ -216,17 +216,17 @@ V.services=()=>`
 </div></section>${ctaBand()}`;
 
 V.about=()=>`
-<section class="phead scene"><img class="bgart" src="img/r-prism.jpg" alt="" aria-hidden="true"><div class="wrap">${label('About')}<h1 class="split rv">${split('Small team. <em>Working</em> software.')}</h1><p class="lead rv">iLPi Labs is an international AI agency. We design, build and host the systems companies run on: agents, CRMs, trading desks, web portals and chat bots.</p></div></section>
+<section class="phead scene"><img class="bgart" src="img/c-tower-dusk.jpg" alt="" aria-hidden="true"><div class="wrap">${label('About')}<h1 class="split rv">${split('Small team. <em>Working</em> software.')}</h1><p class="lead rv">iLPi Labs is an international AI agency. We design, build and host the systems companies run on: agents, CRMs, trading desks, web portals and chat bots.</p></div></section>
 <section class="scene" data-dot="Reach"><div class="wrap about-grid">
   <div>${label('International reach')}<h2 class="split rv" style="margin:18px 0 24px">${split('Built for clients <em>across</em> borders.')}</h2><p class="lead rv">Our products serve buyers and teams in more than 40 countries, in English, Dutch, Polish and other languages on request. Drag the globe to turn it.</p></div>
   <canvas id="globe" aria-label="Globe with the countries our products serve"></canvas>
 </div></section>
 <section class="light scene" data-dot="Values"><div class="wrap">${head('How we work','Three rules we <em>never</em> bend.')}
- <div class="vals">${[['Code does the numbers','Every amount is computed from stored data. A model never invents money.','img/bullion.jpg'],['Humans approve','Agents draft and warn. A person approves anything that writes, sends or publishes.','img/c-office-unfinished.jpg'],['You own it','Your code, your server, your data. No lock-in.','img/r-prism.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><img src="${img}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
+ <div class="vals">${[['Code does the numbers','Every amount is computed from stored data. A model never invents money.','img/bullion.jpg'],['Humans approve','Agents draft and warn. A person approves anything that writes, sends or publishes.','img/c-office-unfinished.jpg'],['You own it','Your code, your server, your data. No lock-in.','previews/crm.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><img src="${img}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
 </div></section>${ctaBand()}`;
 
 V.contact=()=>`
-<section class="phead scene"><img class="bgart" src="img/r-rings.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Contact')}<h1 class="split rv">${split('Start a <em>project.</em>')}</h1><p class="lead rv">Tell us what your business runs on. We reply within one working day with a first plan.</p></div></section>
+<section class="phead scene"><img class="bgart" src="img/yacht.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Contact')}<h1 class="split rv">${split('Start a <em>project.</em>')}</h1><p class="lead rv">Tell us what your business runs on. We reply within one working day with a first plan.</p></div></section>
 <section style="padding-top:0" data-dot="Form"><div class="wrap contact-grid">
   <form class="box rv" id="cform" novalidate>
    <label>Name<input required name="name" autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
@@ -240,7 +240,7 @@ V.contact=()=>`
    <a class="row" href="mailto:hello@ilpilabs.nl"><i>@</i><span><small>Email</small>hello@ilpilabs.nl</span></a>
    <a class="row" href="tel:+31626602131"><i>☏</i><span><small>Phone</small>+31 6 2660 2131</span></a>
    <a class="row" href="https://wa.me/31626602131" target="_blank" rel="noopener"><i>✆</i><span><small>WhatsApp</small>Chat with us</span></a>
-   <div class="pic"><img src="img/r-orbs.jpg" alt="" loading="lazy"></div>
+   <div class="pic"><img src="img/stage.jpg" alt="" loading="lazy"></div>
   </div>
 </div></section>`;
 
