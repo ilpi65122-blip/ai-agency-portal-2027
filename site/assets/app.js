@@ -22,7 +22,7 @@ const P=[
  {slug:'bellangio-live',vid:'events',img:'img/stage.jpg',host:'private demo · concerts',name:'Bellangio Live',sector:'Events',category:'Web Portal',oneLine:'Concert organiser site with an immersive stage hero, concert calendar, venues, productions and ticket links.',
   problem:'A concert organiser wanted fans to feel the show before they buy, then find the date and ticket in two clicks.',
   built:['Film hero that walks from the crowd to backstage','Concert calendar and venue pages','Productions overview','Official ticket links and presale alerts'],tech:['React','Vite','GSAP'],results:['Full case study coming soon']},
- {slug:'excalibur-bcr',vid:'construction',img:'img/c-tower-dusk.jpg',host:'excalibur-bcr · local build',name:'Excalibur BCR',sector:'Construction',category:'Management Suite',oneLine:'Construction management suite: crews, weekly hours and m², invoices, costs and margin.',featured:1,
+ {slug:'excalibur-bcr',vid:'construction',img:'img/excalibur-hero.jpg',host:'excalibur-bcr · local build',name:'Excalibur BCR',sector:'Construction',category:'Management Suite',oneLine:'Construction management suite: crews, weekly hours and m², invoices, costs and margin.',featured:1,
   problem:'A construction team leader staffs crews for large contractors, bills per hour or per m², and needed to see the margin on every job.',
   built:['Scroll-driven 3D public website in English, Dutch and Polish','CRM for contractors, crews, projects, rates and weekly registers','Chat bot that turns a message into a timesheet or invoice','Supervising agent that flags budget, time and margin risks','Every amount computed from stored rates and quantities'],
   tech:['Astro','Three.js','GSAP','Node.js','PostgreSQL','Telegram API','Claude'],results:['Margin visible per job and per week','Invoices built from approved hours and m²','One system across four connected apps']},
@@ -35,7 +35,7 @@ const P=[
   built:['Chat bot that reads a message and drafts the document','Sender confirms before anything is saved','Timesheets, work slips per hour or m², and invoices','PDFs sent to the client','Admin panel for review'],
   tech:['Node.js','Telegram API','Claude','PDF'],results:['No retyping of hours and measurements','Documents confirmed by the person who sent them','PDF out the same day']}
 ];
-const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/c-room-2-frame.jpg','AI Agents':'previews/jarvis.jpg','Finance':'img/beent-front.jpg'};
+const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/excalibur-crews.jpg','AI Agents':'previews/jarvis.jpg','Finance':'img/beent-front.jpg'};
 const S=[
  {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',img:'previews/jarvis.jpg',proof:['mapexx'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
  {id:'platforms',name:'CRM and business platforms',short:'Custom CRMs, trading desks and management suites.',img:'img/bullion.jpg',proof:['bellangio-crm','pmgt-2027','excalibur-bcr'],get:['One source of truth for your records','Pipelines, tasks and documents','Money computed from stored data','Roles and secure sign-in'],icon:'M4 6h16M4 12h16M4 18h10'},
@@ -54,7 +54,7 @@ const FLAG=[
  {slug:'bellangio',bg:'previews/realestate.jpg',k:'Real estate · Web portal',h:'One portal for <em>40+</em> countries.',li:['Homes, rentals, holiday homes and investment property in one search','Off-market listings for registered buyers only','Valuation requests straight to the sales team'],phone:'img/re.jpg'},
  {slug:'pmgt-2027',bg:'img/bullion.jpg',k:'Commodities · Trading desk',h:'Bullion quotes, kept <em>private.</em>',li:['One request, private quotes from invited suppliers','Like-for-like comparison where gaps never count as zero','Every step written to an audit trail (demo, synthetic data)'],phone:'previews/metals.jpg'},
  {slug:'mapexx',bg:'previews/jarvis.jpg',k:'AI agents · Supervisor',h:'One core that <em>watches</em> every system.',li:['Agents read connected systems through read-only doors','Signals and warnings computed in code, not guessed','A human approves every action that writes or sends'],phone:'previews/jarvis.jpg'},
- {slug:'excalibur-bcr',bg:'img/c-tower-dusk.jpg',k:'Construction · Management suite',h:'Margin, visible on <em>every</em> job.',li:['Crews, weekly hours and m² measured per project','Invoices built from approved hours, never typed twice','A chat bot and a supervising agent around one CRM'],phone:'img/c-room-4-ceiling.jpg'}
+ {slug:'excalibur-bcr',bg:'img/excalibur-hero.jpg',k:'Construction · Management suite',h:'Margin, visible on <em>every</em> job.',li:['Crews, weekly hours and m² measured per project','Invoices built from approved hours, never typed twice','A chat bot and a supervising agent around one CRM'],phone:'img/c-room-4-ceiling.jpg'}
 ];
 
 /* ---------- helpers ---------- */
