@@ -294,6 +294,15 @@ details p{padding:0 28px 26px;color:rgba(255,255,255,.85);max-width:62ch}
 
 /* ---------- page headers ---------- */
 .phead{padding:190px 0 80px;overflow:hidden}
+.phead .fan{position:absolute;right:-3%;top:170px;width:40%;height:420px;z-index:-1;perspective:1600px;transform:translateY(calc(var(--py,0)*1px))}
+.fan figure{position:absolute;margin:0;width:78%;border-radius:16px;overflow:hidden;background:#140b26;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px -30px rgba(0,0,0,.85);transform-origin:50% 120%;top:calc(var(--i)*40px);left:calc(var(--i)*11%);transform:rotateY(-14deg) rotateZ(calc((var(--i) - 1)*5deg));opacity:0;animation:fanin .9s var(--ease) forwards;animation-delay:calc(.2s + var(--i)*.14s)}
+.fan figure span{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:#1d1233;font:500 10px var(--fm);letter-spacing:.12em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.fan figure span i{width:7px;height:7px;border-radius:50%;background:#ff5f57}.fan figure span i:nth-child(2){background:#febc2e}.fan figure span i:nth-child(3){background:#28c840;margin-right:8px}
+.fan figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.fan figure:hover{z-index:3}
+@keyframes fanin{from{opacity:0;transform:translateY(60px) rotateY(-14deg) rotateZ(0)}to{opacity:1}}
+@media (max-width:900px){.phead .fan{position:relative;right:auto;top:auto;width:92%;height:270px;margin:-60px auto 10px;opacity:.9}}
+@media (prefers-reduced-motion:reduce){.fan figure{animation:none;opacity:1}}
 .phead h1{font-size:clamp(56px,9vw,150px);letter-spacing:-.055em;line-height:.92;margin:22px 0 30px}
 .phead .bgart{position:absolute;right:-6%;top:120px;width:48%;z-index:-1;opacity:.5;border-radius:22px;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 90px -30px rgba(0,0,0,.8);-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);transform:perspective(1400px) rotateY(-16deg) rotateX(4deg) translateY(calc(var(--py,0)*1px))}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:46px}

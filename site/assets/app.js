@@ -207,7 +207,7 @@ V.project=slug=>{const p=bySlug(slug);if(!p)return V.library();const i=P.indexOf
 </div></section>${ctaBand('Want one like <em>this?</em>')}`};
 
 V.services=()=>`
-<section class="phead scene"><img class="bgart" src="previews/crm.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
+<section class="phead scene"><div class="fan" aria-hidden="true">${[['previews/yacht.jpg','yachts'],['previews/crm.jpg','crm'],['img/beent-front.jpg','beent']].map(([s,h],i)=>`<figure style="--i:${i}"><span><i></i><i></i><i></i><b>${h}</b></span><img src="${s}" alt=""></figure>`).join('')}</div><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
 <section style="padding-top:0"><div class="wrap">${S.map((s,i)=>{const pr=bySlug(s.proof[0]);return `<div class="srow" data-dot="${esc(s.name.split(' ')[0])}">
   <div class="si rv"><img src="${s.img}" alt="" loading="lazy">${frame(pr,{auto:1})}</div>
   <div>${label('0'+(i+1))}<h2 class="split rv">${split(s.name)}</h2><p class="lead rv">${s.short}</p><ul>${s.get.map(g=>`<li class="rv">${g}</li>`).join('')}</ul><div class="cta rv">${s.proof.map((x,j)=>j?`<a class="link" href="#p-${x}">${bySlug(x).name} →</a>`:btn('#p-'+x,'See '+bySlug(x).name)).join('')}</div></div></div>`}).join('')}</div></section>
