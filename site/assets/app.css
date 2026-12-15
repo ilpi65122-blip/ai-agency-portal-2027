@@ -81,7 +81,7 @@ section{position:relative;padding:clamp(90px,12vw,170px) 0}
 #cursor{position:fixed;inset:0;pointer-events:none;z-index:2147483000;mix-blend-mode:normal}
 #cursor i{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
 #cursor .dot{width:6px;height:6px;margin:-3px;background:#fff;box-shadow:0 0 0 1px rgba(18,10,31,.45)}
-#cursor .ring{width:24px;height:24px;margin:-12px;border:1.5px solid rgba(255,255,255,.55);transition:border-color .25s,background .25s}
+#cursor .ring{width:24px;height:24px;margin:-12px;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(18,10,31,.55),inset 0 0 0 1px rgba(18,10,31,.35);transition:border-color .25s,background .25s}
 #cursor.link .ring{border-color:#FF2E93;background:rgba(255,46,147,.16)}
 @media (hover:hover) and (pointer:fine){html.cur,html.cur a,html.cur button{cursor:none}}
 @media not (hover:hover){#cursor{display:none}}
