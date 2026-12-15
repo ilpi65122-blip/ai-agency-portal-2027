@@ -22,10 +22,10 @@ const P=[
  {slug:'bellangio-live',vid:'events',img:'img/stage.jpg',host:'private demo · concerts',name:'Bellangio Live',sector:'Events',category:'Web Portal',oneLine:'Concert organiser site with an immersive stage hero, concert calendar, venues, productions and ticket links.',
   problem:'A concert organiser wanted fans to feel the show before they buy, then find the date and ticket in two clicks.',
   built:['Film hero that walks from the crowd to backstage','Concert calendar and venue pages','Productions overview','Official ticket links and presale alerts'],tech:['React','Vite','GSAP'],results:['Full case study coming soon']},
- {slug:'excalibur-bcr',vid:'construction',img:'img/excalibur-hero.jpg',host:'excalibur-bcr · local build',name:'Excalibur BCR',sector:'Construction',category:'Management Suite',oneLine:'Construction management suite: crews, weekly hours and m², invoices, costs and margin.',featured:1,
+ {slug:'excalibur-bcr',vid:'construction',img:'img/excalibur-tower.jpg',host:'excalibur-bcr · local build',name:'Excalibur BCR',sector:'Construction',category:'Management Suite',oneLine:'Construction management suite: crews, weekly hours and m², invoices, costs and margin.',featured:1,
   problem:'A construction team leader staffs crews for large contractors, bills per hour or per m², and needed to see the margin on every job.',
-  built:['Scroll-driven 3D public website in English, Dutch and Polish','CRM for contractors, crews, projects, rates and weekly registers','Chat bot that turns a message into a timesheet or invoice','Supervising agent that flags budget, time and margin risks','Every amount computed from stored rates and quantities'],
-  tech:['Astro','Three.js','GSAP','Node.js','PostgreSQL','Telegram API','Claude'],results:['Margin visible per job and per week','Invoices built from approved hours and m²','One system across four connected apps']},
+  built:['Photo-real public website where a tower builds as you scroll, in English, Dutch and Polish','CRM for contractors, crews, projects, rates and weekly registers','Chat bot that turns a message into a timesheet or invoice','Supervising agent that flags budget, time and margin risks','Every amount computed from stored rates and quantities'],
+  tech:['Astro','GSAP','Node.js','PostgreSQL','Telegram API','Claude'],results:['Margin visible per job and per week','Invoices built from approved hours and m²','One system across four connected apps']},
  {slug:'mapexx',vid:'jarvis',img:'previews/jarvis.jpg',url:'https://srv2233848.hstgr.cloud/',host:'mapexx · agent core',name:'MAPEXX',sector:'AI Agents',category:'Agent System',oneLine:'Jarvis-style supervisor that runs and monitors a team of AI agents.',featured:1,
   problem:'A company running several business systems wanted one AI core to watch them, report and propose actions.',
   built:['Central AI core with secure sign-in','Agents that read connected systems through read-only doors','Reports and warnings computed in code','Proposed actions that a human approves'],
@@ -54,7 +54,7 @@ const FLAG=[
  {slug:'bellangio',bg:'previews/realestate.jpg',k:'Real estate · Web portal',h:'One portal for <em>40+</em> countries.',li:['Homes, rentals, holiday homes and investment property in one search','Off-market listings for registered buyers only','Valuation requests straight to the sales team'],phone:'img/re.jpg'},
  {slug:'pmgt-2027',bg:'img/bullion.jpg',k:'Commodities · Trading desk',h:'Bullion quotes, kept <em>private.</em>',li:['One request, private quotes from invited suppliers','Like-for-like comparison where gaps never count as zero','Every step written to an audit trail (demo, synthetic data)'],phone:'previews/metals.jpg'},
  {slug:'mapexx',bg:'previews/jarvis.jpg',k:'AI agents · Supervisor',h:'One core that <em>watches</em> every system.',li:['Agents read connected systems through read-only doors','Signals and warnings computed in code, not guessed','A human approves every action that writes or sends'],phone:'previews/jarvis.jpg'},
- {slug:'excalibur-bcr',bg:'img/excalibur-hero.jpg',k:'Construction · Management suite',h:'Margin, visible on <em>every</em> job.',li:['Crews, weekly hours and m² measured per project','Invoices built from approved hours, never typed twice','A chat bot and a supervising agent around one CRM'],phone:'img/c-room-4-ceiling.jpg'}
+ {slug:'excalibur-bcr',bg:'img/excalibur-tower.jpg',k:'Construction · Management suite',h:'Margin, visible on <em>every</em> job.',li:['Crews, weekly hours and m² measured per project','Invoices built from approved hours, never typed twice','A chat bot and a supervising agent around one CRM'],phone:'img/c-room-4-ceiling.jpg'}
 ];
 
 /* ---------- helpers ---------- */
@@ -123,7 +123,7 @@ const PUI={
 'bellangio':{c:'#E7B46A',t:'BELLANGIO',s:'Search 40+ countries',rows:[['Sea-view villa','Coast · 4 bed'],['City apartment','Centre · 2 bed'],['Holiday home','Lake · 3 bed']],cta:'Request valuation',kind:'list'},
 'pmgt-2027':{c:'#D9B45A',t:'PMGT 2027',s:'Request Q-0417 · 1 kg bar',rows:[['Supplier A','98'],['Supplier B','91'],['Supplier C','84']],cta:'Compare like for like',kind:'bars'},
 'mapexx':{c:'#FF2E93',t:'MAPEXX',s:'7 agents online',rows:[['Finance agent','watching'],['Sales agent','drafting'],['Ops agent','alert']],cta:'Approve draft · GO',kind:'agents'},
-'excalibur-bcr':{c:'#FF5A1F',t:'Excalibur BCR',s:'Week 50 · Project demo',rows:[['Crew A','38 h'],['Crew B','312 m²'],['Crew C','40 h']],cta:'Approve week',kind:'list'}};
+'excalibur-bcr':{c:'#D9A741',t:'Excalibur BCR',s:'Week 50 · Project demo',rows:[['Crew A','38 h'],['Crew B','312 m²'],['Crew C','40 h']],cta:'Approve week',kind:'list'}};
 const phoneUI=slug=>{const u=PUI[slug]||PUI.mapexx;return `<div class="pui" style="--pc:${u.c}" aria-hidden="true"><div class="pui-sb"><span>9:41</span><i></i></div><div class="pui-h"><b>${u.t}</b><small>${u.s}</small></div>
 <div class="pui-b">${u.rows.map(([a,b],k)=>`<div class="pui-r k${u.kind}" style="--d:${k*.35}s"><i class="th"></i><span><strong>${a}</strong><small>${u.kind==='bars'?`<em style="--w:${b}%"></em>`:b}</small></span>${u.kind==='agents'?`<i class="st ${b}"></i>`:''}</div>`).join('')}
 <div class="pui-chart">${[40,65,50,80,60,92].map((h,k)=>`<i style="--h:${h}%;--d:${k*.15}s"></i>`).join('')}</div></div>
@@ -224,7 +224,7 @@ V.home=()=>{
       ['Week 1–2','Prototype','Clickable screens and the data model. You see the product before a line of production code.','img/c-room-2-frame.jpg'],
       ['Week 2–8','Build','Design, code and tests in short loops, shown to you every week on a live preview.','img/c-room-3-board.jpg'],
       ['Launch','Go live','Deployed on your server, in your languages, with your team trained to run it.','img/c-room-4-ceiling.jpg'],
-      ['After','Care','Hosting, monitoring and small releases. Agents watch the system and warn before it costs money.','img/c-tower-dusk.jpg']
+      ['After','Care','Hosting, monitoring and small releases. Agents watch the system and warn before it costs money.','img/excalibur-tower.jpg']
      ].map(([k,h,p,img])=>`<div class="ms"><span class="dotm"></span><div class="txt"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p></div><div class="pic"><img src="${img}" alt="" loading="lazy"></div></div>`).join('')}
   </div>
 </div></section>

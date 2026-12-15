@@ -60,8 +60,17 @@
     },
     {
       "id": "construction",
-      "url": "http://localhost:4321/en/","stopAt": 22000,
-      "mode": "tour"
+      "url": "http://localhost:4329/en/",
+      "mode": "tour",
+      "stopAt": 24300,
+      "step": 900,
+      "glide": 700,
+      "hold": 220,
+      "speed": 2.6,
+      "seconds": 90,
+      "intro": 1800,
+      "hide": ".label-tag--ph",
+      "crf": 28
     },
     {
       "id": "jarvis",

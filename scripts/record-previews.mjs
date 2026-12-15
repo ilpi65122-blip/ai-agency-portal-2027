@@ -245,6 +245,7 @@ for (const item of items) {
     await page.goto(item.url, { waitUntil: 'load', timeout: 45000 });
     await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     await page.mouse.move(mouse.x, mouse.y);
+    if (item.hide) await page.addStyleTag({ content: `${item.hide} { display: none !important; }` }); // e.g. draft tags
     const start = (Date.now() - t0) / 1000 + 0.4;
     await sleep(page, item.intro ?? 1200); // let the intro play
     if (item.mode === 'tour') {
@@ -267,7 +268,7 @@ for (const item of items) {
     const webm = await video.path();
     const speed = item.speed ?? (item.mode === 'tour' ? 1.3 : 1);
     const vf = `setpts=PTS/${speed},scale=960:600:force_original_aspect_ratio=increase,crop=960:600,fps=30`;
-    spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-ss', String(start), '-t', String(length), '-i', webm, '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(outDir, `${item.id}.mp4`)]);
+    spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-ss', String(start), '-t', String(length), '-i', webm, '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(item.crf ?? 25), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(outDir, `${item.id}.mp4`)]);
     spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-ss', String(start + 0.6), '-i', webm, '-frames:v', '1', '-vf', vf, '-q:v', '4', path.join(outDir, `${item.id}.jpg`)]);
     console.log(`saved (${length.toFixed(1)} s)`);
   } catch (err) {
