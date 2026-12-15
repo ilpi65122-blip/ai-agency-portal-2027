@@ -117,6 +117,9 @@ SCN.phone=()=>`<div class="sc sc-phone" data-loop="6" aria-hidden="true">
      <div class="pop p1" data-k="0"><i></i>New message</div>
      <div class="pop p2" data-k="2"><i></i>Call booked · 10:00</div>
     </div></div>`;
+/* ---- value cards: slim rows with a small live screen ---- */
+const VW={"Brief":"<div class=\"vw w-brief\"><small>brief.md</small><p class=\"on\"><i></i>Who it is for</p><p class=\"on\"><i></i>What it must do</p><p><i></i>What done looks like</p></div>","Build":"<div class=\"vw w-build\"><small>Week 3 · working screens</small><div class=\"wk\"><i style=\"--h:60%;--d:0s\"></i><i style=\"--h:85%;--d:0.15s\"></i><i style=\"--h:45%;--d:0.3s\"></i><i style=\"--h:95%;--d:0.44999999999999996s\"></i><i style=\"--h:70%;--d:0.6s\"></i></div><strong>12 / 14 tests passing</strong></div>","Launch":"<div class=\"vw w-launch\"><small>deploy · your-server</small><strong><i></i>Live</strong><p><em>EN</em><em>NL</em><em>PL</em></p></div>","Code does the numbers":"<div class=\"vw w-calc\"><small>invoice line</small><p>38 h <i>×</i> € 45.00</p><strong>= € 1,710.00</strong><em>computed from stored data</em></div>","Humans approve":"<div class=\"vw w-appr\"><small>agent draft</small><strong>Send invoice #0417?</strong><p><em>Reject</em><em class=\"yes\">Approve</em></p></div>","You own it":"<div class=\"vw w-own\"><small>~/your-server</small><p><i></i>app · running</p><p><i></i>database · yours</p><p><i></i>code · your repo</p></div>"};
+const valsBlock=items=>`<div class="vals vals-a">${items.map(([h,p],i)=>`<div class="v rv" style="--d:${i*.1}s"><div class="vart">${techBg('v'+h)}<b>0${i+1}</b>${VW[h]||''}</div><div class="vtx"><b class="vn">0${i+1}</b><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>`;
 const techBg=(v='a')=>{const seed=[...v].reduce((a,c)=>a+c.charCodeAt(0),0);let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const tr=[];for(let i=0;i<14;i++){let x=Math.round(rnd()*20)*50,y=Math.round(rnd()*12)*50,d=`M${x} ${y}`;for(let k=0;k<4;k++){if(k%2){y+=Math.round(rnd()*4-2)*50}else{x+=Math.round(rnd()*6-3)*50}d+=` L${x} ${y}`}tr.push([d,x,y])}
 return `<div class="tbg tbg-${v}" aria-hidden="true"><i class="tg1"></i><i class="tg2"></i><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${tr.map(([d,x,y],i)=>`<path d="${d}" class="tt"/><path d="${d}" class="tp" style="--d:${-(i*.9).toFixed(1)}s;--c:${['#FF5A1F','#FF2E93','#7C5CFF'][i%3]}"/><circle cx="${x}" cy="${y}" r="4" class="tn" style="--d:${-(i*.6).toFixed(1)}s"/>`).join('')}</svg></div>`};
 const PUI={
@@ -281,7 +284,7 @@ V.services=()=>`
   <div class="si rv">${scene(s.id)}${frame(pr,{auto:1})}</div>
   <div>${label('0'+(i+1))}<h2 class="split rv">${split(s.name)}</h2><p class="lead rv">${s.short}</p><ul>${s.get.map(g=>`<li class="rv">${g}</li>`).join('')}</ul><div class="cta rv">${s.proof.map((x,j)=>j?`<a class="link" href="#p-${x}">${bySlug(x).name} →</a>`:btn('#p-'+x,'See '+bySlug(x).name)).join('')}</div></div></div>`}).join('')}</div></section>
 <section class="light scene" data-dot="Process"><div class="wrap">${head('How we work','Brief, build, <em>launch.</em>')}
- <div class="vals">${[['Brief','A call and a written brief: who it is for, what it must do and what done looks like.','img/c-room-1-measure.jpg'],['Build','Design, code and tests in short loops. You see working screens every week.','img/c-room-3-board.jpg'],['Launch','Deployed on your server in your languages, with your team trained to run it.','img/c-tower-dusk.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><div class="vart">${techBg('v'+h)}<b>0${i+1}</b></div><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
+ ${valsBlock([['Brief','A call and a written brief: who it is for, what it must do and what done looks like.','img/c-room-1-measure.jpg'],['Build','Design, code and tests in short loops. You see working screens every week.','img/c-room-3-board.jpg'],['Launch','Deployed on your server in your languages, with your team trained to run it.','img/c-tower-dusk.jpg']])}
 </div></section>${ctaBand()}`;
 
 V.about=()=>`
@@ -292,7 +295,7 @@ V.about=()=>`
   <canvas id="globe" aria-label="Globe with the countries our products serve"></canvas>
 </div></section>
 <section class="light scene" data-dot="Values"><div class="wrap">${head('How we work','Three rules we <em>never</em> bend.')}
- <div class="vals">${[['Code does the numbers','Every amount is computed from stored data. A model never invents money.','img/bullion.jpg'],['Humans approve','Agents draft and warn. A person approves anything that writes, sends or publishes.','img/c-office-unfinished.jpg'],['You own it','Your code, your server, your data. No lock-in.','previews/crm.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><div class="vart">${techBg('v'+h)}<b>0${i+1}</b></div><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
+ ${valsBlock([['Code does the numbers','Every amount is computed from stored data. A model never invents money.','img/bullion.jpg'],['Humans approve','Agents draft and warn. A person approves anything that writes, sends or publishes.','img/c-office-unfinished.jpg'],['You own it','Your code, your server, your data. No lock-in.','previews/crm.jpg']])}
 </div></section>${ctaBand()}`;
 
 V.contact=()=>`
