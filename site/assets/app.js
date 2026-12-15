@@ -75,7 +75,7 @@ const head=(l,h,p)=>`<div class="head"><div>${label(l)}<h2 class="split rv">${sp
 const icon=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const sectors=()=>{const m={};for(const p of P)m[p.sector]=(m[p.sector]||0)+1;return Object.entries(m)};
 const contour=()=>`<svg class="contour" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:14},(_,i)=>`<path d="M0 ${120+i*48} C 300 ${60+i*52}, 500 ${220+i*40}, 800 ${140+i*50} S 1100 ${90+i*55}, 1200 ${160+i*46}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`).join('')}</svg>`;
-const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='img/r-prism.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand><img src="${img}" alt="" loading="lazy"><div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31205550100','WhatsApp us','sec',1)}</div></div></div></section>`;
+const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='img/r-prism.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand><img src="${img}" alt="" loading="lazy"><div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31626602131','WhatsApp us','sec',1)}</div></div></div></section>`;
 
 /* ---------- hero live wall ---------- */
 const WALL=[['bellangio','bellangio-crm','bellangio-yachts'],['pmgt-2027','bellangio-live','excalibur-bcr'],['diesel-global-trading','beent','bellangio']];
@@ -234,14 +234,13 @@ V.contact=()=>`
    <label>Project type<select name="type"><option>AI agents</option><option>CRM or business platform</option><option>Web portal</option><option>Automation bot</option><option>Not sure yet</option></select></label>
    <label class="full">Message<textarea name="msg" required></textarea></label>
    <div class="full" style="grid-column:1/-1"><button class="btn pri mag" type="submit"><span>Send message</span>${arrow}</button></div>
-   <div class="ok" role="status">Thanks. This demo form does not send yet; we will connect it before launch.</div>
+   <div class="ok" role="status">Thanks. Your email app opened with the message ready: press send there, or write to hello@ilpilabs.nl.</div>
   </form>
   <div class="cinfo rv" style="--d:.1s">
-   <a class="row" href="mailto:hello@ilpilabs.example"><i>@</i><span><small>Email</small>hello@ilpilabs.example</span></a>
-   <a class="row" href="tel:+31205550100"><i>☏</i><span><small>Phone</small>+31 20 555 0100</span></a>
-   <a class="row" href="https://wa.me/31205550100" target="_blank" rel="noopener"><i>✆</i><span><small>WhatsApp</small>Chat with us</span></a>
+   <a class="row" href="mailto:hello@ilpilabs.nl"><i>@</i><span><small>Email</small>hello@ilpilabs.nl</span></a>
+   <a class="row" href="tel:+31626602131"><i>☏</i><span><small>Phone</small>+31 6 2660 2131</span></a>
+   <a class="row" href="https://wa.me/31626602131" target="_blank" rel="noopener"><i>✆</i><span><small>WhatsApp</small>Chat with us</span></a>
    <div class="pic"><img src="img/r-orbs.jpg" alt="" loading="lazy"></div>
-   <p class="mono" style="color:var(--dim)">Contact details shown are demo data</p>
   </div>
 </div></section>`;
 
@@ -298,7 +297,7 @@ function wire(){
   const open=()=>openViewer(t.dataset.view);t.addEventListener('click',open);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
  });
  // contact form
- const f=$('#cform');if(f)f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent')});
+ const f=$('#cform');if(f)f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;const d=new FormData(f);const body=`Name: ${d.get('name')}\nCompany: ${d.get('company')||'-'}\nEmail: ${d.get('email')}\nProject type: ${d.get('type')}\n\n${d.get('msg')}`;location.href=`mailto:hello@ilpilabs.nl?subject=${encodeURIComponent('Project enquiry: '+d.get('type'))}&body=${encodeURIComponent(body)}`;f.classList.add('sent')});
  // globe
  if($('#globe'))cleanup.push(globe($('#globe')));
  // section dots
