@@ -67,6 +67,68 @@ const split=(html)=>{let i=0;return html.replace(/(<[^>]+>)|([^<\s]+)/g,(m,tag,w
 const arrow='<i class="arr">→</i>';
 const btn=(href,txt,cls='pri',ext)=>`<a class="btn ${cls} mag" href="${href}"${ext?' target="_blank" rel="noopener"':''}><span>${txt}</span>${arrow}</a>`;
 const label=t=>`<div class="label">${t}</div>`;
+/* ---- self-made header art and service scenes (no project images) ---- */
+const headArt=(chips=[])=>`<div class="hart" aria-hidden="true"><div class="hart-in"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="ring r1"><i></i></div><div class="ring r2"><i></i></div><div class="ring r3"><i></i></div><div class="prism"><b class="slab s1"><u></u></b><b class="slab s2"><u></u></b><b class="base"></b></div><div class="grid3"></div>${Array.from({length:16},(_,i)=>`<i class="pt" style="--x:${(i*37+11)%100}%;--y:${(i*53+7)%100}%;--d:${-(i%8)*1.1}s;--s:${2+(i%3)}px"></i>`).join('')}${chips.map((c,i)=>`<span class="hchip c${i}"><i></i>${c}</span>`).join('')}</div></div>`;
+const SCN={
+agents:()=>`<div class="sc sc-agents" data-loop="6">
+ <svg viewBox="0 0 500 400" class="net"><defs><radialGradient id="cg"><stop offset="0" stop-color="#FF2E93"/><stop offset="1" stop-color="#7C5CFF"/></radialGradient></defs>
+ ${[[70,70],[250,50],[455,200],[50,250],[150,355]].map(([x,y],k)=>`<path d="M200 200 L${x} ${y}" class="ln"/><path d="M200 200 L${x} ${y}" class="pulse" style="--d:${k*.7}s"/>`).join('')}
+ <circle cx="200" cy="200" r="58" class="halo"/><circle cx="200" cy="200" r="40" fill="url(#cg)"/>
+ <text x="200" y="196" class="ct">SUPERVISOR</text><text x="200" y="212" class="cs">human approves</text>
+ ${[['Sales',70,70],['Finance',250,50],['Ops',455,200],['Inbox',50,250],['Reports',150,355]].map(([n,x,y],k)=>`<g class="agn" style="--d:${k*.5}s"><circle cx="${x}" cy="${y}" r="22"/><text x="${x}" y="${y+4}">${n}</text></g>`).join('')}
+ </svg>
+ <div class="log">${['Morning report sent','Budget alert raised','Waiting for approval','Approved by manager','Invoice checked','Task closed'].map((t,k)=>`<p data-k="${k}"><i class="${k==2?'w':k==1?'a':''}"></i>${t}</p>`).join('')}</div>
+</div>`,
+platforms:()=>`<div class="sc sc-plat" data-loop="5">
+ <div class="dash">
+  <div class="kpis">${[['Open deals','128'],['This month','€ 84k'],['Tasks due','12']].map(([a,b],k)=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+  <div class="bars">${[38,62,45,80,56,92,70,98].map((h,k)=>`<i style="--h:${h}%;--d:${k*.12}s"></i>`).join('')}</div>
+  <div class="kan">${['New','Viewing','Offer','Closed'].map((c,k)=>`<div class="col"><small>${c}</small>${'<em></em>'.repeat(3-(k%2))}</div>`).join('')}<em class="mover"></em></div>
+ </div>
+</div>`,
+portals:()=>`<div class="sc sc-port" data-loop="3">
+ <div class="win"><div class="wbar"><i></i><i></i><i></i><span class="lang"><b data-k="0">EN</b><b data-k="1">NL</b><b data-k="2">PL</b></span></div>
+  <div class="page"><div class="feed">${'<div class="pghero"><span></span><span></span></div><div class="cards"><i></i><i></i><i></i></div><p></p><p></p><div class="cards"><i></i><i></i><i></i></div><p></p>'.repeat(2)}</div></div>
+ </div>
+</div>`,
+bots:()=>`<div class="sc sc-bots" data-loop="6">
+ <div class="chat">
+  <p class="me" data-k="0">Site A, 3 people, 8 h each today</p>
+  <p class="bot" data-k="1">Timesheet ready: 24 h at the agreed rate. Confirm?</p>
+  <p class="me" data-k="2">Yes</p>
+  <div class="doc" data-k="3"><small>INVOICE · DRAFT</small><i></i><i></i><i></i><b>Saved to CRM</b></div>
+  <p class="bot ok" data-k="4">PDF sent ✓</p>
+ </div>
+</div>`};
+SCN.phone=()=>`<div class="sc sc-phone" data-loop="6" aria-hidden="true">
+    <div class="ph-stage"><div class="ph">
+     <div class="ph-side"></div><div class="ph-body"><div class="ph-scr">
+      <div class="ph-top"><b class="av">iL</b><span><strong>iLPi Labs</strong><small>online · replies within a day</small></span></div>
+      <div class="ph-msgs">
+       <p class="me" data-k="0">Hi! We need a CRM for our agency 👋</p>
+       <p class="typing" data-k="1"><i></i><i></i><i></i></p>
+       <p class="them" data-k="2">Happy to help. A 20 min call tomorrow at 10:00?</p>
+       <p class="me" data-k="3">Perfect, see you then ✓✓</p>
+      </div>
+      <div class="ph-in"><span>Message</span><b>➤</b></div>
+     </div><i class="notch"></i></div>
+     <div class="ph-shadow"></div></div>
+     <div class="fly" data-k="4">➤</div>
+     <div class="pop p1" data-k="0"><i></i>New message</div>
+     <div class="pop p2" data-k="2"><i></i>Call booked · 10:00</div>
+    </div></div>`;
+const techBg=(v='a')=>{const seed=[...v].reduce((a,c)=>a+c.charCodeAt(0),0);let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const tr=[];for(let i=0;i<14;i++){let x=Math.round(rnd()*20)*50,y=Math.round(rnd()*12)*50,d=`M${x} ${y}`;for(let k=0;k<4;k++){if(k%2){y+=Math.round(rnd()*4-2)*50}else{x+=Math.round(rnd()*6-3)*50}d+=` L${x} ${y}`}tr.push([d,x,y])}
+return `<div class="tbg tbg-${v}" aria-hidden="true"><i class="tg1"></i><i class="tg2"></i><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">${tr.map(([d,x,y],i)=>`<path d="${d}" class="tt"/><path d="${d}" class="tp" style="--d:${-(i*.9).toFixed(1)}s;--c:${['#FF5A1F','#FF2E93','#7C5CFF'][i%3]}"/><circle cx="${x}" cy="${y}" r="4" class="tn" style="--d:${-(i*.6).toFixed(1)}s"/>`).join('')}</svg></div>`};
+const PUI={
+'bellangio':{c:'#E7B46A',t:'BELLANGIO',s:'Search 40+ countries',rows:[['Sea-view villa','Coast · 4 bed'],['City apartment','Centre · 2 bed'],['Holiday home','Lake · 3 bed']],cta:'Request valuation',kind:'list'},
+'pmgt-2027':{c:'#D9B45A',t:'PMGT 2027',s:'Request Q-0417 · 1 kg bar',rows:[['Supplier A','98'],['Supplier B','91'],['Supplier C','84']],cta:'Compare like for like',kind:'bars'},
+'mapexx':{c:'#FF2E93',t:'MAPEXX',s:'7 agents online',rows:[['Finance agent','watching'],['Sales agent','drafting'],['Ops agent','alert']],cta:'Approve draft · GO',kind:'agents'},
+'excalibur-bcr':{c:'#FF5A1F',t:'Excalibur BCR',s:'Week 50 · Project demo',rows:[['Crew A','38 h'],['Crew B','312 m²'],['Crew C','40 h']],cta:'Approve week',kind:'list'}};
+const phoneUI=slug=>{const u=PUI[slug]||PUI.mapexx;return `<div class="pui" style="--pc:${u.c}" aria-hidden="true"><div class="pui-sb"><span>9:41</span><i></i></div><div class="pui-h"><b>${u.t}</b><small>${u.s}</small></div>
+<div class="pui-b">${u.rows.map(([a,b],k)=>`<div class="pui-r k${u.kind}" style="--d:${k*.35}s"><i class="th"></i><span><strong>${a}</strong><small>${u.kind==='bars'?`<em style="--w:${b}%"></em>`:b}</small></span>${u.kind==='agents'?`<i class="st ${b}"></i>`:''}</div>`).join('')}
+<div class="pui-chart">${[40,65,50,80,60,92].map((h,k)=>`<i style="--h:${h}%;--d:${k*.15}s"></i>`).join('')}</div></div>
+<div class="pui-cta">${u.cta}</div><div class="pui-nav"><i></i><i></i><i></i><i></i></div></div>`};
+const scene=id=>(SCN[id]||SCN.agents)();
 const frame=(p,opts={})=>`<div class="frame"><div class="chrome"><i></i><i></i><i></i><b>${esc(p.host||p.name)}</b></div><div class="media"><video muted loop playsinline preload="${opts.eager?'auto':'none'}" poster="previews/${p.vid}.jpg" ${opts.auto?'data-auto':''}><source src="previews/${p.vid}.mp4" type="video/mp4"></video></div></div>`;
 const card=(p,i=0)=>`<article class="card rv" style="--d:${(i%3)*.08}s" data-sector="${esc(p.sector)}" data-slug="${p.slug}">
   <div class="tilt" data-view="${p.slug}" role="button" tabindex="0" aria-label="Open ${esc(p.name)} in the viewer">${frame(p,{auto:1})}<span class="glare"></span><span class="float">${p.url?'Live site ↗':'Preview'}</span></div>
@@ -75,7 +137,7 @@ const head=(l,h,p)=>`<div class="head"><div>${label(l)}<h2 class="split rv">${sp
 const icon=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const sectors=()=>{const m={};for(const p of P)m[p.sector]=(m[p.sector]||0)+1;return Object.entries(m)};
 const contour=()=>`<svg class="contour" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:14},(_,i)=>`<path d="M0 ${120+i*48} C 300 ${60+i*52}, 500 ${220+i*40}, 800 ${140+i*50} S 1100 ${90+i*55}, 1200 ${160+i*46}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`).join('')}</svg>`;
-const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='previews/realestate.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand><img src="${img}" alt="" loading="lazy"><div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31626602131','WhatsApp us','sec',1)}</div></div></div></section>`;
+const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='previews/realestate.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand>${techBg('cta')}<div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31626602131','WhatsApp us','sec',1)}</div></div></div></section>`;
 
 /* ---------- hero live wall ---------- */
 const WALL=[['bellangio','bellangio-crm','bellangio-yachts'],['pmgt-2027','bellangio-live','excalibur-bcr'],['diesel-global-trading','beent','bellangio']];
@@ -127,7 +189,7 @@ V.home=()=>{
      <h2 class="split rv">${split(f.h)}</h2>
      <ul>${f.li.map((l,j)=>`<li class="rv" style="--d:${.15+j*.1}s">${esc(l)}</li>`).join('')}</ul>
      <div class="cta rv">${btn('#p-'+p.slug,'Read the case')}${p.url?btn(p.url,'Visit live site','sec',1):''}</div>
-   </div><div style="position:relative"><div class="device">${frame(p,{auto:1})}</div><div class="phone"><img src="${f.phone}" alt="" loading="lazy"></div></div></div>
+   </div><div style="position:relative"><div class="device">${frame(p,{auto:1})}</div><div class="phone">${phoneUI(f.slug)}</div></div></div>
   </div>`}).join('')}</section>
 
 <section class="hscroll" data-dot="Industries" id="ind"><div class="pin">
@@ -137,7 +199,7 @@ V.home=()=>{
 
 <section class="light scene" data-dot="Services"><div class="wrap">
   ${head('What we build','Four services, <em>one</em> team.','From the first sketch to the server it runs on. Each service comes with a live project as proof.')}
-  <div class="svc">${S.map((s,i)=>`<a href="#services" class="rv" style="--d:${i*.08}s"><div class="im"><img src="${s.img}" alt="" loading="lazy"></div><div class="tx"><div class="ic">${icon(s.icon)}</div><h3>${s.name}</h3><p>${s.short}</p><span class="n">Proof · ${s.proof.map(x=>bySlug(x).name).join(', ')}</span></div></a>`).join('')}</div>
+  <div class="svc">${S.map((s,i)=>`<a href="#services" class="rv" style="--d:${i*.08}s"><div class="im">${scene(s.id)}</div><div class="tx"><div class="ic">${icon(s.icon)}</div><h3>${s.name}</h3><p>${s.short}</p><span class="n">Proof · ${s.proof.map(x=>bySlug(x).name).join(', ')}</span></div></a>`).join('')}</div>
 </div></section>
 
 <section class="pinstory scene" data-dot="How it works"><div class="wrap">
@@ -149,8 +211,8 @@ V.home=()=>{
       ['03 · Code checks','Code does the numbers.','Every amount is computed from stored rates and quantities. A model never invents money.','img/bullion.jpg',['Rates × quantities','Audit trail']],
       ['04 · Human approves','A person says yes.','Anything that writes, sends or publishes waits for a human to approve it, in one tap.','img/c-office-unfinished.jpg',['One-tap approval','Roles']],
       ['05 · Result out','The result lands.','The invoice PDF goes out, the CRM updates, the warning reaches the right person.','previews/crm.jpg',['PDF sent','CRM updated']]
-    ].map(([k,h,p,img,chips],i)=>`<div class="step" data-step="${i}"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="mini" style="display:none"><img src="${img}" alt="" loading="lazy"></div></div>`).join('')}</div>
-    <div><div class="stage">${[['img/beent-front.jpg',['Telegram','WhatsApp','Web form']],['previews/jarvis.jpg',['Read-only doors','Drafts only']],['img/bullion.jpg',['Rates × quantities','Audit trail']],['img/c-office-unfinished.jpg',['One-tap approval','Roles']],['previews/crm.jpg',['PDF sent','CRM updated']]].map(([img,ch],i)=>`<div class="shot${i?'':' on'}" data-shot="${i}"><img src="${img}" alt="" loading="lazy"><div class="cap">${ch.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('')}</div></div>
+    ].map(([k,h,p,img,chips],i)=>`<div class="step" data-step="${i}"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="mini" style="display:none">${scene(['bots','agents','platforms','phone','platforms'][i])}</div></div>`).join('')}</div>
+    <div><div class="stage">${[['bots',['Telegram','WhatsApp','Web form']],['agents',['Read-only doors','Drafts only']],['platforms',['Rates × quantities','Audit trail']],['phone',['One-tap approval','Roles']],['platforms',['PDF sent','CRM updated']]].map(([img,ch],i)=>`<div class="shot${i?'':' on'}" data-shot="${i}">${scene(img)}<div class="cap">${ch.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('')}</div></div>
   </div>
 </div></section>
 
@@ -166,20 +228,20 @@ V.home=()=>{
   </div>
 </div></section>
 
-<section class="numbers scene" data-dot="Numbers"><div class="bgimg" style="background-image:url(img/stage.jpg)"></div><div class="wrap">
+<section class="numbers scene" data-dot="Numbers"><div class="bgimg">${techBg('num')}</div><div class="wrap">
   ${head('In numbers','Built, shipped, <em>running.</em>','Demo figures until launch.')}
   <div class="stats">${[[9,'','Platforms shipped'],[sectors().length,'','Industries served'],[6,' wks','Typical time to first launch'],[100,'%','Code owned by the client']].map(([n,u,l],i)=>`<div class="rv" style="--d:${i*.08}s"><b class="gt" data-count="${n}" data-unit="${u}">0${u}</b><span>${l}</span></div>`).join('')}</div>
 </div></section>
 
 <section class="light scene" data-dot="Questions"><div class="wrap faqwrap">
-  <div><div class="img"><img src="img/yacht.jpg" alt="" loading="lazy"></div></div>
+  <div><div class="img">${scene('agents')}</div></div>
   <div>${label('Questions')}<h2 class="split rv" style="margin:18px 0 40px">${split('What buyers <em>ask</em> us.')}</h2>${FAQ.map(([q,a],i)=>`<details class="rv" style="--d:${i*.06}s"${i?'':' open'}><summary>${q}<i>+</i></summary><p>${a}</p></details>`).join('')}</div>
 </div></section>
 
 ${ctaBand()}`};
 
 V.library=()=>`
-<section class="phead scene"><img class="bgart" src="previews/realestate.jpg" alt="" aria-hidden="true"><div class="wrap">
+<section class="phead scene">${headArt(['9 live products','Real work'])}<div class="wrap">
   ${label(`Library · ${P.length} projects`)}<h1 class="split rv">${split('The <em>library.</em>')}</h1>
   <p class="lead rv">Every card plays the real product. Filter by sector, tilt a card, or open it full screen with next and previous.</p>
 </div></section>
@@ -207,26 +269,26 @@ V.project=slug=>{const p=bySlug(slug);if(!p)return V.library();const i=P.indexOf
 </div></section>${ctaBand('Want one like <em>this?</em>')}`};
 
 V.services=()=>`
-<section class="phead scene"><img class="bgart" src="previews/crm.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
+<section class="phead scene">${headArt(['Agents','CRMs','Portals','Bots'])}<div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
 <section style="padding-top:0"><div class="wrap">${S.map((s,i)=>{const pr=bySlug(s.proof[0]);return `<div class="srow" data-dot="${esc(s.name.split(' ')[0])}">
-  <div class="si rv"><img src="${s.img}" alt="" loading="lazy">${frame(pr,{auto:1})}</div>
+  <div class="si rv">${scene(s.id)}${frame(pr,{auto:1})}</div>
   <div>${label('0'+(i+1))}<h2 class="split rv">${split(s.name)}</h2><p class="lead rv">${s.short}</p><ul>${s.get.map(g=>`<li class="rv">${g}</li>`).join('')}</ul><div class="cta rv">${s.proof.map((x,j)=>j?`<a class="link" href="#p-${x}">${bySlug(x).name} →</a>`:btn('#p-'+x,'See '+bySlug(x).name)).join('')}</div></div></div>`}).join('')}</div></section>
 <section class="light scene" data-dot="Process"><div class="wrap">${head('How we work','Brief, build, <em>launch.</em>')}
- <div class="vals">${[['Brief','A call and a written brief: who it is for, what it must do and what done looks like.','img/c-room-1-measure.jpg'],['Build','Design, code and tests in short loops. You see working screens every week.','img/c-room-3-board.jpg'],['Launch','Deployed on your server in your languages, with your team trained to run it.','img/c-tower-dusk.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><img src="${img}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
+ <div class="vals">${[['Brief','A call and a written brief: who it is for, what it must do and what done looks like.','img/c-room-1-measure.jpg'],['Build','Design, code and tests in short loops. You see working screens every week.','img/c-room-3-board.jpg'],['Launch','Deployed on your server in your languages, with your team trained to run it.','img/c-tower-dusk.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><div class="vart">${techBg('v'+h)}<b>0${i+1}</b></div><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
 </div></section>${ctaBand()}`;
 
 V.about=()=>`
-<section class="phead scene"><img class="bgart" src="img/c-tower-dusk.jpg" alt="" aria-hidden="true"><div class="wrap">${label('About')}<h1 class="split rv">${split('Small team. <em>Working</em> software.')}</h1><p class="lead rv">iLPi Labs is an international AI agency. We design, build and host the systems companies run on: agents, CRMs, trading desks, web portals and chat bots.</p></div></section>
+<section class="phead scene">${headArt(['EN','Since day one: you own it'])}<div class="wrap">${label('About')}<h1 class="split rv">${split('Small team. <em>Working</em> software.')}</h1><p class="lead rv">iLPi Labs is an international AI agency. We design, build and host the systems companies run on: agents, CRMs, trading desks, web portals and chat bots.</p></div></section>
 <section class="scene" data-dot="Reach"><div class="wrap about-grid">
   <div>${label('International reach')}<h2 class="split rv" style="margin:18px 0 24px">${split('Built for clients <em>across</em> borders.')}</h2><p class="lead rv">Our products serve buyers and teams in more than 40 countries, in English, Dutch, Polish and other languages on request. Drag the globe to turn it.</p></div>
   <canvas id="globe" aria-label="Globe with the countries our products serve"></canvas>
 </div></section>
 <section class="light scene" data-dot="Values"><div class="wrap">${head('How we work','Three rules we <em>never</em> bend.')}
- <div class="vals">${[['Code does the numbers','Every amount is computed from stored data. A model never invents money.','img/bullion.jpg'],['Humans approve','Agents draft and warn. A person approves anything that writes, sends or publishes.','img/c-office-unfinished.jpg'],['You own it','Your code, your server, your data. No lock-in.','previews/crm.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><img src="${img}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
+ <div class="vals">${[['Code does the numbers','Every amount is computed from stored data. A model never invents money.','img/bullion.jpg'],['Humans approve','Agents draft and warn. A person approves anything that writes, sends or publishes.','img/c-office-unfinished.jpg'],['You own it','Your code, your server, your data. No lock-in.','previews/crm.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><div class="vart">${techBg('v'+h)}<b>0${i+1}</b></div><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
 </div></section>${ctaBand()}`;
 
 V.contact=()=>`
-<section class="phead scene"><img class="bgart" src="img/yacht.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Contact')}<h1 class="split rv">${split('Start a <em>project.</em>')}</h1><p class="lead rv">Tell us what your business runs on. We reply within one working day with a first plan.</p></div></section>
+<section class="phead scene">${headArt(['Reply within a day','WhatsApp'])}<div class="wrap">${label('Contact')}<h1 class="split rv">${split('Start a <em>project.</em>')}</h1><p class="lead rv">Tell us what your business runs on. We reply within one working day with a first plan.</p></div></section>
 <section style="padding-top:0" data-dot="Form"><div class="wrap contact-grid">
   <form class="box rv" id="cform" novalidate>
    <label>Name<input required name="name" autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
@@ -240,7 +302,7 @@ V.contact=()=>`
    <a class="row" href="mailto:hello@ilpilabs.nl"><i>@</i><span><small>Email</small>hello@ilpilabs.nl</span></a>
    <a class="row" href="tel:+31626602131"><i>☏</i><span><small>Phone</small>+31 6 2660 2131</span></a>
    <a class="row" href="https://wa.me/31626602131" target="_blank" rel="noopener"><i>✆</i><span><small>WhatsApp</small>Chat with us</span></a>
-   <div class="pic"><img src="img/stage.jpg" alt="" loading="lazy"></div>
+   ${scene('phone')}
   </div>
 </div></section>`;
 
@@ -271,6 +333,7 @@ const stepObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersectin
 const msObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('in')},{rootMargin:'0px 0px -35% 0px'});
 
 function wire(){
+ $$('.sc[data-loop]').forEach(sc=>{const n=+sc.dataset.loop,ks=$$('[data-k]',sc);let s=0;const set=()=>{sc.dataset.step=s;ks.forEach(e=>e.classList.toggle('on',sc.classList.contains('sc-port')?+e.dataset.k===s%3:+e.dataset.k<=s))};if(reduce){s=n;set();return}set();const id=setInterval(()=>{s=(s+1)%(n+1);set()},1500);cleanup.push(()=>clearInterval(id))});
  $$('.rv,.split').forEach(el=>revObs.observe(el));
  $$('[data-count]').forEach(el=>cntObs.observe(el));
  $$('video[data-auto]').forEach(v=>playObs.observe(v));
