@@ -26,7 +26,7 @@ const P=[
   problem:'A construction team leader staffs crews for large contractors, bills per hour or per m², and needed to see the margin on every job.',
   built:['Scroll-driven 3D public website in English, Dutch and Polish','CRM for contractors, crews, projects, rates and weekly registers','Chat bot that turns a message into a timesheet or invoice','Supervising agent that flags budget, time and margin risks','Every amount computed from stored rates and quantities'],
   tech:['Astro','Three.js','GSAP','Node.js','PostgreSQL','Telegram API','Claude'],results:['Margin visible per job and per week','Invoices built from approved hours and m²','One system across four connected apps']},
- {slug:'mapexx',vid:'jarvis',img:'img/r-orbs.jpg',url:'https://srv2233848.hstgr.cloud/',host:'mapexx · agent core',name:'MAPEXX',sector:'AI Agents',category:'Agent System',oneLine:'Jarvis-style supervisor that runs and monitors a team of AI agents.',featured:1,
+ {slug:'mapexx',vid:'jarvis',img:'previews/jarvis.jpg',url:'https://srv2233848.hstgr.cloud/',host:'mapexx · agent core',name:'MAPEXX',sector:'AI Agents',category:'Agent System',oneLine:'Jarvis-style supervisor that runs and monitors a team of AI agents.',featured:1,
   problem:'A company running several business systems wanted one AI core to watch them, report and propose actions.',
   built:['Central AI core with secure sign-in','Agents that read connected systems through read-only doors','Reports and warnings computed in code','Proposed actions that a human approves'],
   tech:['Node.js','TypeScript','Claude','PostgreSQL'],results:['One place to see what every system is doing','Warnings before problems become costs','Humans approve every action that writes or sends']},
@@ -35,12 +35,12 @@ const P=[
   built:['Chat bot that reads a message and drafts the document','Sender confirms before anything is saved','Timesheets, work slips per hour or m², and invoices','PDFs sent to the client','Admin panel for review'],
   tech:['Node.js','Telegram API','Claude','PDF'],results:['No retyping of hours and measurements','Documents confirmed by the person who sent them','PDF out the same day']}
 ];
-const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/c-room-2-frame.jpg','AI Agents':'img/r-orbs.jpg','Finance':'img/r-wave.jpg'};
+const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/c-room-2-frame.jpg','AI Agents':'previews/jarvis.jpg','Finance':'img/beent-front.jpg'};
 const S=[
- {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',img:'img/r-orbs.jpg',proof:['mapexx'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
+ {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',img:'previews/jarvis.jpg',proof:['mapexx'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
  {id:'platforms',name:'CRM and business platforms',short:'Custom CRMs, trading desks and management suites.',img:'img/bullion.jpg',proof:['bellangio-crm','pmgt-2027','excalibur-bcr'],get:['One source of truth for your records','Pipelines, tasks and documents','Money computed from stored data','Roles and secure sign-in'],icon:'M4 6h16M4 12h16M4 18h10'},
  {id:'portals',name:'Web portals',short:'Fast, multilingual, scroll-driven public sites.',img:'img/yacht.jpg',proof:['bellangio','bellangio-yachts','bellangio-live'],get:['Design with motion that sells','Listings, search and lead forms','Several languages from day one','Hosting and care'],icon:'M3 5h18v14H3z M3 9h18'},
- {id:'bots',name:'Automation bots',short:'Chat bots that turn messages into documents and records.',img:'img/r-wave.jpg',proof:['beent'],get:['Telegram and WhatsApp bots','Message to timesheet, slip or invoice','Confirmation before saving','PDFs sent automatically'],icon:'M4 5h16v11H8l-4 4z'}
+ {id:'bots',name:'Automation bots',short:'Chat bots that turn messages into documents and records.',img:'img/beent-front.jpg',proof:['beent'],get:['Telegram and WhatsApp bots','Message to timesheet, slip or invoice','Confirmation before saving','PDFs sent automatically'],icon:'M4 5h16v11H8l-4 4z'}
 ];
 const T=['Claude','Next.js','React','Node.js','TypeScript','PostgreSQL','Three.js','GSAP','Astro','Telegram','WhatsApp','Tailwind','Vite','Docker'];
 const FAQ=[
@@ -52,8 +52,8 @@ const FAQ=[
 ];
 const FLAG=[
  {slug:'bellangio',bg:'previews/realestate.jpg',k:'Real estate · Web portal',h:'One portal for <em>40+</em> countries.',li:['Homes, rentals, holiday homes and investment property in one search','Off-market listings for registered buyers only','Valuation requests straight to the sales team'],phone:'img/re.jpg'},
- {slug:'pmgt-2027',bg:'img/bullion.jpg',k:'Commodities · Trading desk',h:'Bullion quotes, kept <em>private.</em>',li:['One request, private quotes from invited suppliers','Like-for-like comparison where gaps never count as zero','Every step written to an audit trail (demo, synthetic data)'],phone:'img/r-prism.jpg'},
- {slug:'mapexx',bg:'img/r-orbs.jpg',k:'AI agents · Supervisor',h:'One core that <em>watches</em> every system.',li:['Agents read connected systems through read-only doors','Signals and warnings computed in code, not guessed','A human approves every action that writes or sends'],phone:'img/r-rings.jpg'},
+ {slug:'pmgt-2027',bg:'img/bullion.jpg',k:'Commodities · Trading desk',h:'Bullion quotes, kept <em>private.</em>',li:['One request, private quotes from invited suppliers','Like-for-like comparison where gaps never count as zero','Every step written to an audit trail (demo, synthetic data)'],phone:'previews/metals.jpg'},
+ {slug:'mapexx',bg:'previews/jarvis.jpg',k:'AI agents · Supervisor',h:'One core that <em>watches</em> every system.',li:['Agents read connected systems through read-only doors','Signals and warnings computed in code, not guessed','A human approves every action that writes or sends'],phone:'previews/jarvis.jpg'},
  {slug:'excalibur-bcr',bg:'img/c-tower-dusk.jpg',k:'Construction · Management suite',h:'Margin, visible on <em>every</em> job.',li:['Crews, weekly hours and m² measured per project','Invoices built from approved hours, never typed twice','A chat bot and a supervising agent around one CRM'],phone:'img/c-room-4-ceiling.jpg'}
 ];
 
@@ -75,7 +75,7 @@ const head=(l,h,p)=>`<div class="head"><div>${label(l)}<h2 class="split rv">${sp
 const icon=d=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const sectors=()=>{const m={};for(const p of P)m[p.sector]=(m[p.sector]||0)+1;return Object.entries(m)};
 const contour=()=>`<svg class="contour" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:14},(_,i)=>`<path d="M0 ${120+i*48} C 300 ${60+i*52}, 500 ${220+i*40}, 800 ${140+i*50} S 1100 ${90+i*55}, 1200 ${160+i*46}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`).join('')}</svg>`;
-const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='img/r-prism.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand><img src="${img}" alt="" loading="lazy"><div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31626602131','WhatsApp us','sec',1)}</div></div></div></section>`;
+const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='previews/realestate.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand><img src="${img}" alt="" loading="lazy"><div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31626602131','WhatsApp us','sec',1)}</div></div></div></section>`;
 
 /* ---------- hero live wall ---------- */
 const WALL=[['bellangio','bellangio-crm','bellangio-yachts'],['pmgt-2027','bellangio-live','excalibur-bcr'],['diesel-global-trading','beent','bellangio']];
@@ -132,7 +132,7 @@ V.home=()=>{
 
 <section class="hscroll" data-dot="Industries" id="ind"><div class="pin">
   <div class="wrap">${head('Industries we build for','Eight sectors, <em>one</em> standard.','Click a sector to filter the library.')}</div>
-  <div class="track">${sectors().map(([s,n])=>`<a class="tile" href="#library" data-filter="${esc(s)}"><img src="${SECT[s]||'img/r-rings.jpg'}" alt="" loading="lazy"><span class="go">→</span><div class="t"><b>${n} project${n>1?'s':''}</b><h3>${esc(s)}</h3></div></a>`).join('')}<div style="flex:none;width:12vw"></div></div>
+  <div class="track">${sectors().map(([s,n])=>`<a class="tile" href="#library" data-filter="${esc(s)}"><img src="${SECT[s]||'previews/realestate.jpg'}" alt="" loading="lazy"><span class="go">→</span><div class="t"><b>${n} project${n>1?'s':''}</b><h3>${esc(s)}</h3></div></a>`).join('')}<div style="flex:none;width:12vw"></div></div>
 </div></section>
 
 <section class="light scene" data-dot="Services"><div class="wrap">
@@ -144,13 +144,13 @@ V.home=()=>{
   ${head('How an AI system works','A message goes in. A <em>checked</em> result comes out.')}
   <div class="cols">
     <div class="steps">${[
-      ['01 · Message in','Someone sends a message.','A field worker types hours in Telegram, a buyer opens a request, a sensor reports a value. Nothing new to learn.','img/r-wave.jpg',['Telegram','WhatsApp','Web form']],
-      ['02 · Agents work','Agents read and draft.','Specialised agents read the connected systems through read-only doors and draft the timesheet, quote or report.','img/r-orbs.jpg',['Read-only doors','Drafts only']],
+      ['01 · Message in','Someone sends a message.','A field worker types hours in Telegram, a buyer opens a request, a sensor reports a value. Nothing new to learn.','img/beent-front.jpg',['Telegram','WhatsApp','Web form']],
+      ['02 · Agents work','Agents read and draft.','Specialised agents read the connected systems through read-only doors and draft the timesheet, quote or report.','previews/jarvis.jpg',['Read-only doors','Drafts only']],
       ['03 · Code checks','Code does the numbers.','Every amount is computed from stored rates and quantities. A model never invents money.','img/bullion.jpg',['Rates × quantities','Audit trail']],
       ['04 · Human approves','A person says yes.','Anything that writes, sends or publishes waits for a human to approve it, in one tap.','img/c-office-unfinished.jpg',['One-tap approval','Roles']],
       ['05 · Result out','The result lands.','The invoice PDF goes out, the CRM updates, the warning reaches the right person.','previews/crm.jpg',['PDF sent','CRM updated']]
     ].map(([k,h,p,img,chips],i)=>`<div class="step" data-step="${i}"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="mini" style="display:none"><img src="${img}" alt="" loading="lazy"></div></div>`).join('')}</div>
-    <div><div class="stage">${[['img/r-wave.jpg',['Telegram','WhatsApp','Web form']],['img/r-orbs.jpg',['Read-only doors','Drafts only']],['img/bullion.jpg',['Rates × quantities','Audit trail']],['img/c-office-unfinished.jpg',['One-tap approval','Roles']],['previews/crm.jpg',['PDF sent','CRM updated']]].map(([img,ch],i)=>`<div class="shot${i?'':' on'}" data-shot="${i}"><img src="${img}" alt="" loading="lazy"><div class="cap">${ch.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('')}</div></div>
+    <div><div class="stage">${[['img/beent-front.jpg',['Telegram','WhatsApp','Web form']],['previews/jarvis.jpg',['Read-only doors','Drafts only']],['img/bullion.jpg',['Rates × quantities','Audit trail']],['img/c-office-unfinished.jpg',['One-tap approval','Roles']],['previews/crm.jpg',['PDF sent','CRM updated']]].map(([img,ch],i)=>`<div class="shot${i?'':' on'}" data-shot="${i}"><img src="${img}" alt="" loading="lazy"><div class="cap">${ch.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('')}</div></div>
   </div>
 </div></section>
 
@@ -172,14 +172,14 @@ V.home=()=>{
 </div></section>
 
 <section class="light scene" data-dot="Questions"><div class="wrap faqwrap">
-  <div><div class="img"><img src="img/r-rings.jpg" alt="" loading="lazy"></div></div>
+  <div><div class="img"><img src="img/yacht.jpg" alt="" loading="lazy"></div></div>
   <div>${label('Questions')}<h2 class="split rv" style="margin:18px 0 40px">${split('What buyers <em>ask</em> us.')}</h2>${FAQ.map(([q,a],i)=>`<details class="rv" style="--d:${i*.06}s"${i?'':' open'}><summary>${q}<i>+</i></summary><p>${a}</p></details>`).join('')}</div>
 </div></section>
 
 ${ctaBand()}`};
 
 V.library=()=>`
-<section class="phead scene"><img class="bgart" src="img/r-rings.jpg" alt="" aria-hidden="true"><div class="wrap">
+<section class="phead scene"><img class="bgart" src="previews/realestate.jpg" alt="" aria-hidden="true"><div class="wrap">
   ${label(`Library · ${P.length} projects`)}<h1 class="split rv">${split('The <em>library.</em>')}</h1>
   <p class="lead rv">Every card plays the real product. Filter by sector, tilt a card, or open it full screen with next and previous.</p>
 </div></section>
@@ -207,7 +207,7 @@ V.project=slug=>{const p=bySlug(slug);if(!p)return V.library();const i=P.indexOf
 </div></section>${ctaBand('Want one like <em>this?</em>')}`};
 
 V.services=()=>`
-<section class="phead scene"><img class="bgart" src="img/r-orbs.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
+<section class="phead scene"><img class="bgart" src="previews/crm.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Services')}<h1 class="split rv">${split('What we <em>build.</em>')}</h1><p class="lead rv">Four services, one team. Each comes with a product that is already working for a client.</p></div></section>
 <section style="padding-top:0"><div class="wrap">${S.map((s,i)=>{const pr=bySlug(s.proof[0]);return `<div class="srow" data-dot="${esc(s.name.split(' ')[0])}">
   <div class="si rv"><img src="${s.img}" alt="" loading="lazy">${frame(pr,{auto:1})}</div>
   <div>${label('0'+(i+1))}<h2 class="split rv">${split(s.name)}</h2><p class="lead rv">${s.short}</p><ul>${s.get.map(g=>`<li class="rv">${g}</li>`).join('')}</ul><div class="cta rv">${s.proof.map((x,j)=>j?`<a class="link" href="#p-${x}">${bySlug(x).name} →</a>`:btn('#p-'+x,'See '+bySlug(x).name)).join('')}</div></div></div>`}).join('')}</div></section>
@@ -216,17 +216,17 @@ V.services=()=>`
 </div></section>${ctaBand()}`;
 
 V.about=()=>`
-<section class="phead scene"><img class="bgart" src="img/r-prism.jpg" alt="" aria-hidden="true"><div class="wrap">${label('About')}<h1 class="split rv">${split('Small team. <em>Working</em> software.')}</h1><p class="lead rv">iLPi Labs is an international AI agency. We design, build and host the systems companies run on: agents, CRMs, trading desks, web portals and chat bots.</p></div></section>
+<section class="phead scene"><img class="bgart" src="img/c-tower-dusk.jpg" alt="" aria-hidden="true"><div class="wrap">${label('About')}<h1 class="split rv">${split('Small team. <em>Working</em> software.')}</h1><p class="lead rv">iLPi Labs is an international AI agency. We design, build and host the systems companies run on: agents, CRMs, trading desks, web portals and chat bots.</p></div></section>
 <section class="scene" data-dot="Reach"><div class="wrap about-grid">
   <div>${label('International reach')}<h2 class="split rv" style="margin:18px 0 24px">${split('Built for clients <em>across</em> borders.')}</h2><p class="lead rv">Our products serve buyers and teams in more than 40 countries, in English, Dutch, Polish and other languages on request. Drag the globe to turn it.</p></div>
   <canvas id="globe" aria-label="Globe with the countries our products serve"></canvas>
 </div></section>
 <section class="light scene" data-dot="Values"><div class="wrap">${head('How we work','Three rules we <em>never</em> bend.')}
- <div class="vals">${[['Code does the numbers','Every amount is computed from stored data. A model never invents money.','img/bullion.jpg'],['Humans approve','Agents draft and warn. A person approves anything that writes, sends or publishes.','img/c-office-unfinished.jpg'],['You own it','Your code, your server, your data. No lock-in.','img/r-prism.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><img src="${img}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
+ <div class="vals">${[['Code does the numbers','Every amount is computed from stored data. A model never invents money.','img/bullion.jpg'],['Humans approve','Agents draft and warn. A person approves anything that writes, sends or publishes.','img/c-office-unfinished.jpg'],['You own it','Your code, your server, your data. No lock-in.','previews/crm.jpg']].map(([h,p,img],i)=>`<div class="v rv" style="--d:${i*.1}s"><img src="${img}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
 </div></section>${ctaBand()}`;
 
 V.contact=()=>`
-<section class="phead scene"><img class="bgart" src="img/r-rings.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Contact')}<h1 class="split rv">${split('Start a <em>project.</em>')}</h1><p class="lead rv">Tell us what your business runs on. We reply within one working day with a first plan.</p></div></section>
+<section class="phead scene"><img class="bgart" src="img/yacht.jpg" alt="" aria-hidden="true"><div class="wrap">${label('Contact')}<h1 class="split rv">${split('Start a <em>project.</em>')}</h1><p class="lead rv">Tell us what your business runs on. We reply within one working day with a first plan.</p></div></section>
 <section style="padding-top:0" data-dot="Form"><div class="wrap contact-grid">
   <form class="box rv" id="cform" novalidate>
    <label>Name<input required name="name" autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label>
@@ -240,7 +240,7 @@ V.contact=()=>`
    <a class="row" href="mailto:hello@ilpilabs.nl"><i>@</i><span><small>Email</small>hello@ilpilabs.nl</span></a>
    <a class="row" href="tel:+31626602131"><i>☏</i><span><small>Phone</small>+31 6 2660 2131</span></a>
    <a class="row" href="https://wa.me/31626602131" target="_blank" rel="noopener"><i>✆</i><span><small>WhatsApp</small>Chat with us</span></a>
-   <div class="pic"><img src="img/r-orbs.jpg" alt="" loading="lazy"></div>
+   <div class="pic"><img src="img/stage.jpg" alt="" loading="lazy"></div>
   </div>
 </div></section>`;
 
