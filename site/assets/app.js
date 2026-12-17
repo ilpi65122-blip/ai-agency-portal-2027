@@ -139,6 +139,65 @@ const phoneUI=slug=>{const u=PUI[slug]||PUI.mapexx;return `<div class="pui" styl
 <div class="pui-cta">${u.cta}</div><div class="pui-nav"><i></i><i></i><i></i><i></i></div></div>`};
 const VICON={'img/c-room-1-measure.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h5"/></svg>','img/c-room-3-board.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>','img/c-tower-dusk.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2 5 5.5 5 9.5L14.5 15h-5L7 12.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9.5 15L8 20l4-2 4 2-1.5-5"/></svg>','img/bullion.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M15 16l2 2 4-4.5"/></svg>','img/c-office-unfinished.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15.5 11l2 2 4-4"/></svg>','previews/crm.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15" r="1.4"/></svg>'};
 const scene=id=>(SCN[id]||SCN.agents)();
+/* ---- realistic app screens (demo data) for How it works, Process and FAQ ---- */
+const ok='<svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>';
+const rsW=(c,n,b)=>`<div class="sc rs rs-${c}" data-loop="${n}" aria-hidden="true"><div class="rsi">${b}</div></div>`;
+const win=(t,b,x='')=>`<div class="win"><div class="wb"><i></i><i></i><i></i><span>${t}</span>${x}</div><div class="wbd">${b}</div></div>`;
+const phone=b=>`<div class="rph"><div class="rph-scr"><div class="rph-sb"><b>16:02</b><span>5G ▮▮▮</span></div>${b}</div></div>`;
+const RS={
+msg:()=>rsW('msg',5,phone(`<div class="tg-h"><i class="av">H</i><div><b>Hours bot</b><small>bot · online</small></div></div>
+<div class="tg-b"><span class="day">Today</span>
+<p class="m me" data-k="0">Week 50 Delft North: 5 × 8 h, ceiling 42 m²<span class="tm">16:02 ✓✓</span></p>
+<div class="m bot" data-k="1"><b>Draft timesheet · week 50</b><table><tr><td>Hours</td><td>40 h</td></tr><tr><td>Ceiling</td><td>42 m²</td></tr></table>Is this right?<div class="kb"><span>✓ Confirm</span><span>Edit</span></div></div>
+<p class="m me" data-k="2">✓ Confirm<span class="tm">16:02 ✓✓</span></p>
+<div class="m bot okm" data-k="3">Saved as <b>TS-W50-118</b>. Sent to your team lead.</div></div>
+<div class="tg-in"><span>Message</span><i>➤</i></div>`)+`<div class="side">${[['T','Telegram','12 today'],['W','WhatsApp','4 today'],['F','Web form','2 today']].map(([a,b,c],i)=>`<div class="chn"><i class="c${i}">${a}</i><span><b>${b}</b><small>${c}</small></span><em></em></div>`).join('')}</div>`),
+agents:()=>rsW('agents',8,win('Supervisor · agent console',`<aside><small>Agents</small>${[['Intake','reading','g'],['Timesheet','drafting','y'],['Invoice','drafting','y'],['Budget','watching','g'],['Report','idle','x']].map(([a,b,c])=>`<div class="ag"><i class="d ${c}"></i><b>${a}</b><em>${b}</em></div>`).join('')}</aside>
+<main><small>Activity</small>${[['16:02:11','Intake','new Telegram message from crew lead'],['16:02:12','Timesheet','read project DN-04','read-only'],['16:02:12','Timesheet','read rate agreement RA-07','read-only'],['16:02:13','Invoice','draft INV-0412 created','draft'],['16:02:13','Budget','DN-04 at 71% of budget','ok']].map(([t,a,b,c],i)=>`<p class="lg" data-k="${i}"><time>${t}</time><b>${a}</b>${b}${c?`<em class="t-${c}">${c}</em>`:''}</p>`).join('')}
+<div class="draft" data-k="5"><div><small>Draft ready</small><b>INV-0412 · Delft North · week 50</b></div><span>🔒 waits for checks + approval</span></div></main>`,'<em>● live</em>')),
+calc:()=>rsW('calc',7,win('Calculation · INV-0412',`<table class="ct"><tr><th>Line</th><th>Qty</th><th>Rate</th><th>Amount</th><th>Source</th></tr>
+<tr data-k="0"><td>Labour</td><td>40 h</td><td>€ 42.00</td><td>€ 1,680.00</td><td><em>RA-07</em></td></tr>
+<tr data-k="1"><td>Ceiling boards</td><td>42 m²</td><td>€ 18.50</td><td>€ 777.00</td><td><em>RA-07</em></td></tr>
+<tr class="sub" data-k="2"><td colspan="3">Subtotal</td><td>€ 2,457.00</td><td></td></tr>
+<tr class="sub" data-k="2"><td colspan="3">VAT 21%</td><td>€ 515.97</td><td></td></tr>
+<tr class="tot" data-k="2"><td colspan="3">Total</td><td>€ 2,972.97</td><td></td></tr></table>
+<div class="chk">${['Rates match agreement RA-07','Quantities match timesheet TS-W50-118','Totals recomputed by code','Week 50 is open, not locked'].map((c,i)=>`<p data-k="${3+Math.floor(i/2)}">${ok}${c}</p>`).join('')}</div>
+<div class="aud" data-k="4">Audit · computed by code v2.4 · 16:02:14 · no model touched the numbers</div>`)),
+approve:()=>rsW('approve',5,phone(`<div class="lock"><b>16:03</b><small>Thursday 17 December</small></div>
+<div class="nt" data-k="0"><div class="nh"><i class="av">E</i><span>CRM · now</span></div><b>Approval needed</b><p>Invoice INV-0412 · Delft North week 50 · <strong>€ 2,972.97</strong></p><div class="nb"><span class="ap">Approve<i class="tap" data-k="1"></i></span><span>Reject</span></div></div>
+<div class="nt okn" data-k="2"><div class="nh"><i class="av">E</i><span>CRM · now</span></div><b>${ok}Approved by Team lead</b><p>INV-0412 is released to send. 16:03</p></div>
+<div class="rph-home"></div>`)+`<div class="side roles"><small>Who can approve</small>${[['Team lead','approve','g'],['Office','approve','g'],['Crew','view only','x']].map(([a,b,c])=>`<div class="chn"><i class="d ${c}"></i><span><b>${a}</b><small>${b}</small></span></div>`).join('')}</div>`),
+result:()=>rsW('result',6,`<div class="pdf" data-k="0"><div class="pt"><b>INVOICE</b><small>INV-2026-0412</small></div><div class="pa"><span><small>From</small>Excalibur BCR</span><span><small>To</small>Contractor (demo) B.V.</span></div>
+<div class="pm"><span><small>Project</small>Delft North · week 50</span><span><small>Due</small>16 Jan 2027</span></div><div class="pl"><p><span>Labour · 40 h × € 42.00</span><b>€ 1,680.00</b></p><p><span>Ceiling boards · 42 m² × € 18.50</span><b>€ 777.00</b></p><p><span>VAT 21%</span><b>€ 515.97</b></p></div><div class="ptot"><span>Total</span><b>€ 2,972.97</b></div><i class="ptag">PDF</i></div>
+${win('CRM · Delft North',`<small>Invoice INV-0412</small>${['Drafted by agent','Checked by code','Approved by Team lead','PDF sent to contractor','CRM record updated'].map((s,i)=>`<p class="st" data-k="${i}">${ok}<span>${s}</span><time>16:0${i<2?2:3}</time></p>`).join('')}`)}
+<div class="toast" data-k="4">${ok}Sent · contractor has the invoice</div>`),
+brief:()=>rsW('brief',6,win('Brief · Field hours bot.md',`<h4>Field hours bot</h4><small class="meta">1 page · owner: client · v3</small>
+<h5>Who it is for</h5><p>Crew leads on site, 12 people, phones only.</p>
+<h5>It must</h5>${['Turn a chat message into a timesheet','Use the agreed rates, never guess','Send an invoice only after approval'].map((t,i)=>`<p class="li" data-k="${i}">${ok}${t}</p>`).join('')}
+<h5>Done looks like</h5><p>Week 50 invoiced from chat in under 5 minutes.</p>
+<div class="sig" data-k="3">${ok}Signed off by client · 17 Dec</div>`)),
+proto:()=>rsW('proto',6,`<div class="cv"><small class="cvt">Prototype · 3 screens · clickable</small>${['Chat','Confirm','Done'].map((t,i)=>`<div class="ab a${i}" data-k="${i}"><small>${i+1} · ${t}</small><div class="abs"><i></i><i class="w"></i><i></i><i class="s"></i><i class="w"></i><i></i><i class="s"></i>${i==1?'<i class="tb"></i>':''}${i==2?'<i class="okb">✓</i>':''}<u></u></div></div>`).join('')}
+<svg class="fl" viewBox="0 0 600 480" preserveAspectRatio="none"><path data-k="1" d="M180 170 C200 150 210 150 228 170"/><path data-k="2" d="M372 170 C392 150 402 150 420 170"/></svg>
+<div class="er" data-k="3"><small>Data model</small><div class="tbls">${[['Project','id','name','budget'],['Timesheet','project_id','hours','m²'],['Rate','project_id','per_hour','per_m²']].map(([h,...f])=>`<div><b>${h}</b>${f.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div></div><i class="cur">➤</i></div>`),
+build:()=>rsW('build',7,win('invoice.ts — editor',`<div class="tabs"><span class="on">invoice.ts</span><span>invoice.test.ts</span></div>
+<pre class="code"><i>1</i><k>export function</k> <f>lineAmount</f>(qty: <t>Cents</t>, rate: <t>Cents</t>) {
+<i>2</i>  <k>return</k> Math.<f>round</f>(qty * rate / <n>100</n>);
+<i>3</i>}
+<i>4</i>
+<i>5</i><f>test</f>(<s>'labour 40 h × €42.00'</s>, () => {
+<i>6</i>  <f>expect</f>(<f>lineAmount</f>(<n>4000</n>, <n>4200</n>)).<f>toBe</f>(<n>168000</n>);
+<i>7</i>});</pre>
+<div class="term"><p>$ npm test</p>${['lineAmount · 12 tests','approval gate · 9 tests','contract: CRM write API · 6 tests'].map((t,i)=>`<p class="g" data-k="${i}">✓ ${t}</p>`).join('')}<p class="sum" data-k="3">Tests 48 passed (48) · 2.1 s</p></div>
+<div class="prev" data-k="4"><i class="d g"></i>Preview updated · week 3</div>`)),
+live:()=>rsW('live',7,win('deploy · production',`<pre class="dep"><p>$ deploy production</p>${['Build 1.4.0','Database migrated','Server restarted','HTTPS certificate valid'].map((t,i)=>`<p data-k="${i}"><g>✓</g> ${t}</p>`).join('')}</pre>
+<div class="lv" data-k="4"><div><i class="d g"></i><b>Live</b><small>app.your-company.nl</small></div><div class="lang"><span class="on">EN</span><span>NL</span><span>PL</span></div><div class="tr"><small>Team trained</small><b>6 people</b></div></div>`)),
+care:()=>rsW('care',5,win('Monitoring · last 30 days',`<div class="kp">${[['Uptime','99.98%'],['Response','182 ms'],['Errors','0']].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+<svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 40 L20 36 L40 38 L60 30 L80 34 L100 28 L120 31 L140 24 L160 27 L180 22 L200 26 L220 20 L240 23 L260 18 L280 21 L300 16"/></svg>
+<div class="alrt" data-k="0"><i class="d o"></i><div><b>Budget agent</b><p>Delft North at 92% of budget, 3 weeks left. Proposal: review the crew plan.</p></div><span>Open</span></div>
+<div class="rel" data-k="1">${ok}Release 1.4.2 · small fix · shipped</div>`,'<em>● all systems normal</em>')),
+faq:()=>rsW('faq',7,win('Chat · iLPi Labs',`<div class="intro"><i class="av">iL</i><div><b>iLPi Labs</b><small>Ask anything about your project</small></div></div>${[['me','How long does a build take?'],['us','Most platforms go live in 6 to 12 weeks. You see working screens every week.'],['me','Who owns the code?'],['us','You do. Your code, your server, your data.'],['me','Can it work with our current CRM?']].map(([w,t],i)=>`<p class="q ${w}" data-k="${i}">${t}</p>`).join('')}<p class="q us typ" data-k="5"><i></i><i></i><i></i></p>`,'<em>● replies in minutes</em>'))
+};
+
 const frame=(p,opts={})=>`<div class="frame"><div class="chrome"><i></i><i></i><i></i><b>${esc(p.host||p.name)}</b></div><div class="media"><video muted loop playsinline preload="${opts.eager?'auto':'none'}" poster="previews/${p.vid}.jpg" ${opts.auto?'data-auto':''}><source src="previews/${p.vid}.mp4" type="video/mp4"></video></div></div>`;
 const card=(p,i=0)=>`<article class="card rv" style="--d:${(i%3)*.08}s" data-sector="${esc(p.sector)}" data-slug="${p.slug}">
   <div class="tilt" data-view="${p.slug}" role="button" tabindex="0" aria-label="Open ${esc(p.name)} in the viewer">${frame(p,{auto:1})}<span class="glare"></span><span class="float">${p.url?'Live site ↗':'Preview'}</span></div>
@@ -230,20 +289,20 @@ V.home=()=>{
       ['03 · Code checks','Code does the numbers.','Every amount is computed from stored rates and quantities. A model never invents money.','img/bullion.jpg',['Rates × quantities','Audit trail']],
       ['04 · Human approves','A person says yes.','Anything that writes, sends or publishes waits for a human to approve it, in one tap.','img/c-office-unfinished.jpg',['One-tap approval','Roles']],
       ['05 · Result out','The result lands.','The invoice PDF goes out, the CRM updates, the warning reaches the right person.','previews/crm.jpg',['PDF sent','CRM updated']]
-    ].map(([k,h,p,img,chips],i)=>`<div class="step" data-step="${i}"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="mini" style="display:none">${scene(['bots','agents','platforms','phone','platforms'][i])}</div></div>`).join('')}</div>
-    <div><div class="stage">${[['bots',['Telegram','WhatsApp','Web form']],['agents',['Read-only doors','Drafts only']],['platforms',['Rates × quantities','Audit trail']],['phone',['One-tap approval','Roles']],['platforms',['PDF sent','CRM updated']]].map(([img,ch],i)=>`<div class="shot${i?'':' on'}" data-shot="${i}">${scene(img)}<div class="cap">${ch.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div>`).join('')}</div></div>
+    ].map(([k,h,p,img,chips],i)=>`<div class="step" data-step="${i}"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p><div class="mini" style="display:none">${RS[['msg','agents','calc','approve','result'][i]]()}</div></div>`).join('')}</div>
+    <div><div class="stage">${['msg','agents','calc','approve','result'].map((k,i)=>`<div class="shot${i?'':' on'}" data-shot="${i}">${RS[k]()}</div>`).join('')}</div></div>
   </div>
 </div></section>
 
 <section class="scene" data-dot="Process" style="--sx:20%;--sy:30%"><div class="wrap">
   ${head('From idea to working AI product','A route you can <em>see</em>, week by week.')}
   <div class="timeline" id="tl"><svg class="path" aria-hidden="true"><line x1="2" y1="0" x2="2" y2="100%"/><line class="draw" x1="2" y1="0" x2="2" y2="100%"/></svg>
-   ${[['Week 0','Brief','A call and a written brief: who it is for, what it must do and what done looks like.','img/c-room-1-measure.jpg'],
-      ['Week 1–2','Prototype','Clickable screens and the data model. You see the product before a line of production code.','img/c-room-2-frame.jpg'],
-      ['Week 2–8','Build','Design, code and tests in short loops, shown to you every week on a live preview.','img/c-room-3-board.jpg'],
-      ['Launch','Go live','Deployed on your server, in your languages, with your team trained to run it.','img/c-room-4-ceiling.jpg'],
-      ['After','Care','Hosting, monitoring and small releases. Agents watch the system and warn before it costs money.','img/excalibur-tower.jpg']
-     ].map(([k,h,p,img])=>`<div class="ms"><span class="dotm"></span><div class="txt"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p></div><div class="pic"><img src="${img}" alt="" loading="lazy"></div></div>`).join('')}
+   ${[['Week 0','Brief','A call and a written brief: who it is for, what it must do and what done looks like.','brief'],
+      ['Week 1–2','Prototype','Clickable screens and the data model. You see the product before a line of production code.','proto'],
+      ['Week 2–8','Build','Design, code and tests in short loops, shown to you every week on a live preview.','build'],
+      ['Launch','Go live','Deployed on your server, in your languages, with your team trained to run it.','live'],
+      ['After','Care','Hosting, monitoring and small releases. Agents watch the system and warn before it costs money.','care']
+     ].map(([k,h,p,img])=>`<div class="ms"><span class="dotm"></span><div class="txt"><div class="k">${k}</div><h3>${h}</h3><p>${p}</p></div><div class="pic">${RS[img]()}</div></div>`).join('')}
   </div>
 </div></section>
 
@@ -253,7 +312,7 @@ V.home=()=>{
 </div></section>
 
 <section class="light scene" data-dot="Questions"><div class="wrap faqwrap">
-  <div><div class="img">${scene('agents')}</div></div>
+  <div><div class="img">${RS.faq()}</div></div>
   <div>${label('Questions')}<h2 class="split rv" style="margin:18px 0 40px">${split('What buyers <em>ask</em> us.')}</h2>${FAQ.map(([q,a],i)=>`<details class="rv" style="--d:${i*.06}s"${i?'':' open'}><summary>${q}<i>+</i></summary><p>${a}</p></details>`).join('')}</div>
 </div></section>
 
