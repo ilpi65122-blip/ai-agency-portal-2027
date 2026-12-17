@@ -83,6 +83,19 @@
       "mode": "tour",
       "note": "Presentation page in site/showcase/beent; serve site/ on port 8090 first (python -m http.server 8090)",
       "intro": 2600
+    },
+    {
+      "id": "healthcare",
+      "url": "http://localhost:8101/en/",
+      "mode": "tour",
+      "note": "Static Pages build of 125-Healthcare-zorg-27 apps/website (npm run build:pages with PAGES_BASE=/), served on 8101"
+    },
+    {
+      "id": "buildboard",
+      "url": "http://localhost:8102/",
+      "mode": "tour",
+      "stopAt": 20000,
+      "note": "build-board-front-page repo served on 8102"
     }
   ]
 }
