@@ -78,37 +78,7 @@ const btn=(href,txt,cls='pri',ext)=>`<a class="btn ${cls} mag" href="${href}"${e
 const label=t=>`<div class="label">${t}</div>`;
 /* ---- self-made header art and service scenes (no project images) ---- */
 const headArt=(chips=[])=>`<div class="hart" aria-hidden="true"><div class="hart-in"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><div class="ring r1"><i></i></div><div class="ring r2"><i></i></div><div class="ring r3"><i></i></div><div class="prism"><b class="slab s1"><u></u></b><b class="slab s2"><u></u></b><b class="base"></b></div><div class="grid3"></div>${Array.from({length:16},(_,i)=>`<i class="pt" style="--x:${(i*37+11)%100}%;--y:${(i*53+7)%100}%;--d:${-(i%8)*1.1}s;--s:${2+(i%3)}px"></i>`).join('')}${chips.map((c,i)=>`<span class="hchip c${i}"><i></i>${c}</span>`).join('')}</div></div>`;
-const SCN={
-agents:()=>`<div class="sc sc-agents" data-loop="6">
- <svg viewBox="0 0 500 400" class="net"><defs><radialGradient id="cg"><stop offset="0" stop-color="#FF2E93"/><stop offset="1" stop-color="#7C5CFF"/></radialGradient></defs>
- ${[[70,70],[250,50],[455,200],[50,250],[150,355]].map(([x,y],k)=>`<path d="M200 200 L${x} ${y}" class="ln"/><path d="M200 200 L${x} ${y}" class="pulse" style="--d:${k*.7}s"/>`).join('')}
- <circle cx="200" cy="200" r="58" class="halo"/><circle cx="200" cy="200" r="40" fill="url(#cg)"/>
- <text x="200" y="196" class="ct">SUPERVISOR</text><text x="200" y="212" class="cs">human approves</text>
- ${[['Sales',70,70],['Finance',250,50],['Ops',455,200],['Inbox',50,250],['Reports',150,355]].map(([n,x,y],k)=>`<g class="agn" style="--d:${k*.5}s"><circle cx="${x}" cy="${y}" r="22"/><text x="${x}" y="${y+4}">${n}</text></g>`).join('')}
- </svg>
- <div class="log">${['Morning report sent','Budget alert raised','Waiting for approval','Approved by manager','Invoice checked','Task closed'].map((t,k)=>`<p data-k="${k}"><i class="${k==2?'w':k==1?'a':''}"></i>${t}</p>`).join('')}</div>
-</div>`,
-platforms:()=>`<div class="sc sc-plat" data-loop="5">
- <div class="dash">
-  <div class="kpis">${[['Open deals','128'],['This month','€ 84k'],['Tasks due','12']].map(([a,b],k)=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
-  <div class="bars">${[38,62,45,80,56,92,70,98].map((h,k)=>`<i style="--h:${h}%;--d:${k*.12}s"></i>`).join('')}</div>
-  <div class="kan">${['New','Viewing','Offer','Closed'].map((c,k)=>`<div class="col"><small>${c}</small>${'<em></em>'.repeat(3-(k%2))}</div>`).join('')}<em class="mover"></em></div>
- </div>
-</div>`,
-portals:()=>`<div class="sc sc-port" data-loop="3">
- <div class="win"><div class="wbar"><i></i><i></i><i></i><span class="lang"><b data-k="0">EN</b><b data-k="1">NL</b><b data-k="2">PL</b></span></div>
-  <div class="page"><div class="feed">${'<div class="pghero"><span></span><span></span></div><div class="cards"><i></i><i></i><i></i></div><p></p><p></p><div class="cards"><i></i><i></i><i></i></div><p></p>'.repeat(2)}</div></div>
- </div>
-</div>`,
-bots:()=>`<div class="sc sc-bots" data-loop="6">
- <div class="chat">
-  <p class="me" data-k="0">Site A, 3 people, 8 h each today</p>
-  <p class="bot" data-k="1">Timesheet ready: 24 h at the agreed rate. Confirm?</p>
-  <p class="me" data-k="2">Yes</p>
-  <div class="doc" data-k="3"><small>INVOICE · DRAFT</small><i></i><i></i><i></i><b>Saved to CRM</b></div>
-  <p class="bot ok" data-k="4">PDF sent ✓</p>
- </div>
-</div>`};
+const SCN={};
 SCN.phone=()=>`<div class="sc sc-phone" data-loop="6" aria-hidden="true">
     <div class="ph-stage"><div class="ph">
      <div class="ph-side"></div><div class="ph-body"><div class="ph-scr">
@@ -138,7 +108,7 @@ const phoneUI=slug=>{const u=PUI[slug]||PUI.mapexx;return `<div class="pui" styl
 <div class="pui-chart">${[40,65,50,80,60,92].map((h,k)=>`<i style="--h:${h}%;--d:${k*.15}s"></i>`).join('')}</div></div>
 <div class="pui-cta">${u.cta}</div><div class="pui-nav"><i></i><i></i><i></i><i></i></div></div>`};
 const VICON={'img/c-room-1-measure.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h5"/></svg>','img/c-room-3-board.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>','img/c-tower-dusk.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2 5 5.5 5 9.5L14.5 15h-5L7 12.5C7 8.5 9 5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M9.5 15L8 20l4-2 4 2-1.5-5"/></svg>','img/bullion.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h6"/><path d="M15 16l2 2 4-4.5"/></svg>','img/c-office-unfinished.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15.5 11l2 2 4-4"/></svg>','previews/crm.jpg':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15" r="1.4"/></svg>'};
-const scene=id=>(SCN[id]||SCN.agents)();
+const scene=id=>SCN[id]();
 /* ---- realistic app screens (demo data) for How it works, Process and FAQ ---- */
 const ok='<svg class="ck" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>';
 const rsW=(c,n,b)=>`<div class="sc rs rs-${c}" data-loop="${n}" aria-hidden="true"><div class="rsi">${b}</div></div>`;
@@ -176,7 +146,7 @@ brief:()=>rsW('brief',6,win('Brief · Field hours bot.md',`<h4>Field hours bot</
 <h5>It must</h5>${['Turn a chat message into a timesheet','Use the agreed rates, never guess','Send an invoice only after approval'].map((t,i)=>`<p class="li" data-k="${i}">${ok}${t}</p>`).join('')}
 <h5>Done looks like</h5><p>Week 50 invoiced from chat in under 5 minutes.</p>
 <div class="sig" data-k="3">${ok}Signed off by client · 17 Dec</div>`)),
-proto:()=>rsW('proto',6,`<div class="cv"><small class="cvt">Prototype · 3 screens · clickable</small>${['Chat','Confirm','Done'].map((t,i)=>`<div class="ab a${i}" data-k="${i}"><small>${i+1} · ${t}</small><div class="abs"><i></i><i class="w"></i><i></i><i class="s"></i><i class="w"></i><i></i><i class="s"></i>${i==1?'<i class="tb"></i>':''}${i==2?'<i class="okb">✓</i>':''}<u></u></div></div>`).join('')}
+proto:()=>rsW('proto',6,`<div class="cv"><small class="cvt">Prototype · 3 screens · clickable</small>${[['Chat','<em>Today</em><p class="r">Delft North, 5 × 8 h</p><p>40 h for week 50. Right?</p><p class="r">Yes</p>','Send'],['Confirm','<h6>Week 50</h6><dl><dt>Project</dt><dd>Delft North</dd><dt>Hours</dt><dd>40 h</dd><dt>Rate</dt><dd>€ 42.00</dd><dt>Total</dt><dd><b>€ 1,680.00</b></dd></dl>','Confirm'],['Done','<i class="okb">✓</i><h6 class="c">Timesheet saved</h6><em>Your team lead gets it now</em>','New message']].map(([t,b,u],i)=>`<div class="ab a${i}" data-k="${i}"><small>${i+1} · ${t}</small><div class="abs">${b}<u>${u}</u></div></div>`).join('')}
 <svg class="fl" viewBox="0 0 600 480" preserveAspectRatio="none"><path data-k="1" d="M180 170 C200 150 210 150 228 170"/><path data-k="2" d="M372 170 C392 150 402 150 420 170"/></svg>
 <div class="er" data-k="3"><small>Data model</small><div class="tbls">${[['Project','id','name','budget'],['Timesheet','project_id','hours','m²'],['Rate','project_id','per_hour','per_m²']].map(([h,...f])=>`<div><b>${h}</b>${f.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div></div><i class="cur">➤</i></div>`),
 build:()=>rsW('build',7,win('invoice.ts — editor',`<div class="tabs"><span class="on">invoice.ts</span><span>invoice.test.ts</span></div>
@@ -195,8 +165,29 @@ care:()=>rsW('care',5,win('Monitoring · last 30 days',`<div class="kp">${[['Upt
 <svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 40 L20 36 L40 38 L60 30 L80 34 L100 28 L120 31 L140 24 L160 27 L180 22 L200 26 L220 20 L240 23 L260 18 L280 21 L300 16"/></svg>
 <div class="alrt" data-k="0"><i class="d o"></i><div><b>Budget agent</b><p>Delft North at 92% of budget, 3 weeks left. Proposal: review the crew plan.</p></div><span>Open</span></div>
 <div class="rel" data-k="1">${ok}Release 1.4.2 · small fix · shipped</div>`,'<em>● all systems normal</em>')),
-faq:()=>rsW('faq',7,win('Chat · iLPi Labs',`<div class="intro"><i class="av">iL</i><div><b>iLPi Labs</b><small>Ask anything about your project</small></div></div>${[['me','How long does a build take?'],['us','Most platforms go live in 6 to 12 weeks. You see working screens every week.'],['me','Who owns the code?'],['us','You do. Your code, your server, your data.'],['me','Can it work with our current CRM?']].map(([w,t],i)=>`<p class="q ${w}" data-k="${i}">${t}</p>`).join('')}<p class="q us typ" data-k="5"><i></i><i></i><i></i></p>`,'<em>● replies in minutes</em>'))
+faq:()=>rsW('faq',7,win('Chat · iLPi Labs',`<div class="intro"><i class="av">iL</i><div><b>iLPi Labs</b><small>Ask anything about your project</small></div></div>${[['me','How long does a build take?'],['us','Most platforms go live in 6 to 12 weeks. You see working screens every week.'],['me','Who owns the code?'],['us','You do. Your code, your server, your data.'],['me','Can it work with our current CRM?']].map(([w,t],i)=>`<p class="q ${w}" data-k="${i}">${t}</p>`).join('')}<p class="q us typ" data-k="5"><i></i><i></i><i></i></p>`,'<em>● replies within a day</em>'))
 };
+
+/* the four services, as realistic app screens (demo data) */
+Object.assign(SCN,{
+agents:()=>rsW('sva',6,win('Supervisor · today',`<div class="vh"><b>Needs your approval</b><em>1</em></div>
+<div class="apv"><i class="av b1">B</i><div><b>Budget agent</b><small>2 min ago</small><p>Delft North is at 92% of budget with 3 weeks left. Review the crew plan?</p><div class="abt"><span class="go">Approve<i class="tap" data-k="1"></i></span><span>Later</span></div></div></div>
+<div class="apv ok2" data-k="2">${ok}<div><b>Approved by you</b><p>Planning agent is drafting the new crew plan.</p></div></div>
+<small class="sh">Done today</small>
+${[['M','b2','Mail agent','12 enquiries sorted, 3 replies drafted','08:10'],['F','b3','Finance agent','Week 50 invoices checked, 0 differences','08:24'],['R','b4','Report agent','Morning report sent to the team','08:30']].map(([l,k,n,t,h],i)=>`<div class="dn" data-k="${3+i}"><i class="av ${k}">${l}</i><div><b>${n}</b><p>${t}</p></div><time>${h}</time></div>`).join('')}`,'<em>● 7 agents online</em>')),
+platforms:()=>rsW('svp',5,win('CRM · Sales pipeline',`<div class="vh"><b>Pipeline</b><span class="srch">Search homes, people…</span></div>
+<div class="pip">${[['New',4,[['img/zorg-street.jpg','Canal house','€ 895,000','Today'],['img/c-tower-dusk.jpg','Tower flat 8B','€ 420,000','Today']]],['Viewing',3,[['img/sector-realestate.jpg','Garden villa','€ 1,250,000','Fri 10:00'],['img/sector-realestate.jpg','Patio home','€ 565,000','Fri 14:30','background-size:330%;background-position:72% 38%']]],['Offer',2,[['img/excalibur-tower.jpg','Penthouse 12','€ 780,000','Offer in']]]].map(([t,n,r],x)=>`<div class="pc"><small>${t}<em>${n}</em></small>${x==2?'<div class="pk nw" data-k="2"><i style="background-image:url(img/yacht.jpg)"></i><b>Harbour loft</b><p>€ 640,000<span>New offer</span></p></div>':''}${r.map(([g,h,p,s,z=''])=>`<div class="pk"><i style="background-image:url(${g});${z}"></i><b>${h}</b><p>${p}<span>${s}</span></p></div>`).join('')}</div>`).join('')}</div>
+<div class="ptoast" data-k="3">${ok}Offer logged · task made for the agent</div>`)),
+portals:()=>rsW('svw',8,win('your-company.com',`<div class="wn"><b>Casa Nova</b><span>Homes</span><span>Areas</span><span>Sell</span><div class="lang">${['EN','NL','PL'].map((l,i)=>`<span class="lg${i}">${l}</span>`).join('')}</div></div>
+<div class="wh">${[['Find a home by the water.','City or area','Search'],['Vind een huis aan het water.','Stad of regio','Zoeken'],['Znajdź dom nad wodą.','Miasto lub region','Szukaj']].map(([h,q,b],i)=>`<div class="wt w${i}"><h4>${h}</h4><div class="ws"><span>${q}</span><span>€ 400k – € 900k</span><u>${b}</u></div></div>`).join('')}</div>
+<div class="wc">${[['img/zorg-street.jpg','€ 895,000','Canal house · 4 bed'],['img/excalibur-tower.jpg','€ 780,000','Penthouse · 3 bed'],['img/c-tower-dusk.jpg','€ 420,000','Tower flat · 2 bed']].map(([g,p,t])=>`<div><i style="background-image:url(${g})"></i><b>${p}</b><small>${t}</small></div>`).join('')}</div>`)),
+bots:()=>rsW('svb',6,phone(`<div class="wa-h"><i class="av">S</i><div><b>Site bot</b><small>online</small></div></div>
+<div class="wa-b"><div class="wm me pho"><i style="background-image:url(img/c-room-4-ceiling.jpg)"></i>Ceiling done, 42 m²<span class="tm">16:02 ✓✓</span></div>
+<div class="wm" data-k="1"><b>Work slip · Delft North</b><br>42 m² × € 18.50 = <b>€ 777.00</b><br>Save it?<span class="tm">16:02</span></div>
+<div class="wm me" data-k="2">Yes<span class="tm">16:03 ✓✓</span></div>
+<div class="wm fil" data-k="3"><i>PDF</i><div><b>Slip-W50-118.pdf</b><small>1 page · 84 kB</small></div></div></div>
+<div class="wa-in"><span>Message</span><i>🎤</i></div>`)+`<div class="recs"><div class="rec" data-k="3">${ok}<div><b>Saved in the CRM</b><small>Slip 118 · 42 m²</small></div></div><div class="rec" data-k="4">${ok}<div><b>PDF sent</b><small>to the contractor</small></div></div></div>`)
+});
 
 const frame=(p,opts={})=>`<div class="frame"><div class="chrome"><i></i><i></i><i></i><b>${esc(p.host||p.name)}</b></div><div class="media"><video muted loop playsinline preload="${opts.eager?'auto':'none'}" poster="previews/${p.vid}.jpg" ${opts.auto?'data-auto':''}><source src="previews/${p.vid}.mp4" type="video/mp4"></video></div></div>`;
 const card=(p,i=0)=>`<article class="card rv" style="--d:${(i%3)*.08}s" data-sector="${esc(p.sector)}" data-slug="${p.slug}">
@@ -424,7 +415,7 @@ const msObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)
 
 function wire(){
  const offObs=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('off',!e.isIntersecting)},{rootMargin:'100px'});$$('.sc,.tbg,.hart,.hart2,.pui,.ticker').forEach(el=>offObs.observe(el));cleanup.push(()=>offObs.disconnect());
- $$('.sc[data-loop]').forEach(sc=>{const n=+sc.dataset.loop,ks=$$('[data-k]',sc);let s=0;const set=()=>{sc.dataset.step=s;ks.forEach(e=>e.classList.toggle('on',sc.classList.contains('sc-port')?+e.dataset.k===s%3:+e.dataset.k<=s))};if(reduce){s=n;set();return}set();const id=setInterval(()=>{s=(s+1)%(n+1);set()},1500);cleanup.push(()=>clearInterval(id))});
+ $$('.sc[data-loop]').forEach(sc=>{const n=+sc.dataset.loop,ks=$$('[data-k]',sc);let s=0;const set=()=>{sc.dataset.step=s;ks.forEach(e=>e.classList.toggle('on',+e.dataset.k<=s))};if(reduce){s=n;set();return}set();const id=setInterval(()=>{s=(s+1)%(n+1);set()},1500);cleanup.push(()=>clearInterval(id))});
  $$('.rv,.split').forEach(el=>revObs.observe(el));
  $$('[data-count]').forEach(el=>cntObs.observe(el));
  $$('video[data-auto]').forEach(v=>playObs.observe(v));
