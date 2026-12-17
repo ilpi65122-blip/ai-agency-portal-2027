@@ -33,13 +33,21 @@ const P=[
  {slug:'beent',vid:'invoice',img:'previews/invoice.jpg',url:'showcase/beent/',host:'beent.cloud · presentation',name:'Beent Smart Invoice',sector:'Finance',category:'AI Automation',oneLine:'Chat-to-invoice assistant: a message becomes a timesheet, work slip or invoice PDF.',featured:1,
   problem:'Field teams sent hours and measurements by chat, and someone retyped them into invoices every week.',
   built:['Chat bot that reads a message and drafts the document','Sender confirms before anything is saved','Timesheets, work slips per hour or m², and invoices','PDFs sent to the client','Admin panel for review'],
-  tech:['Node.js','Telegram API','Claude','PDF'],results:['No retyping of hours and measurements','Documents confirmed by the person who sent them','PDF out the same day']}
+  tech:['Node.js','Telegram API','Claude','PDF'],results:['No retyping of hours and measurements','Documents confirmed by the person who sent them','PDF out the same day']},
+ {slug:'zorginstellingen-service',vid:'zorg',img:'img/zorg-street.jpg',url:'https://ilpi65122-blip.github.io/125-Healthcare-zorg-27/',host:'zorginstellingen · home care',name:'Zorginstellingen Service',sector:'Healthcare',category:'Web Portal',oneLine:'Home-support website for young people, parents and adults, with clear routes for families and referrers.',
+  problem:'A new home-support service needed families, clients and professional referrers to each find the right next step, without being asked for medical details online.',
+  built:['Support finder: three quick questions, nothing saved or sent','Example day that moves from morning to evening','Plan builder that writes an example support plan in plain words','Personal budget (PGB) explained in four steps','Referral route with a checklist for professionals','English and Dutch, with a larger-text switch'],
+  tech:['Astro','TypeScript'],results:['Pre-launch: the service is preparing to start','One clear route for clients, families and referrers','No medical questions on the public site']},
+ {slug:'build-board',vid:'buildboard',img:'img/build-board-sky.jpg',url:'https://ilpi65122-blip.github.io/build-board-front-page/',host:'build board · front page',name:'Build Board',sector:'AI Agents',category:'AI Build Tool',oneLine:'One screen to let AI build your app while you keep the decisions: what is planned, being built and checked.',
+  problem:'AI builds fast but forgets what was agreed, and says it is done before anyone has checked.',
+  built:['Every idea becomes one small job with a list that says when it is done','One AI writes the test, another writes the code, another reviews it','Goals, decisions and problems kept as plain notes in your own folder','Your yes at three points; an open problem blocks the final sign-off','Scroll-film front page with a try-it simulation'],
+  tech:['JavaScript','WebGL','Claude','Codex'],results:['In development: 9 of its 22 parts are finished','The AI steps are still being tested','You can try one idea in the simulation on the page']}
 ];
-const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/excalibur-crews.jpg','AI Agents':'previews/jarvis.jpg','Finance':'img/beent-front.jpg'};
+const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/excalibur-crews.jpg','AI Agents':'previews/jarvis.jpg','Finance':'img/beent-front.jpg','Healthcare':'img/zorg-home.jpg'};
 const S=[
- {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',img:'previews/jarvis.jpg',proof:['mapexx'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
+ {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',img:'previews/jarvis.jpg',proof:['mapexx','build-board'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
  {id:'platforms',name:'CRM and business platforms',short:'Custom CRMs, trading desks and management suites.',img:'img/bullion.jpg',proof:['bellangio-crm','pmgt-2027','excalibur-bcr'],get:['One source of truth for your records','Pipelines, tasks and documents','Money computed from stored data','Roles and secure sign-in'],icon:'M4 6h16M4 12h16M4 18h10'},
- {id:'portals',name:'Web portals',short:'Fast, multilingual, scroll-driven public sites.',img:'img/yacht.jpg',proof:['bellangio','bellangio-yachts','bellangio-live'],get:['Design with motion that sells','Listings, search and lead forms','Several languages from day one','Hosting and care'],icon:'M3 5h18v14H3z M3 9h18'},
+ {id:'portals',name:'Web portals',short:'Fast, multilingual, scroll-driven public sites.',img:'img/yacht.jpg',proof:['bellangio','bellangio-yachts','bellangio-live','zorginstellingen-service'],get:['Design with motion that sells','Listings, search and lead forms','Several languages from day one','Hosting and care'],icon:'M3 5h18v14H3z M3 9h18'},
  {id:'bots',name:'Automation bots',short:'Chat bots that turn messages into documents and records.',img:'img/beent-front.jpg',proof:['beent'],get:['Telegram and WhatsApp bots','Message to timesheet, slip or invoice','Confirmation before saving','PDFs sent automatically'],icon:'M4 5h16v11H8l-4 4z'}
 ];
 const T=['Claude','Next.js','React','Node.js','TypeScript','PostgreSQL','Three.js','GSAP','Astro','Telegram','WhatsApp','Tailwind','Vite','Docker'];
@@ -141,7 +149,7 @@ const contour=()=>`<svg class="contour" viewBox="0 0 1200 800" preserveAspectRat
 const ctaBand=(h='Build the <em>next one.</em>',p='Tell us what your business runs on. We reply within one working day with a first plan.',img='previews/realestate.jpg')=>`<section class="expand" data-dot="Start"><div class="box" data-expand>${techBg('cta')}<div class="wrap">${label('Start a project')}<h2 class="split rv">${split(h)}</h2><p class="rv">${p}</p><div class="cta rv">${btn('#contact','Start a project')}${btn('https://wa.me/31626602131','WhatsApp us','sec',1)}</div></div></div></section>`;
 
 /* ---------- hero live wall ---------- */
-const WALL=[['bellangio','bellangio-crm','bellangio-yachts'],['pmgt-2027','bellangio-live','excalibur-bcr'],['diesel-global-trading','beent','bellangio']];
+const WALL=[['bellangio','bellangio-crm','bellangio-yachts'],['pmgt-2027','build-board','bellangio-live','excalibur-bcr'],['diesel-global-trading','beent','zorginstellingen-service']];
 function wallCols(){
  return WALL.map(col=>{const ps=col.map(s=>P.find(p=>p.slug===s)).filter(Boolean);const cards=[...ps,...ps].map(p=>`<div class="lw-card"><div class="chrome"><i></i><i></i><i></i><b>${esc(p.host)}</b></div><div class="media"><img src="previews/${p.vid}.jpg" alt="" data-vid="${p.vid}"></div></div>`).join('');return `<div class="lw-col">${cards}</div>`}).join('');
 }
@@ -160,7 +168,7 @@ function startWall(){
 const V={};
 V.home=()=>{
  const feat=P.filter(p=>p.featured);
- const rot=['real estate','trading desks','construction','concerts','AI agents'];
+ const rot=['real estate','trading desks','construction','healthcare','concerts','AI agents'];
  return `
 <section class="hero scene" data-dot="Intro">
   <div class="lw" aria-hidden="true"><div class="lw-tilt">${wallCols()}</div></div>
@@ -170,7 +178,7 @@ V.home=()=>{
     <h1 class="split rv">${split('From idea to')} <em class="it">working</em> ${split('AI product.')}</h1>
     <p class="lead rv" style="--d:.5s">iLPi Labs designs, builds and hosts AI agents, CRMs, trading platforms and web portals. Everything on this wall is work we built.</p>
     <div class="cta rv" style="--d:.65s">${btn('#library','See the work')}${btn('#contact','Start a project','sec')}</div>
-    <div class="trust rv" style="--d:.8s"><div><b data-count="9">0</b><span>Platforms shipped</span></div><div><b data-count="${sectors().length}">0</b><span>Industries</span></div><div><b data-count="3" data-unit="">0</b><span>Languages per build</span></div></div>
+    <div class="trust rv" style="--d:.8s"><div><b data-count="${P.length}">0</b><span>Projects built</span></div><div><b data-count="${sectors().length}">0</b><span>Industries</span></div><div><b data-count="3" data-unit="">0</b><span>Languages per build</span></div></div>
   </div>
   <div class="cue"><i></i>Scroll</div>
 </section>
@@ -194,7 +202,7 @@ V.home=()=>{
   </div>`}).join('')}</section>
 
 <section class="hscroll" data-dot="Industries" id="ind"><div class="pin">
-  <div class="wrap">${head('Industries we build for','Eight sectors, <em>one</em> standard.','Click a sector to filter the library.')}</div>
+  <div class="wrap">${head('Industries we build for','Nine sectors, <em>one</em> standard.','Click a sector to filter the library.')}</div>
   <div class="track">${sectors().map(([s,n])=>`<a class="tile" href="#library" data-filter="${esc(s)}"><img src="${SECT[s]||'previews/realestate.jpg'}" alt="" loading="lazy"><span class="go">→</span><div class="t"><b>${n} project${n>1?'s':''}</b><h3>${esc(s)}</h3></div></a>`).join('')}<div style="flex:none;width:12vw"></div></div>
 </div></section>
 
@@ -231,7 +239,7 @@ V.home=()=>{
 
 <section class="numbers scene" data-dot="Numbers"><div class="bgimg">${techBg('num')}</div><div class="wrap">
   ${head('In numbers','Built, shipped, <em>running.</em>','Demo figures until launch.')}
-  <div class="stats">${[[9,'','Platforms shipped'],[sectors().length,'','Industries served'],[6,' wks','Typical time to first launch'],[100,'%','Code owned by the client']].map(([n,u,l],i)=>`<div class="rv" style="--d:${i*.08}s"><b class="gt" data-count="${n}" data-unit="${u}">0${u}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="stats">${[[P.length,'','Projects built'],[sectors().length,'','Industries served'],[6,' wks','Typical time to first launch'],[100,'%','Code owned by the client']].map(([n,u,l],i)=>`<div class="rv" style="--d:${i*.08}s"><b class="gt" data-count="${n}" data-unit="${u}">0${u}</b><span>${l}</span></div>`).join('')}</div>
 </div></section>
 
 <section class="light scene" data-dot="Questions"><div class="wrap faqwrap">
@@ -242,7 +250,7 @@ V.home=()=>{
 ${ctaBand()}`};
 
 V.library=()=>`
-<section class="phead scene">${headArt(['9 live products','Real work'])}<div class="wrap">
+<section class="phead scene">${headArt([`${P.length} projects`,'Real work'])}<div class="wrap">
   ${label(`Library · ${P.length} projects`)}<h1 class="split rv">${split('The <em>library.</em>')}</h1>
   <p class="lead rv">Every card plays the real product. Filter by sector, tilt a card, or open it full screen with next and previous.</p>
 </div></section>
