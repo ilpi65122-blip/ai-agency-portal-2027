@@ -43,7 +43,8 @@ const P=[
   built:['Every idea becomes one small job with a list that says when it is done','One AI writes the test, another writes the code, another reviews it','Goals, decisions and problems kept as plain notes in your own folder','Your yes at three points; an open problem blocks the final sign-off','Scroll-film front page with a try-it simulation'],
   tech:['JavaScript','WebGL','Claude','Codex'],results:['In development: 9 of its 22 parts are finished','The AI steps are still being tested','You can try one idea in the simulation on the page']}
 ];
-const SECT={ 'Real Estate':'img/re.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/excalibur-crews.jpg','AI Agents':'previews/jarvis.jpg','Finance':'img/beent-front.jpg','Healthcare':'img/zorg-home.jpg'};
+const SECT={ 'Real Estate':'img/sector-realestate.jpg','Yachting':'img/yacht.jpg','Commodities':'img/bullion.jpg','Energy':'img/tanker.jpg','Events':'img/stage.jpg','Construction':'img/excalibur-crews.jpg','AI Agents':'img/sector-agents.jpg','Finance':'img/sector-finance.jpg','Healthcare':'img/zorg-home.jpg'};
+const SLINE={'Real Estate':'A public portal for 40+ countries, and the agency CRM behind it.','Yachting':'A brokerage site as calm and cinematic as the yachts it sells.','Commodities':'Private bullion quotes, compared like for like.','Energy':'Diesel deals from enquiry to settled cargo, on one shared record.','Events':'A concert site that walks fans from the crowd to backstage.','Construction':'Crews, hours, invoices and margin in one suite.','AI Agents':'Agents that watch, report and build, with a person in charge.','Finance':'A chat message becomes a checked invoice.','Healthcare':'Home support explained in plain words, in two languages.'};
 const S=[
  {id:'agents',name:'AI agents and orchestration',short:'Agents that run tasks, report and escalate to a human.',img:'previews/jarvis.jpg',proof:['mapexx','build-board'],get:['Agents connected to your systems','Daily reports and early warnings','Human approval on every action','Audit log of what each agent did'],icon:'M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z M5 21a7 7 0 0 1 14 0'},
  {id:'platforms',name:'CRM and business platforms',short:'Custom CRMs, trading desks and management suites.',img:'img/bullion.jpg',proof:['bellangio-crm','pmgt-2027','excalibur-bcr'],get:['One source of truth for your records','Pipelines, tasks and documents','Money computed from stored data','Roles and secure sign-in'],icon:'M4 6h16M4 12h16M4 18h10'},
@@ -66,7 +67,7 @@ const FLAG=[
 ];
 
 /* ---------- helpers ---------- */
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=(s,root=document)=>[...root.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bySlug=s=>P.find(p=>p.slug===s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -215,13 +216,14 @@ function wallCols(){
 function startWall(){
  const tilt=$('.lw-tilt');if(!tilt||reduce)return;
  const cols=$$('.lw-col',tilt),speeds=[-34,28,-24];
- if(innerWidth>=760)$$('.lw-col:nth-child(2) img[data-vid]',tilt).forEach(im=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.poster=im.src;v.setAttribute('muted','');v.setAttribute('playsinline','');v.src=`previews/${im.dataset.vid}.mp4`;im.replaceWith(v)});
+ if(innerWidth>=760)$$('.lw-col:nth-child(2) img[data-vid]',tilt).forEach(im=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.poster=im.src;v.setAttribute('muted','');v.setAttribute('playsinline','');v.src=`previews/wall/${im.dataset.vid}.mp4`;im.replaceWith(v)});
  let id,t0=performance.now(),mx=0,my=0,cx=0,cy=0,vis=true;
  const wv=()=>$$('video',tilt);
  const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(!vis)wv().forEach(v=>v.pause());if(vis&&!id)id=requestAnimationFrame(f)});io.observe(tilt);
  const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&vis)v.play().catch(()=>{});else v.pause()}});wv().forEach(v=>{v.autoplay=false;v.preload='none';vio.observe(v)});cleanup.push(()=>{io.disconnect();vio.disconnect()});
  const mm=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5};addEventListener('mousemove',mm);
- const f=now=>{const t=(now-t0)/1000;cols.forEach((c,i)=>{const h=c.scrollHeight/2;if(!h)return;let y=(t*speeds[i])%h;if(speeds[i]>0)y-=h;c.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`});
+ let hs=[];const meas=()=>{hs=cols.map(c=>c.scrollHeight/2)};meas();const ro=new ResizeObserver(meas);cols.forEach(c=>ro.observe(c));cleanup.push(()=>ro.disconnect());
+ const f=now=>{const t=(now-t0)/1000;cols.forEach((c,i)=>{const h=hs[i];if(!h)return;let y=(t*speeds[i])%h;if(speeds[i]>0)y-=h;c.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`});
   cx+=(mx-cx)*.06;cy+=(my-cy)*.06;tilt.style.transform=`rotateX(${(14-cy*8).toFixed(2)}deg) rotateY(${(-22+cx*10).toFixed(2)}deg) rotateZ(-8deg)`;id=vis?requestAnimationFrame(f):0};
  id=requestAnimationFrame(f);cleanup.push(()=>{cancelAnimationFrame(id);removeEventListener('mousemove',mm)});
 }
@@ -263,10 +265,15 @@ V.home=()=>{
    </div><div style="position:relative"><div class="device">${frame(p,{auto:1})}</div><div class="phone">${phoneUI(f.slug)}</div></div></div>
   </div>`}).join('')}</section>
 
-<section class="hscroll" data-dot="Industries" id="ind"><div class="pin">
-  <div class="wrap">${head('Industries we build for','Nine sectors, <em>one</em> standard.','Click a sector to filter the library.')}</div>
-  <div class="track">${sectors().map(([s,n])=>`<a class="tile" href="#library" data-filter="${esc(s)}"><img src="${SECT[s]||'previews/realestate.jpg'}" alt="" loading="lazy"><span class="go">→</span><div class="t"><b>${n} project${n>1?'s':''}</b><h3>${esc(s)}</h3></div></a>`).join('')}<div style="flex:none;width:12vw"></div></div>
-</div></section>
+<section class="inds" data-dot="Industries" id="ind">
+  <div class="wrap">${head('Industries we build for','Nine sectors, <em>one</em> standard.','Pick a sector to see what we built there.')}</div>
+  <div class="ipan">${sectors().map(([s],i)=>{const ps=P.filter(p=>p.sector===s);return `<article class="ip${i?'':' on'}" data-vid="${ps[0].vid}">
+    <img class="ibg" src="${SECT[s]||'previews/realestate.jpg'}" alt="" loading="lazy">
+    <button class="ihit" aria-expanded="${!i}" aria-label="${esc(s)}"><i>${String(i+1).padStart(2,'0')}</i><span>${esc(s)}</span></button>
+    <div class="iin"${i?' inert':''}><div class="iclip"><div class="chrome"><i></i><i></i><i></i><b>${esc(ps[0].host)}</b></div><video muted loop playsinline preload="none" poster="previews/${ps[0].vid}.jpg"></video></div>
+      <div class="itx"><h3>${esc(s)}</h3><p>${esc(SLINE[s]||ps[0].oneLine)}</p><div class="ilk">${ps.map(p=>`<a href="#p-${p.slug}">${esc(p.name)} <i>→</i></a>`).join('')}</div></div></div>
+    <u class="ibar"></u></article>`}).join('')}</div>
+</section>
 
 <section class="light scene" data-dot="Services"><div class="wrap">
   ${head('What we build','Four services, <em>one</em> team.','From the first sketch to the server it runs on. Each service comes with a live project as proof.')}
@@ -424,6 +431,7 @@ function wire(){
  $$('.pinstory .step').forEach(s=>stepObs.observe(s));
  $$('.ms').forEach(s=>msObs.observe(s));
  startWall();
+ sectorPanels();
  // hero rotating phrase
  const rot=$$('.hero .rot>span');if(rot.length&&!reduce){let i=0;const id=setInterval(()=>{const a=rot[i];a.classList.remove('on');a.classList.add('out');setTimeout(()=>a.classList.remove('out'),900);i=(i+1)%rot.length;rot[i].classList.add('on')},2600);cleanup.push(()=>clearInterval(id))}
  // filters (library + industry tiles)
@@ -453,6 +461,20 @@ function wire(){
  const dObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=secs.indexOf(e.target);[...dots.children].forEach((d,j)=>d.classList.toggle('on',i===j))}},{rootMargin:'-50% 0px -50% 0px'});
  secs.forEach(s=>dObs.observe(s));cleanup.push(()=>dObs.disconnect());
  magnets();
+}
+
+/* ---------- sectors: one open panel, the rest folded ---------- */
+function sectorPanels(){
+ const box=$('.ipan');if(!box)return;const ps=$$('.ip',box),wide=matchMedia('(min-width:981px)');let cur=0,seen=false,over=false,foc=false,id=0,hv=0;
+ const clip=()=>ps.forEach((p,i)=>{const v=$$('video',p)[0];if(i===cur&&seen&&!reduce){if(!v.src)v.src=`previews/${p.dataset.vid}.mp4`;v.play().catch(()=>{})}else v.pause()});
+ const next=()=>{clearTimeout(id);const run=wide.matches&&seen&&!over&&!foc&&!reduce;box.classList.toggle('run',run);if(run)id=setTimeout(()=>open((cur+1)%ps.length),6000)};
+ const open=i=>{if(i!==cur){cur=i;ps.forEach((p,k)=>{const on=k===i;p.classList.toggle('on',on);$$('.ihit',p)[0].setAttribute('aria-expanded',on);$$('.iin',p)[0].inert=!on})}clip();next()};
+ ps.forEach((p,i)=>{$$('.ihit',p)[0].addEventListener('click',()=>{const key=document.activeElement===$$('.ihit',p)[0];open(i);if(key)$$('.ilk a',p)[0].focus({preventScroll:true});if(!wide.matches)setTimeout(()=>{const r=p.getBoundingClientRect();if(r.top<110||r.bottom>innerHeight)smooth.to(scrollY+r.top-125)},600)});
+  p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&wide.matches){clearTimeout(hv);hv=setTimeout(()=>open(i),110)}});p.addEventListener('pointerleave',()=>clearTimeout(hv))});
+ box.addEventListener('pointerenter',()=>{over=true;next()});box.addEventListener('pointerleave',()=>{over=false;next()});
+ box.addEventListener('focusin',()=>{foc=true;next()});box.addEventListener('focusout',()=>{foc=false;next()});
+ const ob=new IntersectionObserver(es=>{seen=es.at(-1).isIntersecting;clip();next()},{threshold:.15});ob.observe(box);
+ cleanup.push(()=>{ob.disconnect();clearTimeout(id);clearTimeout(hv)});
 }
 
 /* ---------- viewer ---------- */
@@ -501,27 +523,29 @@ function drawFx(t){g.clearRect(0,0,fw,fh);pmx+=(mx/innerWidth-pmx)*.03;pmy+=(my/
 
 /* ---------- one frame loop for all scroll scenes ---------- */
 const top=$('.top'),prog=$('#progress');let lastY=0;
+// write a style value only when it changed; ease by elapsed time so it feels the same at any frame rate
+const setV=(el,k,v)=>{const c=el._v||(el._v={});if(c[k]!==v){c[k]=v;el.style.setProperty(k,v)}};
+let lastT=0,lastFx=0;
 function frameLoop(t){
- if(smooth.on&&!smooth.pause){const d=smooth.t-smooth.y;if(Math.abs(d)>.4){smooth.y+=d*.1;scrollTo(0,smooth.y)}}
+ const dt=Math.min(100,t-lastT||16);lastT=t;const ease=ms=>1-Math.exp(-dt/ms);
+ if(smooth.on&&!smooth.pause){const d=smooth.t-smooth.y;if(Math.abs(d)>.4){smooth.y+=d*ease(90);scrollTo(0,smooth.y)}}
  const y=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh;
- prog.style.setProperty('--p',H>0?y/H:0);
+ setV(prog,'--p',H>0?(y/H).toFixed(4):'0');
  top.classList.toggle('solid',y>40);top.classList.toggle('hide',y>200&&y>lastY);lastY=y;
- if(fine||!reduce){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;cdot.style.transform=`translate(${mx}px,${my}px)`;cring.style.transform=`translate(${rx}px,${ry}px)`}
- if(!reduce)drawFx(t);
+ if(fine||!reduce){const k=ease(45);rx+=(mx-rx)*k;ry+=(my-ry)*k;cdot.style.transform=`translate(${mx}px,${my}px)`;cring.style.transform=`translate(${rx}px,${ry}px)`}
+ if(!reduce&&t-lastFx>32){lastFx=t;drawFx(t)}
  // hero: wall assembles as the 3D prisms break apart
- const hero=$('.hero');if(hero){const p=Math.min(1,Math.max(0,y/(vh*.8)));hero.style.setProperty('--hp',p);}
+ const hero=$('.hero');if(hero){const p=Math.min(1,Math.max(0,y/(vh*.8)));setV(hero,'--hp',p.toFixed(3));}
  // stacking stories
- $$('.story').forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty('--sp',Math.min(1,Math.max(0,1-r.top/vh)))});
- // horizontal industries
- const hs=$('#ind');if(hs&&innerWidth>760){const tr=hs.querySelector('.track'),dist=tr.scrollWidth-innerWidth;hs.style.height=(vh+dist)+'px';const r=hs.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(dist||1)));tr.style.transform=`translate3d(${-p*dist}px,0,0)`;tr.querySelectorAll('.tile img').forEach((im,i)=>im.style.setProperty('--px',(p*60-30+i*4)+'px'))}
+ $$('.story').forEach(s=>{const r=s.getBoundingClientRect();setV(s,'--sp',Math.min(1,Math.max(0,1-r.top/vh)).toFixed(3))});
  // timeline draw
- const tl=$('#tl');if(tl){const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.6-r.top)/r.height));tl.style.setProperty('--tp',p);tl.style.setProperty('--len',r.height+'px')}
+ const tl=$('#tl');if(tl){const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.6-r.top)/r.height));setV(tl,'--tp',p.toFixed(3));setV(tl,'--len',r.height+'px')}
  // parallax backgrounds
- $$('.numbers,.pd-hero,.phead').forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty('--py',(r.top*-.15).toFixed(1))});
+ $$('.numbers,.pd-hero,.phead').forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom>-200&&r.top<vh+200)setV(s,'--py',(r.top*-.15).toFixed(1))});
  // CTA expand
- $$('[data-expand]').forEach(b=>{const r=b.getBoundingClientRect();b.style.setProperty('--ep',Math.min(1,Math.max(0,(vh-r.top)/(vh*.85))))});
+ $$('[data-expand]').forEach(b=>{const r=b.getBoundingClientRect();setV(b,'--ep',Math.min(1,Math.max(0,(vh-r.top)/(vh*.85))).toFixed(3))});
  // footer wordmark gradient
- document.documentElement.style.setProperty('--sh',H>0?(y/H).toFixed(3):0);
+ const wm=$('.word');if(wm)setV(wm,'--sh',H>0?(y/H).toFixed(3):'0');
  requestAnimationFrame(frameLoop);
 }
 requestAnimationFrame(frameLoop);
