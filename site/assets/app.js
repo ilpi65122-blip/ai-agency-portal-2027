@@ -2,11 +2,11 @@
 (()=>{
 /* ---------- data ---------- */
 const P=[
- {slug:'bellangio',vid:'realestate',img:'previews/realestate.jpg',url:'https://srv2185258.hstgr.cloud/en',host:'bellangio · real estate',name:'BELLANGIO',sector:'Real Estate',category:'Web Portal',oneLine:'Global property portal with listings in 40+ countries, off-market access and free valuations.',featured:1,
+ {slug:'bellangio',vid:'realestate',img:'previews/realestate.jpg',url:'https://casalinda.srv2185258.hstgr.cloud/en',host:'bellangio · real estate',name:'BELLANGIO',sector:'Real Estate',category:'Web Portal',oneLine:'Global property portal with listings in 40+ countries, off-market access and free valuations.',featured:1,
   problem:'An international property group needed one portal for homes, rentals, holiday homes and investment property across more than 40 countries, with private listings for registered buyers.',
   built:['Multilingual listing portal with search by country, type and price','Off-market listings visible only to registered clients','Free valuation request flow for sellers','Market pages per country and city','Fast image-led design that works on any phone'],
   tech:['Next.js','React','Node.js','PostgreSQL','Tailwind'],results:['One portal for 40+ countries','Private off-market channel for serious buyers','Valuation leads straight to the sales team']},
- {slug:'bellangio-crm',vid:'crm',img:'previews/crm.jpg',url:'https://crm.bellangio.com/login',host:'crm.bellangio.com',name:'Bellangio CRM',sector:'Real Estate',category:'CRM',oneLine:'Agency CRM with property pipelines, linked contacts and automatic tasks on every status change.',featured:1,
+ {slug:'bellangio-crm',vid:'crm',img:'previews/crm.jpg',url:'https://j5n3cb.srv2082055.hstgr.cloud',host:'bellangio · crm',name:'Bellangio CRM',sector:'Real Estate',category:'CRM',oneLine:'Agency CRM with property pipelines, linked contacts and automatic tasks on every status change.',featured:1,
   problem:'A real estate agency tracked properties, owners and buyers in spreadsheets and lost follow-ups between agents.',
   built:['Dashboard with tasks, appointments, leads and viewing requests','Property pipeline from prospect to sold, for sale, rent and auction','Every contact linked to its property dossiers','Integrations with listing portals, telephony, accounting and AI texts','Mission Control for automatic tasks'],
   tech:['TypeScript','Node.js','PostgreSQL','React'],results:['One shared record per property','No missed follow-ups between agents','Listings published to partner portals from one place']},
