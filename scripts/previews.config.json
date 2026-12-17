@@ -83,6 +83,33 @@
       "mode": "tour",
       "note": "Presentation page in site/showcase/beent; serve site/ on port 8090 first (python -m http.server 8090)",
       "intro": 2600
+    },
+    {
+      "id": "zorg",
+      "url": "https://ilpi65122-blip.github.io/125-Healthcare-zorg-27/en/",
+      "mode": "tour",
+      "stopAt": 8000,
+      "step": 445,
+      "glide": 750,
+      "hold": 300,
+      "speed": 2.3,
+      "seconds": 90,
+      "crf": 27,
+      "intro": 1800,
+      "hide": ".dock"
+    },
+    {
+      "id": "buildboard",
+      "url": "https://ilpi65122-blip.github.io/build-board-front-page/",
+      "mode": "tour",
+      "stopAt": 22300,
+      "step": 930,
+      "glide": 750,
+      "hold": 200,
+      "speed": 2,
+      "seconds": 120,
+      "crf": 28,
+      "intro": 1800
     }
   ]
 }

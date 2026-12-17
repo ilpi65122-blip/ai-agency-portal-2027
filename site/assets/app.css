@@ -712,3 +712,5 @@ form.sent .ok{display:block}
 .vals .v.va h3{margin-bottom:8px}
 @media (max-width:600px){.vals .vic{width:60px;height:60px;border-radius:16px}.vals .vic svg{width:30px;height:30px}.vals .v.va{padding:20px;gap:16px}}
 @media (prefers-reduced-motion:reduce){.vals .v.va::after{animation:none;opacity:0}}
+/* long project names must fit a phone */
+@media (max-width:480px){.pd-hero h1{font-size:min(48px,11.2vw)}}
