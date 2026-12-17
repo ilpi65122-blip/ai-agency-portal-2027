@@ -156,11 +156,14 @@ function wallCols(){
 function startWall(){
  const tilt=$('.lw-tilt');if(!tilt||reduce)return;
  const cols=$$('.lw-col',tilt),speeds=[-34,28,-24];
- if(innerWidth>=760)$$('img[data-vid]',tilt).forEach(im=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.poster=im.src;v.setAttribute('muted','');v.setAttribute('playsinline','');v.src=`previews/${im.dataset.vid}.mp4`;im.replaceWith(v)});
- let id,t0=performance.now(),mx=0,my=0,cx=0,cy=0;
+ if(innerWidth>=760)$$('.lw-col:nth-child(2) img[data-vid]',tilt).forEach(im=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.poster=im.src;v.setAttribute('muted','');v.setAttribute('playsinline','');v.src=`previews/${im.dataset.vid}.mp4`;im.replaceWith(v)});
+ let id,t0=performance.now(),mx=0,my=0,cx=0,cy=0,vis=true;
+ const wv=()=>$$('video',tilt);
+ const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(!vis)wv().forEach(v=>v.pause());if(vis&&!id)id=requestAnimationFrame(f)});io.observe(tilt);
+ const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&vis)v.play().catch(()=>{});else v.pause()}});wv().forEach(v=>{v.autoplay=false;v.preload='none';vio.observe(v)});cleanup.push(()=>{io.disconnect();vio.disconnect()});
  const mm=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5};addEventListener('mousemove',mm);
  const f=now=>{const t=(now-t0)/1000;cols.forEach((c,i)=>{const h=c.scrollHeight/2;if(!h)return;let y=(t*speeds[i])%h;if(speeds[i]>0)y-=h;c.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`});
-  cx+=(mx-cx)*.06;cy+=(my-cy)*.06;tilt.style.transform=`rotateX(${(14-cy*8).toFixed(2)}deg) rotateY(${(-22+cx*10).toFixed(2)}deg) rotateZ(-8deg)`;id=requestAnimationFrame(f)};
+  cx+=(mx-cx)*.06;cy+=(my-cy)*.06;tilt.style.transform=`rotateX(${(14-cy*8).toFixed(2)}deg) rotateY(${(-22+cx*10).toFixed(2)}deg) rotateZ(-8deg)`;id=vis?requestAnimationFrame(f):0};
  id=requestAnimationFrame(f);cleanup.push(()=>{cancelAnimationFrame(id);removeEventListener('mousemove',mm)});
 }
 
@@ -354,6 +357,7 @@ const stepObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersectin
 const msObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('in')},{rootMargin:'0px 0px -35% 0px'});
 
 function wire(){
+ const offObs=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('off',!e.isIntersecting)},{rootMargin:'100px'});$$('.sc,.tbg,.hart,.hart2,.pui,.ticker').forEach(el=>offObs.observe(el));cleanup.push(()=>offObs.disconnect());
  $$('.sc[data-loop]').forEach(sc=>{const n=+sc.dataset.loop,ks=$$('[data-k]',sc);let s=0;const set=()=>{sc.dataset.step=s;ks.forEach(e=>e.classList.toggle('on',sc.classList.contains('sc-port')?+e.dataset.k===s%3:+e.dataset.k<=s))};if(reduce){s=n;set();return}set();const id=setInterval(()=>{s=(s+1)%(n+1);set()},1500);cleanup.push(()=>clearInterval(id))});
  $$('.rv,.split').forEach(el=>revObs.observe(el));
  $$('[data-count]').forEach(el=>cntObs.observe(el));

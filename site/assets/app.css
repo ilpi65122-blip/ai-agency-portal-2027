@@ -714,3 +714,9 @@ form.sent .ok{display:block}
 @media (prefers-reduced-motion:reduce){.vals .v.va::after{animation:none;opacity:0}}
 /* long project names must fit a phone */
 @media (max-width:480px){.pd-hero h1{font-size:min(48px,11.2vw)}}
+
+/* performance: decorative animations pause off screen; glass blur kept only on the nav, menu and viewer */
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+.btn.sec,.hero .pill,.ticker,.card .float,.tile .go,.svc a,.svc .ic,.chip,.node,.stats div,details,.filters button,.box,.vals .v,.hchip,.sc .log,.sc-phone .pop,.hart2 .win,.hart2 .chip,.hart2 .note,.hart2 .plan{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.svc a,.vals .v,.stats div,details,.box{background-color:rgba(40,22,66,.55)}
+.hart .orb{filter:blur(50px);will-change:transform}
